@@ -51,6 +51,8 @@ print(resultado.avisos)
 
 - O SIH conta internações aprovadas (AIH), não pessoas. Quem se interna duas
   vezes conta duas vezes.
+- Internações muito longas geram novas AIH de continuação (`IDENT` igual a
+  5), que também são contadas.
 - O SIH não mostra fila de espera nem quem ficou sem atendimento.
 - Se a tabela tiver só os hospitais de um estado, quem se internou em outro
   estado não aparece.
