@@ -1,5 +1,7 @@
 # territorio-sus
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25176788.svg)](https://doi.org/10.5281/zenodo.25176788)
+
 **Sua região de saúde consegue atender quem mora nela?**
 
 O territorio-sus responde essa pergunta para qualquer região do Brasil, com os
@@ -201,6 +203,12 @@ Encontrou um erro ou tem uma ideia? Abra uma
 [issue](https://github.com/vladimirsejas/territorio-sus/issues). Veja
 [CONTRIBUTING.md](CONTRIBUTING.md). As mudanças de cada versão estão no
 [CHANGELOG.md](CHANGELOG.md).
+
+## Como citar
+
+Queiroz Sejas, V. (2026). *territorio-sus: atendimento, evasão e invasão nas
+regiões de saúde do SUS* (versão 0.2.0). Zenodo.
+https://doi.org/10.5281/zenodo.25176788
 
 ## Autor
 

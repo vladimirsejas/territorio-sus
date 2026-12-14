@@ -9,6 +9,7 @@ authors:
     affiliation: "Fatec Rio Claro Prof. Álvares Gracioli"
 version: "0.2.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25176788"
 license: MIT
 repository-code: "https://github.com/vladimirsejas/territorio-sus"
 abstract: "Programa que baixa as internações do SUS (SIH/SUS) e mede, para cada região de saúde do Brasil, quanto ela atende os próprios moradores, quantos saem, para onde vão e quanto do atendimento vem de fora."
