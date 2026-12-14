@@ -90,6 +90,24 @@ print(resultado.avisos)
 - Sair da região não quer dizer, sozinho, que o atendimento falhou. Alguns
   serviços de alta complexidade são concentrados de propósito.
 
+## Conferência com o TabNet
+
+Ano de 2025, Brasil inteiro, conferido em 14/12/2026 com o TabNet do
+Ministério da Saúde (Procedimentos hospitalares do SUS, por local de
+internação, Brasil, processamento de janeiro a dezembro de 2025).
+
+| Medida | territorio-sus | TabNet |
+|---|---:|---:|
+| Brasil, AIH aprovadas | 14.648.815 | 14.648.815 |
+| São Paulo, AIH aprovadas | 2.950.445 | 2.950.445 |
+
+Os totais das 27 unidades da federação são iguais, um a um. A conferência é dos
+totais; o TabNet não traz pronto o percentual atendido na própria região.
+
+O número a comparar é a coluna **AIH aprovadas**. A coluna **Internações** do
+TabNet é menor (14.513.602 em 2025). O Ministério ainda pode atualizar os
+dados recentes, então um novo download pode dar outros valores.
+
 ## Testes
 
 ```
