@@ -1,0 +1,155 @@
+"""Quanto cada região de saúde atende as internações dos próprios moradores."""
+
+from dataclasses import dataclass
+
+import pandas as pd
+
+
+@dataclass
+class Resultado:
+    """Saída de `avaliar_regioes`.
+
+    regioes: uma linha por região do mapa.
+    resumo: contagem de registros usados e deixados de fora.
+    destinos: para onde vão os moradores que saem de cada região.
+    avisos: frases sobre problemas que afetam a leitura dos números.
+    """
+
+    regioes: pd.DataFrame
+    resumo: dict
+    avisos: list
+    destinos: pd.DataFrame
+
+
+def _codigo(serie):
+    """Código IBGE com 6 dígitos (o SIH não usa o 7º). Inválido vira <NA>."""
+    texto = serie.astype("string").str.strip().str.replace(r"\.0$", "", regex=True)
+    return texto.where(texto.str.fullmatch(r"[0-9]{6,7}")).str.slice(0, 6)
+
+
+def _ler_mapa(mapa):
+    tabela = pd.DataFrame(
+        {"municipio": _codigo(mapa["municipio"]), "regiao": mapa["regiao"]}
+    )
+    if tabela.isna().any().any():
+        raise ValueError("O mapa tem município inválido ou sem região.")
+    tabela = tabela.drop_duplicates()
+    repetidos = tabela.municipio[tabela.municipio.duplicated()]
+    if len(repetidos):
+        raise ValueError(
+            "Município em mais de uma região: " + ", ".join(sorted(set(repetidos)))
+        )
+    return tabela.set_index("municipio")["regiao"]
+
+
+def _percentual(parte, total):
+    return (100 * parte / total.where(total > 0)).astype(float)
+
+
+def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
+    """Mede atendimento dentro da região, evasão e invasão.
+
+    internacoes: DataFrame com MUNIC_RES (onde o paciente mora) e MUNIC_MOV
+        (onde foi internado). Uma linha por internação, ou use
+        `coluna_contagem` se a tabela já vier somada.
+    mapa: DataFrame com as colunas `municipio` e `regiao`.
+    minimo: regiões com menos internações de moradores recebem um aviso.
+    """
+    regiao_de = _ler_mapa(mapa)
+
+    if coluna_contagem is None:
+        n = pd.Series(1, index=internacoes.index)
+    else:
+        n = pd.to_numeric(internacoes[coluna_contagem], errors="coerce")
+        if n.isna().any() or (n < 0).any() or (n % 1 != 0).any():
+            raise ValueError(f"'{coluna_contagem}' deve ter só inteiros >= 0.")
+
+    res = _codigo(internacoes["MUNIC_RES"])
+    mov = _codigo(internacoes["MUNIC_MOV"])
+    dados = pd.DataFrame(
+        {
+            "moradia": res.map(regiao_de),
+            "atendimento": mov.map(regiao_de),
+            "n": n.astype("int64"),
+        }
+    )
+
+    invalido = res.isna() | mov.isna()
+    fora_do_mapa = ~invalido & dados.moradia.isna() & dados.atendimento.isna()
+    usados = dados[~invalido & ~fora_do_mapa]
+
+    dentro = usados.moradia == usados.atendimento
+    regioes = pd.DataFrame(index=pd.Index(sorted(regiao_de.unique()), name="regiao"))
+
+    def somar(linhas, coluna):
+        soma = linhas.groupby(coluna)["n"].sum()
+        return soma.reindex(regioes.index, fill_value=0).astype("int64")
+
+    regioes["internacoes_residentes"] = somar(usados, "moradia")
+    regioes["atendidas_dentro"] = somar(usados[dentro], "moradia")
+    regioes["atendidas_fora"] = (
+        regioes.internacoes_residentes - regioes.atendidas_dentro
+    )
+    regioes["pct_dentro"] = _percentual(
+        regioes.atendidas_dentro, regioes.internacoes_residentes
+    )
+    regioes["pct_evasao"] = _percentual(
+        regioes.atendidas_fora, regioes.internacoes_residentes
+    )
+    regioes["atendimentos_na_regiao"] = somar(usados, "atendimento")
+    regioes["de_fora"] = regioes.atendimentos_na_regiao - regioes.atendidas_dentro
+    regioes["pct_invasao"] = _percentual(
+        regioes.de_fora, regioes.atendimentos_na_regiao
+    )
+
+    moradores_no_mapa = usados.moradia.notna()
+    resumo = {
+        "total": int(dados.n.sum()),
+        "usados": int(usados.n.sum()),
+        "fora_codigo_invalido": int(dados.n[invalido].sum()),
+        "fora_moradia_e_atendimento_fora_do_mapa": int(dados.n[fora_do_mapa].sum()),
+        "moradores_de_fora_atendidos_no_mapa": int(usados.n[~moradores_no_mapa].sum()),
+        "moradores_do_mapa_atendidos_fora_dele": int(
+            usados.n[usados.atendimento.isna()].sum()
+        ),
+    }
+    total_moradores = int(usados.n[moradores_no_mapa].sum())
+    resumo["pct_dentro_geral"] = (
+        100 * int(usados.n[dentro].sum()) / total_moradores if total_moradores else None
+    )
+
+    avisos = []
+    if resumo["fora_codigo_invalido"]:
+        avisos.append(
+            f"{resumo['fora_codigo_invalido']} internações com código de município "
+            "inválido ficaram de fora."
+        )
+    if total_moradores and not resumo["moradores_do_mapa_atendidos_fora_dele"]:
+        avisos.append(
+            "Nenhum morador aparece atendido fora do mapa. Se a tabela tem só os "
+            "hospitais de um estado, a evasão para outros estados não é contada."
+        )
+    pequenas = regioes.index[regioes.internacoes_residentes < minimo]
+    if len(pequenas):
+        avisos.append(
+            f"Regiões com menos de {minimo} internações de moradores: "
+            + ", ".join(map(str, pequenas))
+            + "."
+        )
+
+    saiu = usados[moradores_no_mapa & ~dentro]
+    destinos = (
+        saiu.assign(atendimento=saiu.atendimento.astype(object).fillna("Fora do mapa"))
+        .groupby(["moradia", "atendimento"], as_index=False)["n"]
+        .sum()
+        .rename(columns={"moradia": "regiao", "atendimento": "destino", "n": "internacoes"})
+    )
+    destinos["pct_das_saidas"] = _percentual(
+        destinos.internacoes,
+        destinos.groupby("regiao")["internacoes"].transform("sum"),
+    )
+    destinos = destinos.sort_values(
+        ["regiao", "internacoes"], ascending=[True, False], ignore_index=True
+    )
+
+    return Resultado(regioes.reset_index(), resumo, avisos, destinos)

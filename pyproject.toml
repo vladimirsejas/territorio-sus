@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "territorio-sus"
+version = "0.1.0"
+description = "Indicadores para avaliar regiões de saúde com dados do SUS"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Vladimir Queiroz Sejas" }]
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow"]
+
+[project.scripts]
+territorio-sus = "territorio_sus.__main__:main"
+
+[tool.setuptools]
+packages = ["territorio_sus"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
