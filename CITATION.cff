@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se usar este programa, cite-o com os dados abaixo."
+title: "territorio-sus: atendimento, evasão e invasão nas regiões de saúde do SUS"
+type: software
+authors:
+  - given-names: "Vladimir"
+    family-names: "Queiroz Sejas"
+    orcid: "https://orcid.org/0009-0001-6473-1879"
+    affiliation: "Fatec Rio Claro Prof. Álvares Gracioli"
+version: "0.2.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/vladimirsejas/territorio-sus"
+abstract: "Programa que baixa as internações do SUS (SIH/SUS) e mede, para cada região de saúde do Brasil, quanto ela atende os próprios moradores, quantos saem, para onde vão e quanto do atendimento vem de fora."
+keywords:
+  - SUS
+  - DataSUS
+  - regionalização
+  - saúde pública
