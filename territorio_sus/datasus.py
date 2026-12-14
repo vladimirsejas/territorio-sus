@@ -1,7 +1,9 @@
 """Baixa as internações (SIH/SUS, arquivos RD) direto do FTP do DataSUS."""
 
 import ftplib
+import os
 import time
+from pathlib import Path
 
 import pandas as pd
 
@@ -70,3 +72,34 @@ def baixar_internacoes(uf, ano, meses=None, avisar=print):
         .groupby(["MUNIC_RES", "MUNIC_MOV"], as_index=False)["internacoes"]
         .sum()
     )
+
+
+def baixar_brasil(ano, meses=None, parcial=None, avisar=print):
+    """Internações dos 26 estados e do Distrito Federal, um de cada vez.
+
+    Se `parcial` for informado, cada estado concluído é guardado nesse arquivo.
+    Rodando de novo depois de uma falha, o programa continua de onde parou.
+    O arquivo é apagado quando o país inteiro termina.
+    """
+    parcial = Path(parcial) if parcial else None
+    prontos = None
+    if parcial and parcial.is_file():
+        prontos = pd.read_csv(parcial, dtype={"uf": str, "MUNIC_RES": str, "MUNIC_MOV": str})
+    feitos = set() if prontos is None else set(prontos.uf)
+
+    for numero, uf in enumerate(UFS, start=1):
+        if uf in feitos:
+            avisar(f"Estado {numero} de {len(UFS)}: {uf} já estava baixado.")
+            continue
+        avisar(f"Estado {numero} de {len(UFS)}: {uf}")
+        estado = baixar_internacoes(uf, ano, meses, avisar=avisar).assign(uf=uf)
+        prontos = estado if prontos is None else pd.concat([prontos, estado])
+        if parcial:
+            temporario = parcial.with_name(parcial.name + ".tmp")
+            prontos.to_csv(temporario, index=False)
+            os.replace(temporario, parcial)
+
+    total = prontos.groupby(["MUNIC_RES", "MUNIC_MOV"], as_index=False)["internacoes"].sum()
+    if parcial:
+        parcial.unlink()
+    return total

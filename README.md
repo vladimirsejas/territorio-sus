@@ -1,6 +1,6 @@
 # territorio-sus
-regulação assistencial, dimensionamento e apoio à decisão no SUS
 
+Regulação assistencial, dimensionamento e apoio à decisão no SUS.
 
 **Sua região atende quem mora nela? Descubra com dois arquivos.**
 
@@ -25,19 +25,34 @@ exemplo são inventados.
 
 ## Baixar os dados do DataSUS
 
-Você não precisa procurar o arquivo de internações. Informe o estado e o ano:
+Você não precisa procurar arquivo nenhum. Informe o estado e o ano:
 
 ```
-python -m territorio_sus baixar SP 2025 --regioes regioes.csv
+python -m territorio_sus baixar SP 2025
+```
+
+Ou o país inteiro:
+
+```
+python -m territorio_sus baixar BR 2025
 ```
 
 O programa baixa os arquivos de cada mês, soma as internações por município de
-moradia e de atendimento, grava `internacoes_SP_2025.csv` e, com `--regioes`,
-já gera a planilha. Para um teste curto, use um mês de um estado pequeno:
-`python -m territorio_sus baixar AC 2025 --meses 1`.
+moradia e de atendimento, grava um `internacoes_*.csv` e a planilha
+`resultado_*.xlsx`. A lista das regiões de saúde já vem no pacote. Para usar
+outra divisão, passe `--regioes meu_arquivo.csv`. Para um teste curto, use um
+mês de um estado pequeno: `python -m territorio_sus baixar AC 2025 --meses 1`.
 
-Precisa de internet com acesso ao FTP do DataSUS. Estados grandes demoram. O
-pacote opcional `datasus-dbc` deixa a leitura mais rápida.
+- **Um estado só:** quem se interna em outro estado não aparece.
+- **BR:** são 324 arquivos por ano e demora muito. Se a internet cair, rode o
+  mesmo comando na mesma pasta: ele continua a partir do último estado
+  concluído.
+- É preciso internet com acesso ao FTP do DataSUS. O pacote opcional
+  `datasus-dbc` deixa a leitura mais rápida.
+
+A lista de regiões (5.572 municípios, 439 regiões) foi montada a partir da base
+territorial do DataSUS. As regiões mudam com o tempo; confira se ela vale para o
+ano analisado.
 
 ## O que já faz
 
@@ -80,3 +95,8 @@ print(resultado.avisos)
 ```
 python -m pytest
 ```
+
+## Como ajudar
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). As mudanças de cada versão estão no
+[CHANGELOG.md](CHANGELOG.md). Licença [MIT](LICENSE).

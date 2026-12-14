@@ -1,6 +1,7 @@
 """Uso:
 python -m territorio_sus INTERNACOES REGIOES [-o resultado.xlsx]
 python -m territorio_sus baixar UF ANO [--regioes REGIOES]
+python -m territorio_sus baixar BR ANO
 """
 
 import argparse
@@ -9,8 +10,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from .datasus import baixar_internacoes
-from .regioes import avaliar_regioes
+from .datasus import UFS, baixar_brasil, baixar_internacoes
+from .regioes import avaliar_regioes, mapa_do_brasil
 
 NOMES = {
     "regiao": "Região",
@@ -96,34 +97,53 @@ def gravar(resultado, saida):
 def baixar(argumentos):
     p = argparse.ArgumentParser(
         prog="territorio_sus baixar",
-        description="Baixa as internações de um estado e ano direto do DataSUS.",
+        description="Baixa as internações direto do DataSUS e gera a planilha das regiões.",
     )
-    p.add_argument("uf", help="sigla do estado, por exemplo SP")
+    p.add_argument("uf", help="sigla do estado (ex.: SP) ou BR para o país inteiro")
     p.add_argument("ano", type=int)
     p.add_argument("--meses", type=int, nargs="+", help="padrão: o ano inteiro")
-    p.add_argument("--regioes", help="se informado, já gera a planilha das regiões")
-    p.add_argument("-o", "--saida", default="resultado.xlsx", help="planilha de saída")
+    p.add_argument("--regioes", help="outra lista de regiões; o padrão é a que vem no pacote")
+    p.add_argument("-o", "--saida", help="planilha de saída")
     a = p.parse_args(argumentos)
 
-    nome = f"internacoes_{a.uf.upper()}_{a.ano}"
+    uf = a.uf.upper()
+    nome = f"{uf}_{a.ano}"
     if a.meses:
         nome += "_meses_" + "-".join(f"{m:02d}" for m in sorted(set(a.meses)))
+    saida = a.saida or f"resultado_{nome}.xlsx"
     try:
-        mapa = ler(a.regioes, ["municipio", "regiao"]) if a.regioes else None
-        internacoes = baixar_internacoes(a.uf, a.ano, a.meses)
-        internacoes.to_csv(f"{nome}.csv", index=False)
+        if uf != "BR" and uf not in UFS:
+            raise ValueError(f"Estado desconhecido: {a.uf}. Use a sigla (ex.: SP) ou BR.")
+        if a.regioes:
+            mapa = ler(a.regioes, ["municipio", "regiao"])
+        else:
+            mapa = mapa_do_brasil(None if uf == "BR" else uf)
+        if uf == "BR":
+            internacoes = baixar_brasil(a.ano, a.meses, parcial=f"parcial_{nome}.csv")
+        else:
+            internacoes = baixar_internacoes(uf, a.ano, a.meses)
+        internacoes.to_csv(f"internacoes_{nome}.csv", index=False)
         total = int(internacoes["internacoes"].sum())
-        print(f"{total} internações somadas em {nome}.csv")
-        if mapa is not None:
-            resultado = avaliar_regioes(internacoes, mapa, coluna_contagem="internacoes")
-            gravar(resultado, a.saida)
-            print(f"Planilha gravada em {a.saida}")
-            for aviso in resultado.avisos:
-                print(f"Aviso: {aviso}")
+        print(f"{total} internações somadas em internacoes_{nome}.csv")
+        resultado = avaliar_regioes(internacoes, mapa, coluna_contagem="internacoes")
+        if uf == "BR":
+            # O aviso sobre outros estados não vale quando o país inteiro entrou.
+            resultado.avisos[:] = [
+                x for x in resultado.avisos if not x.startswith("Nenhum morador")
+            ]
+        gravar(resultado, saida)
     except (ValueError, OSError) as erro:
         print(f"Erro: {erro}", file=sys.stderr)
         return 1
-    print("Atenção: só entram hospitais do estado baixado.")
+
+    print(f"Planilha gravada em {saida}")
+    geral = resultado.resumo["pct_dentro_geral"]
+    if geral is not None:
+        print(f"Atendidos na própria região: {geral:.1f}%")
+    for aviso in resultado.avisos:
+        print(f"Aviso: {aviso}")
+    if uf != "BR":
+        print("Atenção: só entram hospitais do estado baixado.")
     return 0
 
 

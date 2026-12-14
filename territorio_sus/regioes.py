@@ -1,6 +1,7 @@
 """Quanto cada região de saúde atende as internações dos próprios moradores."""
 
 from dataclasses import dataclass
+from importlib import resources
 
 import pandas as pd
 
@@ -19,6 +20,22 @@ class Resultado:
     resumo: dict
     avisos: list
     destinos: pd.DataFrame
+
+
+def mapa_do_brasil(uf=None):
+    """As regiões de saúde que vêm com o pacote (municipio, regiao, uf).
+
+    Informe a sigla de um estado para receber só as regiões dele.
+    """
+    arquivo = resources.files("territorio_sus") / "dados" / "regioes_saude.csv"
+    with arquivo.open(encoding="utf-8") as aberto:
+        tabela = pd.read_csv(aberto, dtype=str)
+    if uf is None:
+        return tabela
+    recorte = tabela[tabela.uf == uf.upper()].reset_index(drop=True)
+    if recorte.empty:
+        raise ValueError(f"Estado desconhecido: {uf}. Use a sigla, por exemplo SP.")
+    return recorte
 
 
 def _codigo(serie):

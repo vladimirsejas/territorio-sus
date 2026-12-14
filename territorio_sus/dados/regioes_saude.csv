@@ -1,0 +1,5573 @@
+municipio,regiao,uf
+110001,Zona da Mata - RO,RO
+110002,Vale do Jamari - RO,RO
+110003,Cone Sul - RO,RO
+110004,Café - RO,RO
+110005,Cone Sul - RO,RO
+110006,Cone Sul - RO,RO
+110007,Cone Sul - RO,RO
+110008,Vale do Guaporé - RO,RO
+110009,Café - RO,RO
+110010,Madeira-Mamoré - RO,RO
+110011,Central - RO,RO
+110012,Central - RO,RO
+110013,Vale do Jamari - RO,RO
+110014,Zona da Mata - RO,RO
+110015,Central - RO,RO
+110018,Café - RO,RO
+110020,Madeira-Mamoré - RO,RO
+110025,Central - RO,RO
+110026,Vale do Jamari - RO,RO
+110028,Zona da Mata - RO,RO
+110029,Zona da Mata - RO,RO
+110030,Cone Sul - RO,RO
+110032,Central - RO,RO
+110033,Madeira-Mamoré - RO,RO
+110034,Central - RO,RO
+110037,Zona da Mata - RO,RO
+110040,Vale do Jamari - RO,RO
+110045,Vale do Jamari - RO,RO
+110050,Zona da Mata - RO,RO
+110060,Vale do Jamari - RO,RO
+110070,Vale do Jamari - RO,RO
+110080,Madeira-Mamoré - RO,RO
+110090,Zona da Mata - RO,RO
+110092,Cone Sul - RO,RO
+110094,Vale do Jamari - RO,RO
+110100,Central - RO,RO
+110110,Madeira-Mamoré - RO,RO
+110120,Café - RO,RO
+110130,Central - RO,RO
+110140,Vale do Jamari - RO,RO
+110143,Central - RO,RO
+110145,Zona da Mata - RO,RO
+110146,Cone Sul - RO,RO
+110147,Café - RO,RO
+110148,Café - RO,RO
+110149,Vale do Guaporé - RO,RO
+110150,Vale do Guaporé - RO,RO
+110155,Central - RO,RO
+110160,Central - RO,RO
+110170,Central - RO,RO
+110175,Central - RO,RO
+110180,Central - RO,RO
+120001,Baixo Acre e Purus - AC,AC
+120005,Alto Acre - AC,AC
+120010,Alto Acre - AC,AC
+120013,Baixo Acre e Purus - AC,AC
+120017,Baixo Acre e Purus - AC,AC
+120020,Juruá e Tarauacá/Envira - AC,AC
+120025,Alto Acre - AC,AC
+120030,Juruá e Tarauacá/Envira - AC,AC
+120032,Baixo Acre e Purus - AC,AC
+120033,Juruá e Tarauacá/Envira - AC,AC
+120034,Baixo Acre e Purus - AC,AC
+120035,Juruá e Tarauacá/Envira - AC,AC
+120038,Baixo Acre e Purus - AC,AC
+120039,Juruá e Tarauacá/Envira - AC,AC
+120040,Baixo Acre e Purus - AC,AC
+120042,Juruá e Tarauacá/Envira - AC,AC
+120043,Baixo Acre e Purus - AC,AC
+120045,Baixo Acre e Purus - AC,AC
+120050,Baixo Acre e Purus - AC,AC
+120060,Juruá e Tarauacá/Envira - AC,AC
+120070,Alto Acre - AC,AC
+120080,Baixo Acre e Purus - AC,AC
+130002,Triângulo - AM,AM
+130006,Alto Solimões - AM,AM
+130008,Rio Negro e Solimões - AM,AM
+130010,Rio Negro e Solimões - AM,AM
+130014,Rio Madeira - AM,AM
+130020,Alto Solimões - AM,AM
+130030,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130040,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130050,Baixo Amazonas - AM,AM
+130060,Alto Solimões - AM,AM
+130063,Rio Negro e Solimões - AM,AM
+130068,Baixo Amazonas - AM,AM
+130070,Regional Purus - AM,AM
+130080,Rio Madeira - AM,AM
+130083,Rio Negro e Solimões - AM,AM
+130090,Regional Purus - AM,AM
+130100,Regional Juruá - AM,AM
+130110,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130115,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130120,Rio Negro e Solimões - AM,AM
+130130,Rio Negro e Solimões - AM,AM
+130140,Regional Juruá - AM,AM
+130150,Regional Juruá - AM,AM
+130160,Alto Solimões - AM,AM
+130165,Regional Juruá - AM,AM
+130170,Rio Madeira - AM,AM
+130180,Regional Juruá - AM,AM
+130185,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130190,Médio Amazonas - AM,AM
+130195,Regional Juruá - AM,AM
+130200,Médio Amazonas - AM,AM
+130210,Triângulo - AM,AM
+130220,Triângulo - AM,AM
+130230,Alto Solimões - AM,AM
+130240,Regional Purus - AM,AM
+130250,Rio Negro e Solimões - AM,AM
+130255,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130260,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130270,Rio Madeira - AM,AM
+130280,Triângulo - AM,AM
+130290,Baixo Amazonas - AM,AM
+130300,Baixo Amazonas - AM,AM
+130310,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130320,Rio Negro e Solimões - AM,AM
+130330,Rio Madeira - AM,AM
+130340,Baixo Amazonas - AM,AM
+130350,Regional Purus - AM,AM
+130353,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130356,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130360,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130370,Alto Solimões - AM,AM
+130380,"Manaus, Entorno e Alto Rio Negro - AM",AM
+130390,Alto Solimões - AM,AM
+130395,Médio Amazonas - AM,AM
+130400,Médio Amazonas - AM,AM
+130406,Alto Solimões - AM,AM
+130410,Regional Purus - AM,AM
+130420,Triângulo - AM,AM
+130423,Alto Solimões - AM,AM
+130426,Triângulo - AM,AM
+130430,Médio Amazonas - AM,AM
+130440,Médio Amazonas - AM,AM
+140002,Centro Norte - RR,RR
+140005,Centro Norte - RR,RR
+140010,Centro Norte - RR,RR
+140015,Centro Norte - RR,RR
+140017,Centro Norte - RR,RR
+140020,Sul - RR,RR
+140023,Sul - RR,RR
+140028,Sul - RR,RR
+140030,Centro Norte - RR,RR
+140040,Centro Norte - RR,RR
+140045,Centro Norte - RR,RR
+140047,Sul - RR,RR
+140050,Sul - RR,RR
+140060,Sul - RR,RR
+140070,Centro Norte - RR,RR
+150010,Tocantins - PA,PA
+150013,Carajás - PA,PA
+150020,Metropolitana II - PA,PA
+150030,Marajó I - PA,PA
+150034,Araguaia - PA,PA
+150040,Baixo Amazonas - PA,PA
+150050,Baixo Amazonas - PA,PA
+150060,Xingu - PA,PA
+150070,Marajó II - PA,PA
+150080,Metropolitana I - PA,PA
+150085,Xingu - PA,PA
+150090,Rio Caetés - PA,PA
+150095,Metropolitana III - PA,PA
+150100,Tapajós - PA,PA
+150110,Marajó II - PA,PA
+150120,Tocantins - PA,PA
+150125,Araguaia - PA,PA
+150130,Tocantins - PA,PA
+150140,Metropolitana I - PA,PA
+150145,Baixo Amazonas - PA,PA
+150150,Metropolitana I - PA,PA
+150157,Carajás - PA,PA
+150160,Rio Caetés - PA,PA
+150170,Rio Caetés - PA,PA
+150172,Xingu - PA,PA
+150175,Carajás - PA,PA
+150178,Lago de Tucuruí - PA,PA
+150180,Marajó II - PA,PA
+150190,Metropolitana II - PA,PA
+150195,Rio Caetés - PA,PA
+150200,Marajó I - PA,PA
+150210,Tocantins - PA,PA
+150215,Carajás - PA,PA
+150220,Rio Caetés - PA,PA
+150230,Metropolitana III - PA,PA
+150240,Metropolitana III - PA,PA
+150250,Marajó I - PA,PA
+150260,Metropolitana II - PA,PA
+150270,Araguaia - PA,PA
+150275,Metropolitana II - PA,PA
+150276,Araguaia - PA,PA
+150277,Carajás - PA,PA
+150280,Marajó II - PA,PA
+150285,Baixo Amazonas - PA,PA
+150290,Metropolitana III - PA,PA
+150293,Carajás - PA,PA
+150295,Carajás - PA,PA
+150300,Baixo Amazonas - PA,PA
+150304,Araguaia - PA,PA
+150307,Metropolitana III - PA,PA
+150309,Lago de Tucuruí - PA,PA
+150310,Marajó II - PA,PA
+150320,Metropolitana III - PA,PA
+150330,Tocantins - PA,PA
+150340,Metropolitana III - PA,PA
+150345,Metropolitana III - PA,PA
+150350,Metropolitana III - PA,PA
+150360,Tapajós - PA,PA
+150370,Carajás - PA,PA
+150375,Tapajós - PA,PA
+150380,Lago de Tucuruí - PA,PA
+150390,Baixo Amazonas - PA,PA
+150400,Tocantins - PA,PA
+150405,Metropolitana III - PA,PA
+150410,Metropolitana III - PA,PA
+150420,Carajás - PA,PA
+150430,Metropolitana III - PA,PA
+150440,Metropolitana III - PA,PA
+150442,Metropolitana I - PA,PA
+150445,Xingu - PA,PA
+150450,Marajó II - PA,PA
+150460,Tocantins - PA,PA
+150470,Tocantins - PA,PA
+150475,Baixo Amazonas - PA,PA
+150480,Baixo Amazonas - PA,PA
+150490,Marajó I - PA,PA
+150495,Metropolitana III - PA,PA
+150497,Carajás - PA,PA
+150500,Rio Caetés - PA,PA
+150503,Tapajós - PA,PA
+150506,Lago de Tucuruí - PA,PA
+150510,Baixo Amazonas - PA,PA
+150520,Tocantins - PA,PA
+150530,Baixo Amazonas - PA,PA
+150540,Rio Caetés - PA,PA
+150543,Araguaia - PA,PA
+150548,Xingu - PA,PA
+150549,Carajás - PA,PA
+150550,Metropolitana III - PA,PA
+150553,Carajás - PA,PA
+150555,Araguaia - PA,PA
+150560,Rio Caetés - PA,PA
+150563,Carajás - PA,PA
+150565,Baixo Amazonas - PA,PA
+150570,Marajó I - PA,PA
+150580,Marajó II - PA,PA
+150590,Xingu - PA,PA
+150600,Baixo Amazonas - PA,PA
+150610,Rio Caetés - PA,PA
+150611,Rio Caetés - PA,PA
+150613,Araguaia - PA,PA
+150616,Araguaia - PA,PA
+150618,Carajás - PA,PA
+150619,Tapajós - PA,PA
+150620,Rio Caetés - PA,PA
+150630,Marajó I - PA,PA
+150635,Metropolitana I - PA,PA
+150640,Marajó I - PA,PA
+150650,Metropolitana II - PA,PA
+150655,Rio Caetés - PA,PA
+150658,Araguaia - PA,PA
+150660,Metropolitana III - PA,PA
+150670,Araguaia - PA,PA
+150680,Baixo Amazonas - PA,PA
+150690,Rio Caetés - PA,PA
+150700,Metropolitana II - PA,PA
+150710,Metropolitana II - PA,PA
+150715,Carajás - PA,PA
+150720,Metropolitana III - PA,PA
+150730,Araguaia - PA,PA
+150740,Metropolitana III - PA,PA
+150745,Carajás - PA,PA
+150746,Metropolitana III - PA,PA
+150747,Rio Caetés - PA,PA
+150750,Carajás - PA,PA
+150760,Metropolitana III - PA,PA
+150770,Marajó I - PA,PA
+150775,Araguaia - PA,PA
+150780,Xingu - PA,PA
+150790,Marajó I - PA,PA
+150795,Tocantins - PA,PA
+150796,Metropolitana III - PA,PA
+150797,Baixo Amazonas - PA,PA
+150800,Metropolitana II - PA,PA
+150803,Rio Caetés - PA,PA
+150805,Tapajós - PA,PA
+150808,Araguaia - PA,PA
+150810,Lago de Tucuruí - PA,PA
+150812,Metropolitana III - PA,PA
+150815,Xingu - PA,PA
+150820,Metropolitana II - PA,PA
+150830,Rio Caetés - PA,PA
+150835,Xingu - PA,PA
+150840,Araguaia - PA,PA
+160005,Área Central - AP,AP
+160010,Área Norte - AP,AP
+160015,Área Central - AP,AP
+160020,Área Norte - AP,AP
+160021,Área Central - AP,AP
+160023,Área Central - AP,AP
+160025,Área Central - AP,AP
+160027,Área Sudoeste - AP,AP
+160030,Área Central - AP,AP
+160040,Área Sudoeste - AP,AP
+160050,Área Norte - AP,AP
+160053,Área Central - AP,AP
+160055,Área Norte - AP,AP
+160060,Área Sudoeste - AP,AP
+160070,Área Norte - AP,AP
+160080,Área Sudoeste - AP,AP
+170025,Cantão - TO,TO
+170030,Bico do Papagaio - TO,TO
+170035,Ilha do Bananal - TO,TO
+170040,Sudeste - TO,TO
+170070,Ilha do Bananal - TO,TO
+170100,Bico do Papagaio - TO,TO
+170105,Bico do Papagaio - TO,TO
+170110,Capim Dourado - TO,TO
+170130,Médio Norte Araguaia - TO,TO
+170190,Cantão - TO,TO
+170200,Ilha do Bananal - TO,TO
+170210,Médio Norte Araguaia - TO,TO
+170215,Médio Norte Araguaia - TO,TO
+170220,Bico do Papagaio - TO,TO
+170230,Cerrado Tocantins Araguaia - TO,TO
+170240,Sudeste - TO,TO
+170255,Bico do Papagaio - TO,TO
+170270,Sudeste - TO,TO
+170290,Bico do Papagaio - TO,TO
+170300,Médio Norte Araguaia - TO,TO
+170305,Cerrado Tocantins Araguaia - TO,TO
+170307,Médio Norte Araguaia - TO,TO
+170310,Cantão - TO,TO
+170320,Cerrado Tocantins Araguaia - TO,TO
+170330,Cerrado Tocantins Araguaia - TO,TO
+170360,Cerrado Tocantins Araguaia - TO,TO
+170370,Amor Perfeito - TO,TO
+170380,Bico do Papagaio - TO,TO
+170382,Bico do Papagaio - TO,TO
+170384,Médio Norte Araguaia - TO,TO
+170386,Ilha do Bananal - TO,TO
+170388,Médio Norte Araguaia - TO,TO
+170389,Bico do Papagaio - TO,TO
+170390,Cantão - TO,TO
+170410,Cerrado Tocantins Araguaia - TO,TO
+170460,Cantão - TO,TO
+170510,Amor Perfeito - TO,TO
+170550,Cerrado Tocantins Araguaia - TO,TO
+170555,Sudeste - TO,TO
+170560,Sudeste - TO,TO
+170600,Cerrado Tocantins Araguaia - TO,TO
+170610,Cantão - TO,TO
+170625,Ilha do Bananal - TO,TO
+170650,Médio Norte Araguaia - TO,TO
+170700,Sudeste - TO,TO
+170710,Cantão - TO,TO
+170720,Cantão - TO,TO
+170730,Ilha do Bananal - TO,TO
+170740,Bico do Papagaio - TO,TO
+170755,Amor Perfeito - TO,TO
+170765,Ilha do Bananal - TO,TO
+170770,Médio Norte Araguaia - TO,TO
+170820,Ilha do Bananal - TO,TO
+170825,Capim Dourado - TO,TO
+170830,Cerrado Tocantins Araguaia - TO,TO
+170900,Médio Norte Araguaia - TO,TO
+170930,Cerrado Tocantins Araguaia - TO,TO
+170950,Ilha do Bananal - TO,TO
+170980,Amor Perfeito - TO,TO
+171050,Cerrado Tocantins Araguaia - TO,TO
+171070,Bico do Papagaio - TO,TO
+171090,Cerrado Tocantins Araguaia - TO,TO
+171110,Cerrado Tocantins Araguaia - TO,TO
+171150,Ilha do Bananal - TO,TO
+171180,Cerrado Tocantins Araguaia - TO,TO
+171190,Cantão - TO,TO
+171195,Capim Dourado - TO,TO
+171200,Capim Dourado - TO,TO
+171215,Sudeste - TO,TO
+171240,Capim Dourado - TO,TO
+171245,Bico do Papagaio - TO,TO
+171250,Cantão - TO,TO
+171270,Amor Perfeito - TO,TO
+171280,Bico do Papagaio - TO,TO
+171320,Capim Dourado - TO,TO
+171330,Capim Dourado - TO,TO
+171360,Amor Perfeito - TO,TO
+171370,Cantão - TO,TO
+171380,Bico do Papagaio - TO,TO
+171395,Médio Norte Araguaia - TO,TO
+171420,Amor Perfeito - TO,TO
+171430,Bico do Papagaio - TO,TO
+171488,Médio Norte Araguaia - TO,TO
+171500,Cantão - TO,TO
+171510,Capim Dourado - TO,TO
+171515,Sudeste - TO,TO
+171525,Sudeste - TO,TO
+171550,Amor Perfeito - TO,TO
+171570,Cerrado Tocantins Araguaia - TO,TO
+171575,Ilha do Bananal - TO,TO
+171610,Cantão - TO,TO
+171620,Sudeste - TO,TO
+171630,Médio Norte Araguaia - TO,TO
+171650,Cerrado Tocantins Araguaia - TO,TO
+171660,Ilha do Bananal - TO,TO
+171665,Cerrado Tocantins Araguaia - TO,TO
+171670,Cerrado Tocantins Araguaia - TO,TO
+171700,Amor Perfeito - TO,TO
+171720,Médio Norte Araguaia - TO,TO
+171750,Cantão - TO,TO
+171780,Sudeste - TO,TO
+171790,Amor Perfeito - TO,TO
+171800,Sudeste - TO,TO
+171820,Amor Perfeito - TO,TO
+171830,Bico do Papagaio - TO,TO
+171840,Cerrado Tocantins Araguaia - TO,TO
+171845,Cantão - TO,TO
+171850,Cerrado Tocantins Araguaia - TO,TO
+171855,Bico do Papagaio - TO,TO
+171865,Sudeste - TO,TO
+171870,Capim Dourado - TO,TO
+171875,Capim Dourado - TO,TO
+171880,Bico do Papagaio - TO,TO
+171884,Ilha do Bananal - TO,TO
+171886,Médio Norte Araguaia - TO,TO
+171888,Cerrado Tocantins Araguaia - TO,TO
+171889,Ilha do Bananal - TO,TO
+171890,Amor Perfeito - TO,TO
+171900,Capim Dourado - TO,TO
+172000,Bico do Papagaio - TO,TO
+172010,Bico do Papagaio - TO,TO
+172015,Capim Dourado - TO,TO
+172020,Bico do Papagaio - TO,TO
+172025,Ilha do Bananal - TO,TO
+172030,Bico do Papagaio - TO,TO
+172049,Ilha do Bananal - TO,TO
+172065,Amor Perfeito - TO,TO
+172080,Bico do Papagaio - TO,TO
+172085,Ilha do Bananal - TO,TO
+172090,Sudeste - TO,TO
+172093,Sudeste - TO,TO
+172097,Ilha do Bananal - TO,TO
+172100,Capim Dourado - TO,TO
+172110,Capim Dourado - TO,TO
+172120,Bico do Papagaio - TO,TO
+172125,Cerrado Tocantins Araguaia - TO,TO
+172130,Cerrado Tocantins Araguaia - TO,TO
+172208,Médio Norte Araguaia - TO,TO
+172210,Médio Norte Araguaia - TO,TO
+210005,Açailândia - MA,MA
+210010,Caxias - MA,MA
+210015,Chapadinha - MA,MA
+210020,São Luís - MA,MA
+210030,Caxias - MA,MA
+210040,Bacabal - MA,MA
+210043,Codó - MA,MA
+210047,Santa Inês - MA,MA
+210050,Balsas - MA,MA
+210055,Zé Doca - MA,MA
+210060,Imperatriz - MA,MA
+210070,Itapecuru Mirim - MA,MA
+210080,Chapadinha - MA,MA
+210083,Pinheiro - MA,MA
+210087,Zé Doca - MA,MA
+210090,Chapadinha - MA,MA
+210095,Barra do Corda - MA,MA
+210100,Itapecuru Mirim - MA,MA
+210110,Rosário - MA,MA
+210120,Bacabal - MA,MA
+210125,Rosário - MA,MA
+210130,Pinheiro - MA,MA
+210135,Viana - MA,MA
+210140,Balsas - MA,MA
+210150,São João dos Patos - MA,MA
+210160,Barra do Corda - MA,MA
+210170,Rosário - MA,MA
+210173,Itapecuru Mirim - MA,MA
+210177,Santa Inês - MA,MA
+210180,São João dos Patos - MA,MA
+210190,Pinheiro - MA,MA
+210193,Pedreiras - MA,MA
+210197,Zé Doca - MA,MA
+210200,Santa Inês - MA,MA
+210203,Açailândia - MA,MA
+210207,Bacabal - MA,MA
+210210,Chapadinha - MA,MA
+210215,Bacabal - MA,MA
+210220,Caxias - MA,MA
+210230,São João dos Patos - MA,MA
+210232,Açailândia - MA,MA
+210235,Imperatriz - MA,MA
+210237,Rosário - MA,MA
+210240,Viana - MA,MA
+210250,Viana - MA,MA
+210255,Imperatriz - MA,MA
+210260,Zé Doca - MA,MA
+210270,Itapecuru Mirim - MA,MA
+210275,Presidente Dutra - MA,MA
+210280,Imperatriz - MA,MA
+210290,Zé Doca - MA,MA
+210300,Caxias - MA,MA
+210310,Pinheiro - MA,MA
+210312,Pinheiro - MA,MA
+210315,Zé Doca - MA,MA
+210317,Zé Doca - MA,MA
+210320,Chapadinha - MA,MA
+210325,Açailândia - MA,MA
+210330,Codó - MA,MA
+210340,Caxias - MA,MA
+210350,São João dos Patos - MA,MA
+210355,Bacabal - MA,MA
+210360,Codó - MA,MA
+210370,Pinheiro - MA,MA
+210375,Imperatriz - MA,MA
+210380,Presidente Dutra - MA,MA
+210390,Caxias - MA,MA
+210400,Pedreiras - MA,MA
+210405,Imperatriz - MA,MA
+210407,Balsas - MA,MA
+210408,Barra do Corda - MA,MA
+210409,Balsas - MA,MA
+210410,Balsas - MA,MA
+210420,Presidente Dutra - MA,MA
+210430,Zé Doca - MA,MA
+210440,Presidente Dutra - MA,MA
+210450,Presidente Dutra - MA,MA
+210455,Imperatriz - MA,MA
+210460,Presidente Dutra - MA,MA
+210462,Presidente Dutra - MA,MA
+210465,Santa Inês - MA,MA
+210467,Zé Doca - MA,MA
+210470,Presidente Dutra - MA,MA
+210480,Barra do Corda - MA,MA
+210490,Pinheiro - MA,MA
+210500,Rosário - MA,MA
+210510,Rosário - MA,MA
+210515,Santa Inês - MA,MA
+210520,Pedreiras - MA,MA
+210530,Imperatriz - MA,MA
+210535,Barra do Corda - MA,MA
+210540,Itapecuru Mirim - MA,MA
+210542,Açailândia - MA,MA
+210545,São João dos Patos - MA,MA
+210547,Barra do Corda - MA,MA
+210550,Imperatriz - MA,MA
+210560,Presidente Dutra - MA,MA
+210565,Zé Doca - MA,MA
+210570,Pedreiras - MA,MA
+210580,Pedreiras - MA,MA
+210590,Bacabal - MA,MA
+210592,São João dos Patos - MA,MA
+210594,Pedreiras - MA,MA
+210596,Pedreiras - MA,MA
+210598,Imperatriz - MA,MA
+210600,Pedreiras - MA,MA
+210610,Balsas - MA,MA
+210620,Zé Doca - MA,MA
+210630,Chapadinha - MA,MA
+210632,Zé Doca - MA,MA
+210635,Bacabal - MA,MA
+210637,Zé Doca - MA,MA
+210640,Chapadinha - MA,MA
+210650,Viana - MA,MA
+210660,Timon - MA,MA
+210663,Itapecuru Mirim - MA,MA
+210667,Chapadinha - MA,MA
+210670,São João dos Patos - MA,MA
+210675,Itapecuru Mirim - MA,MA
+210680,Pinheiro - MA,MA
+210690,Santa Inês - MA,MA
+210700,Imperatriz - MA,MA
+210710,Rosário - MA,MA
+210720,Itapecuru Mirim - MA,MA
+210725,Balsas - MA,MA
+210730,São João dos Patos - MA,MA
+210735,Zé Doca - MA,MA
+210740,Bacabal - MA,MA
+210745,Viana - MA,MA
+210750,São Luís - MA,MA
+210760,Viana - MA,MA
+210770,São João dos Patos - MA,MA
+210780,Timon - MA,MA
+210790,São João dos Patos - MA,MA
+210800,São João dos Patos - MA,MA
+210805,Chapadinha - MA,MA
+210810,Bacabal - MA,MA
+210820,Pedreiras - MA,MA
+210825,Pinheiro - MA,MA
+210830,Viana - MA,MA
+210840,Pinheiro - MA,MA
+210845,Codó - MA,MA
+210850,Santa Inês - MA,MA
+210860,Pinheiro - MA,MA
+210870,Santa Inês - MA,MA
+210880,Itapecuru Mirim - MA,MA
+210890,Pedreiras - MA,MA
+210900,Imperatriz - MA,MA
+210905,Pinheiro - MA,MA
+210910,Presidente Dutra - MA,MA
+210920,Rosário - MA,MA
+210923,Zé Doca - MA,MA
+210927,Pinheiro - MA,MA
+210930,Itapecuru Mirim - MA,MA
+210940,Rosário - MA,MA
+210945,São Luís - MA,MA
+210950,Balsas - MA,MA
+210955,Imperatriz - MA,MA
+210960,Rosário - MA,MA
+210970,Balsas - MA,MA
+210975,Presidente Dutra - MA,MA
+210980,Pinheiro - MA,MA
+210990,Santa Inês - MA,MA
+211000,Santa Inês - MA,MA
+211003,Zé Doca - MA,MA
+211010,Chapadinha - MA,MA
+211020,Rosário - MA,MA
+211023,Chapadinha - MA,MA
+211027,Rosário - MA,MA
+211030,Presidente Dutra - MA,MA
+211040,Itapecuru Mirim - MA,MA
+211050,Viana - MA,MA
+211060,Chapadinha - MA,MA
+211065,São João dos Patos - MA,MA
+211070,Presidente Dutra - MA,MA
+211080,Balsas - MA,MA
+211085,Açailândia - MA,MA
+211090,Timon - MA,MA
+211100,Viana - MA,MA
+211102,Santa Inês - MA,MA
+211105,Imperatriz - MA,MA
+211107,Caxias - MA,MA
+211110,São João dos Patos - MA,MA
+211120,São Luís - MA,MA
+211125,Presidente Dutra - MA,MA
+211130,São Luís - MA,MA
+211140,Bacabal - MA,MA
+211150,Codó - MA,MA
+211153,Açailândia - MA,MA
+211157,Balsas - MA,MA
+211160,Balsas - MA,MA
+211163,Barra do Corda - MA,MA
+211167,Pedreiras - MA,MA
+211170,Viana - MA,MA
+211172,Santa Inês - MA,MA
+211174,Presidente Dutra - MA,MA
+211176,Imperatriz - MA,MA
+211178,Pinheiro - MA,MA
+211180,Imperatriz - MA,MA
+211190,São João dos Patos - MA,MA
+211195,São João dos Patos - MA,MA
+211200,Balsas - MA,MA
+211210,Codó - MA,MA
+211220,Timon - MA,MA
+211223,Pedreiras - MA,MA
+211227,Santa Inês - MA,MA
+211230,Presidente Dutra - MA,MA
+211240,Pinheiro - MA,MA
+211245,Pinheiro - MA,MA
+211250,Chapadinha - MA,MA
+211260,Itapecuru Mirim - MA,MA
+211270,Itapecuru Mirim - MA,MA
+211280,Viana - MA,MA
+211285,Açailândia - MA,MA
+211290,Itapecuru Mirim - MA,MA
+211300,Bacabal - MA,MA
+211400,Zé Doca - MA,MA
+220005,Chapada Vale do Rio Itaim - PI,PI
+220010,Entre Rios - PI,PI
+220020,Entre Rios - PI,PI
+220025,Vale do Rio Guaribas - PI,PI
+220027,Vale do Rio Guaribas - PI,PI
+220030,Entre Rios - PI,PI
+220040,Entre Rios - PI,PI
+220045,Chapada das Mangabeiras - PI,PI
+220050,Entre Rios - PI,PI
+220060,Entre Rios - PI,PI
+220070,Serra da Capivara - PI,PI
+220080,Tabuleiros do Alto Parnaíba - PI,PI
+220090,Vale do Sambito - PI,PI
+220095,Vale do Rio Guaribas - PI,PI
+220100,Vale dos Rios Piauí e Itaueiras - PI,PI
+220105,Carnaubais - PI,PI
+220110,Chapada das Mangabeiras - PI,PI
+220115,Tabuleiros do Alto Parnaíba - PI,PI
+220117,Vale do Sambito - PI,PI
+220120,Cocais - PI,PI
+220130,Chapada das Mangabeiras - PI,PI
+220140,Entre Rios - PI,PI
+220150,Cocais - PI,PI
+220155,Vale do Canindé - PI,PI
+220157,Chapada Vale do Rio Itaim - PI,PI
+220160,Entre Rios - PI,PI
+220170,Vale dos Rios Piauí e Itaueiras - PI,PI
+220173,Chapada Vale do Rio Itaim - PI,PI
+220177,Carnaubais - PI,PI
+220180,Vale do Rio Guaribas - PI,PI
+220190,Chapada das Mangabeiras - PI,PI
+220191,Planície Litorânea - PI,PI
+220192,Serra da Capivara - PI,PI
+220194,Carnaubais - PI,PI
+220196,Cocais - PI,PI
+220198,Vale dos Rios Piauí e Itaueiras - PI,PI
+220200,Planície Litorânea - PI,PI
+220202,Carnaubais - PI,PI
+220205,Carnaubais - PI,PI
+220207,Vale do Canindé - PI,PI
+220208,Planície Litorânea - PI,PI
+220209,Chapada Vale do Rio Itaim - PI,PI
+220210,Vale do Canindé - PI,PI
+220211,Serra da Capivara - PI,PI
+220213,Vale do Rio Guaribas - PI,PI
+220217,Cocais - PI,PI
+220220,Carnaubais - PI,PI
+220225,Vale dos Rios Piauí e Itaueiras - PI,PI
+220230,Vale dos Rios Piauí e Itaueiras - PI,PI
+220240,Cocais - PI,PI
+220245,Serra da Capivara - PI,PI
+220250,Serra da Capivara - PI,PI
+220253,Planície Litorânea - PI,PI
+220255,Chapada Vale do Rio Itaim - PI,PI
+220260,Carnaubais - PI,PI
+220265,Planície Litorânea - PI,PI
+220270,Planície Litorânea - PI,PI
+220271,Carnaubais - PI,PI
+220272,Planície Litorânea - PI,PI
+220273,Entre Rios - PI,PI
+220275,Vale dos Rios Piauí e Itaueiras - PI,PI
+220277,Vale do Canindé - PI,PI
+220280,Vale do Canindé - PI,PI
+220285,Serra da Capivara - PI,PI
+220290,Chapada das Mangabeiras - PI,PI
+220300,Chapada das Mangabeiras - PI,PI
+220310,Chapada das Mangabeiras - PI,PI
+220320,Chapada das Mangabeiras - PI,PI
+220323,Chapada das Mangabeiras - PI,PI
+220325,Entre Rios - PI,PI
+220327,Chapada Vale do Rio Itaim - PI,PI
+220330,Entre Rios - PI,PI
+220335,Serra da Capivara - PI,PI
+220340,Vale do Rio Guaribas - PI,PI
+220342,Cocais - PI,PI
+220345,Serra da Capivara - PI,PI
+220350,Vale do Sambito - PI,PI
+220360,Vale dos Rios Piauí e Itaueiras - PI,PI
+220370,Cocais - PI,PI
+220375,Serra da Capivara - PI,PI
+220380,Vale dos Rios Piauí e Itaueiras - PI,PI
+220385,Vale do Canindé - PI,PI
+220390,Vale dos Rios Piauí e Itaueiras - PI,PI
+220400,Vale do Sambito - PI,PI
+220410,Vale dos Rios Piauí e Itaueiras - PI,PI
+220415,Chapada Vale do Rio Itaim - PI,PI
+220420,Vale do Rio Guaribas - PI,PI
+220430,Vale do Rio Guaribas - PI,PI
+220435,Vale do Rio Guaribas - PI,PI
+220440,Chapada das Mangabeiras - PI,PI
+220450,Vale dos Rios Piauí e Itaueiras - PI,PI
+220455,Serra da Capivara - PI,PI
+220460,Entre Rios - PI,PI
+220465,Planície Litorânea - PI,PI
+220470,Vale do Sambito - PI,PI
+220480,Vale do Rio Guaribas - PI,PI
+220490,Vale do Canindé - PI,PI
+220500,Vale do Rio Guaribas - PI,PI
+220510,Vale dos Rios Piauí e Itaueiras - PI,PI
+220515,Chapada Vale do Rio Itaim - PI,PI
+220520,Chapada Vale do Rio Itaim - PI,PI
+220525,Entre Rios - PI,PI
+220527,Carnaubais - PI,PI
+220530,Vale dos Rios Piauí e Itaueiras - PI,PI
+220535,Serra da Capivara - PI,PI
+220540,Cocais - PI,PI
+220545,Cocais - PI,PI
+220550,Entre Rios - PI,PI
+220551,Carnaubais - PI,PI
+220552,Chapada das Mangabeiras - PI,PI
+220553,Serra da Capivara - PI,PI
+220554,Entre Rios - PI,PI
+220555,Entre Rios - PI,PI
+220556,Serra da Capivara - PI,PI
+220557,Cocais - PI,PI
+220558,Entre Rios - PI,PI
+220559,Vale do Sambito - PI,PI
+220560,Vale dos Rios Piauí e Itaueiras - PI,PI
+220570,Planície Litorânea - PI,PI
+220580,Cocais - PI,PI
+220585,Cocais - PI,PI
+220590,Vale dos Rios Piauí e Itaueiras - PI,PI
+220595,Chapada Vale do Rio Itaim - PI,PI
+220600,Vale dos Rios Piauí e Itaueiras - PI,PI
+220605,Chapada Vale do Rio Itaim - PI,PI
+220610,Cocais - PI,PI
+220620,Entre Rios - PI,PI
+220630,Entre Rios - PI,PI
+220635,Cocais - PI,PI
+220640,Entre Rios - PI,PI
+220650,Vale do Rio Guaribas - PI,PI
+220660,Chapada das Mangabeiras - PI,PI
+220665,Chapada das Mangabeiras - PI,PI
+220667,Cocais - PI,PI
+220669,Planície Litorânea - PI,PI
+220670,Vale dos Rios Piauí e Itaueiras - PI,PI
+220672,Entre Rios - PI,PI
+220675,Carnaubais - PI,PI
+220680,Cocais - PI,PI
+220690,Vale do Sambito - PI,PI
+220695,Carnaubais - PI,PI
+220700,Vale do Canindé - PI,PI
+220710,Entre Rios - PI,PI
+220720,Chapada Vale do Rio Itaim - PI,PI
+220730,Vale dos Rios Piauí e Itaueiras - PI,PI
+220735,Vale dos Rios Piauí e Itaueiras - PI,PI
+220740,Chapada das Mangabeiras - PI,PI
+220750,Entre Rios - PI,PI
+220755,Vale do Rio Guaribas - PI,PI
+220760,Chapada das Mangabeiras - PI,PI
+220770,Planície Litorânea - PI,PI
+220775,Entre Rios - PI,PI
+220777,Chapada Vale do Rio Itaim - PI,PI
+220779,Entre Rios - PI,PI
+220780,Chapada Vale do Rio Itaim - PI,PI
+220785,Vale dos Rios Piauí e Itaueiras - PI,PI
+220790,Cocais - PI,PI
+220793,Serra da Capivara - PI,PI
+220795,Serra da Capivara - PI,PI
+220800,Vale do Rio Guaribas - PI,PI
+220810,Vale do Sambito - PI,PI
+220820,Vale do Rio Guaribas - PI,PI
+220830,Cocais - PI,PI
+220840,Cocais - PI,PI
+220850,Cocais - PI,PI
+220855,Vale dos Rios Piauí e Itaueiras - PI,PI
+220860,Vale do Sambito - PI,PI
+220865,Chapada Vale do Rio Itaim - PI,PI
+220870,Chapada das Mangabeiras - PI,PI
+220880,Entre Rios - PI,PI
+220885,Chapada das Mangabeiras - PI,PI
+220887,Vale dos Rios Piauí e Itaueiras - PI,PI
+220890,Tabuleiros do Alto Parnaíba - PI,PI
+220900,Vale dos Rios Piauí e Itaueiras - PI,PI
+220910,Vale do Rio Guaribas - PI,PI
+220915,Vale do Sambito - PI,PI
+220920,Chapada das Mangabeiras - PI,PI
+220930,Chapada das Mangabeiras - PI,PI
+220935,Vale do Rio Guaribas - PI,PI
+220937,Vale do Canindé - PI,PI
+220940,Vale do Rio Guaribas - PI,PI
+220945,Entre Rios - PI,PI
+220950,Vale do Canindé - PI,PI
+220955,Serra da Capivara - PI,PI
+220960,Vale do Sambito - PI,PI
+220965,Vale do Canindé - PI,PI
+220970,Vale dos Rios Piauí e Itaueiras - PI,PI
+220975,Chapada das Mangabeiras - PI,PI
+220980,Entre Rios - PI,PI
+220985,Vale do Rio Guaribas - PI,PI
+220987,Cocais - PI,PI
+220990,Carnaubais - PI,PI
+220995,Vale do Canindé - PI,PI
+220997,Cocais - PI,PI
+221000,Serra da Capivara - PI,PI
+221005,Cocais - PI,PI
+221010,Vale dos Rios Piauí e Itaueiras - PI,PI
+221020,Vale do Rio Guaribas - PI,PI
+221030,Vale do Rio Guaribas - PI,PI
+221035,Serra da Capivara - PI,PI
+221037,Vale do Rio Guaribas - PI,PI
+221038,Vale do Sambito - PI,PI
+221039,Vale dos Rios Piauí e Itaueiras - PI,PI
+221040,Carnaubais - PI,PI
+221050,Entre Rios - PI,PI
+221060,Serra da Capivara - PI,PI
+221062,Chapada das Mangabeiras - PI,PI
+221063,Tabuleiros do Alto Parnaíba - PI,PI
+221065,Carnaubais - PI,PI
+221070,Chapada Vale do Rio Itaim - PI,PI
+221080,Vale do Canindé - PI,PI
+221090,Vale dos Rios Piauí e Itaueiras - PI,PI
+221093,Vale do Rio Guaribas - PI,PI
+221095,Vale dos Rios Piauí e Itaueiras - PI,PI
+221097,Vale do Canindé - PI,PI
+221100,Entre Rios - PI,PI
+221110,Entre Rios - PI,PI
+221120,Tabuleiros do Alto Parnaíba - PI,PI
+221130,Vale do Sambito - PI,PI
+221135,Serra da Capivara - PI,PI
+221140,Vale do Sambito - PI,PI
+221150,Vale do Rio Guaribas - PI,PI
+221160,Vale do Rio Guaribas - PI,PI
+221170,Vale do Rio Guaribas - PI,PI
+230010,2ª RS Cariri - CE,CE
+230015,1ª RS Fortaleza - CE,CE
+230020,5ª  RS Sobral - CE,CE
+230030,2ª RS Cariri - CE,CE
+230040,3ª RS Sertão Central - CE,CE
+230050,5ª  RS Sobral - CE,CE
+230060,2ª RS Cariri - CE,CE
+230070,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230075,1ª RS Fortaleza - CE,CE
+230080,2ª RS Cariri - CE,CE
+230090,1ª RS Fortaleza - CE,CE
+230100,1ª RS Fortaleza - CE,CE
+230110,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230120,1ª RS Fortaleza - CE,CE
+230125,5ª  RS Sobral - CE,CE
+230130,2ª RS Cariri - CE,CE
+230140,1ª RS Fortaleza - CE,CE
+230150,3ª RS Sertão Central - CE,CE
+230160,2ª RS Cariri - CE,CE
+230170,2ª RS Cariri - CE,CE
+230180,2ª RS Cariri - CE,CE
+230185,3ª RS Sertão Central - CE,CE
+230190,2ª RS Cariri - CE,CE
+230195,1ª RS Fortaleza - CE,CE
+230200,2ª RS Cariri - CE,CE
+230205,5ª  RS Sobral - CE,CE
+230210,1ª RS Fortaleza - CE,CE
+230220,1ª RS Fortaleza - CE,CE
+230230,5ª  RS Sobral - CE,CE
+230240,3ª RS Sertão Central - CE,CE
+230250,2ª RS Cariri - CE,CE
+230260,5ª  RS Sobral - CE,CE
+230270,2ª RS Cariri - CE,CE
+230280,3ª RS Sertão Central - CE,CE
+230290,1ª RS Fortaleza - CE,CE
+230300,3ª RS Sertão Central - CE,CE
+230310,5ª  RS Sobral - CE,CE
+230320,2ª RS Cariri - CE,CE
+230330,2ª RS Cariri - CE,CE
+230340,5ª  RS Sobral - CE,CE
+230350,1ª RS Fortaleza - CE,CE
+230360,2ª RS Cariri - CE,CE
+230365,5ª  RS Sobral - CE,CE
+230370,1ª RS Fortaleza - CE,CE
+230380,2ª RS Cariri - CE,CE
+230390,5ª  RS Sobral - CE,CE
+230393,3ª RS Sertão Central - CE,CE
+230395,1ª RS Fortaleza - CE,CE
+230400,5ª  RS Sobral - CE,CE
+230410,5ª  RS Sobral - CE,CE
+230420,2ª RS Cariri - CE,CE
+230423,5ª  RS Sobral - CE,CE
+230425,5ª  RS Sobral - CE,CE
+230426,2ª RS Cariri - CE,CE
+230427,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230428,1ª RS Fortaleza - CE,CE
+230430,2ª RS Cariri - CE,CE
+230435,5ª  RS Sobral - CE,CE
+230440,1ª RS Fortaleza - CE,CE
+230445,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230450,5ª  RS Sobral - CE,CE
+230460,1ª RS Fortaleza - CE,CE
+230465,5ª  RS Sobral - CE,CE
+230470,5ª  RS Sobral - CE,CE
+230480,2ª RS Cariri - CE,CE
+230490,5ª  RS Sobral - CE,CE
+230495,1ª RS Fortaleza - CE,CE
+230500,5ª  RS Sobral - CE,CE
+230510,1ª RS Fortaleza - CE,CE
+230520,5ª  RS Sobral - CE,CE
+230523,1ª RS Fortaleza - CE,CE
+230526,3ª RS Sertão Central - CE,CE
+230530,5ª  RS Sobral - CE,CE
+230533,3ª RS Sertão Central - CE,CE
+230535,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230540,2ª RS Cariri - CE,CE
+230550,2ª RS Cariri - CE,CE
+230560,5ª  RS Sobral - CE,CE
+230565,5ª  RS Sobral - CE,CE
+230570,2ª RS Cariri - CE,CE
+230580,5ª  RS Sobral - CE,CE
+230590,5ª  RS Sobral - CE,CE
+230600,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230610,5ª  RS Sobral - CE,CE
+230620,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230625,1ª RS Fortaleza - CE,CE
+230630,1ª RS Fortaleza - CE,CE
+230640,1ª RS Fortaleza - CE,CE
+230650,1ª RS Fortaleza - CE,CE
+230655,5ª  RS Sobral - CE,CE
+230660,3ª RS Sertão Central - CE,CE
+230670,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230680,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230690,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230700,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230710,2ª RS Cariri - CE,CE
+230720,2ª RS Cariri - CE,CE
+230725,5ª  RS Sobral - CE,CE
+230730,2ª RS Cariri - CE,CE
+230740,2ª RS Cariri - CE,CE
+230750,2ª RS Cariri - CE,CE
+230760,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230763,3ª RS Sertão Central - CE,CE
+230765,1ª RS Fortaleza - CE,CE
+230770,1ª RS Fortaleza - CE,CE
+230780,5ª  RS Sobral - CE,CE
+230790,5ª  RS Sobral - CE,CE
+230800,5ª  RS Sobral - CE,CE
+230810,2ª RS Cariri - CE,CE
+230820,5ª  RS Sobral - CE,CE
+230830,2ª RS Cariri - CE,CE
+230835,3ª RS Sertão Central - CE,CE
+230837,1ª RS Fortaleza - CE,CE
+230840,2ª RS Cariri - CE,CE
+230850,2ª RS Cariri - CE,CE
+230860,5ª  RS Sobral - CE,CE
+230870,4ª RS Litoral Leste/Jaguaribe - CE,CE
+230880,5ª  RS Sobral - CE,CE
+230890,5ª  RS Sobral - CE,CE
+230900,5ª  RS Sobral - CE,CE
+230910,1ª RS Fortaleza - CE,CE
+230920,2ª RS Cariri - CE,CE
+230930,5ª  RS Sobral - CE,CE
+230940,5ª  RS Sobral - CE,CE
+230945,1ª RS Fortaleza - CE,CE
+230950,2ª RS Cariri - CE,CE
+230960,1ª RS Fortaleza - CE,CE
+230970,1ª RS Fortaleza - CE,CE
+230980,1ª RS Fortaleza - CE,CE
+230990,5ª  RS Sobral - CE,CE
+231000,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231010,1ª RS Fortaleza - CE,CE
+231020,1ª RS Fortaleza - CE,CE
+231025,1ª RS Fortaleza - CE,CE
+231030,3ª RS Sertão Central - CE,CE
+231040,3ª RS Sertão Central - CE,CE
+231050,3ª RS Sertão Central - CE,CE
+231060,2ª RS Cariri - CE,CE
+231070,1ª RS Fortaleza - CE,CE
+231080,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231085,1ª RS Fortaleza - CE,CE
+231090,2ª RS Cariri - CE,CE
+231095,5ª  RS Sobral - CE,CE
+231100,5ª  RS Sobral - CE,CE
+231110,2ª RS Cariri - CE,CE
+231120,2ª RS Cariri - CE,CE
+231123,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231126,5ª  RS Sobral - CE,CE
+231130,3ª RS Sertão Central - CE,CE
+231135,2ª RS Cariri - CE,CE
+231140,3ª RS Sertão Central - CE,CE
+231150,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231160,1ª RS Fortaleza - CE,CE
+231170,5ª  RS Sobral - CE,CE
+231180,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231190,2ª RS Cariri - CE,CE
+231195,2ª RS Cariri - CE,CE
+231200,5ª  RS Sobral - CE,CE
+231210,2ª RS Cariri - CE,CE
+231220,5ª  RS Sobral - CE,CE
+231230,5ª  RS Sobral - CE,CE
+231240,1ª RS Fortaleza - CE,CE
+231250,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231260,1ª RS Fortaleza - CE,CE
+231270,3ª RS Sertão Central - CE,CE
+231280,5ª  RS Sobral - CE,CE
+231290,5ª  RS Sobral - CE,CE
+231300,3ª RS Sertão Central - CE,CE
+231310,4ª RS Litoral Leste/Jaguaribe - CE,CE
+231320,5ª  RS Sobral - CE,CE
+231325,2ª RS Cariri - CE,CE
+231330,3ª RS Sertão Central - CE,CE
+231335,1ª RS Fortaleza - CE,CE
+231340,5ª  RS Sobral - CE,CE
+231350,1ª RS Fortaleza - CE,CE
+231355,1ª RS Fortaleza - CE,CE
+231360,5ª  RS Sobral - CE,CE
+231370,2ª RS Cariri - CE,CE
+231375,1ª RS Fortaleza - CE,CE
+231380,1ª RS Fortaleza - CE,CE
+231390,5ª  RS Sobral - CE,CE
+231395,5ª  RS Sobral - CE,CE
+231400,2ª RS Cariri - CE,CE
+231410,5ª  RS Sobral - CE,CE
+240010,4ª Região de Saúde - Caicó - RN,RN
+240020,8ª Região de Saúde - Açu - RN,RN
+240030,3ª Região de Saúde - João Câmara - RN,RN
+240040,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240050,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240060,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240070,8ª Região de Saúde - Açu - RN,RN
+240080,8ª Região de Saúde - Açu - RN,RN
+240090,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240100,2ª Região de Saúde - Mossoró - RN,RN
+240110,2ª Região de Saúde - Mossoró - RN,RN
+240120,1ª Região de Saúde - São José de Mipibu - RN,RN
+240130,2ª Região de Saúde - Mossoró - RN,RN
+240140,1ª Região de Saúde - São José de Mipibu - RN,RN
+240145,2ª Região de Saúde - Mossoró - RN,RN
+240150,5ª Região de Saúde - Santa Cruz - RN,RN
+240160,3ª Região de Saúde - João Câmara - RN,RN
+240165,4ª Região de Saúde - Caicó - RN,RN
+240170,5ª Região de Saúde - Santa Cruz - RN,RN
+240180,1ª Região de Saúde - São José de Mipibu - RN,RN
+240185,3ª Região de Saúde - João Câmara - RN,RN
+240190,3ª Região de Saúde - João Câmara - RN,RN
+240200,4ª Região de Saúde - Caicó - RN,RN
+240210,5ª Região de Saúde - Santa Cruz - RN,RN
+240220,1ª Região de Saúde - São José de Mipibu - RN,RN
+240230,2ª Região de Saúde - Mossoró - RN,RN
+240240,4ª Região de Saúde - Caicó - RN,RN
+240250,8ª Região de Saúde - Açu - RN,RN
+240260,3ª Região de Saúde - João Câmara - RN,RN
+240270,4ª Região de Saúde - Caicó - RN,RN
+240280,5ª Região de Saúde - Santa Cruz - RN,RN
+240290,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240300,4ª Região de Saúde - Caicó - RN,RN
+240310,4ª Região de Saúde - Caicó - RN,RN
+240320,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240325,7ª Região de Saúde - Metropolitana - RN,RN
+240330,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240340,4ª Região de Saúde - Caicó - RN,RN
+240350,1ª Região de Saúde - São José de Mipibu - RN,RN
+240360,7ª Região de Saúde - Metropolitana - RN,RN
+240370,2ª Região de Saúde - Mossoró - RN,RN
+240375,8ª Região de Saúde - Açu - RN,RN
+240380,4ª Região de Saúde - Caicó - RN,RN
+240390,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240400,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240410,3ª Região de Saúde - João Câmara - RN,RN
+240420,1ª Região de Saúde - São José de Mipibu - RN,RN
+240430,2ª Região de Saúde - Mossoró - RN,RN
+240440,2ª Região de Saúde - Mossoró - RN,RN
+240450,3ª Região de Saúde - João Câmara - RN,RN
+240460,3ª Região de Saúde - João Câmara - RN,RN
+240470,8ª Região de Saúde - Açu - RN,RN
+240480,4ª Região de Saúde - Caicó - RN,RN
+240485,8ª Região de Saúde - Açu - RN,RN
+240490,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240500,5ª Região de Saúde - Santa Cruz - RN,RN
+240510,3ª Região de Saúde - João Câmara - RN,RN
+240520,2ª Região de Saúde - Mossoró - RN,RN
+240530,5ª Região de Saúde - Santa Cruz - RN,RN
+240540,5ª Região de Saúde - Santa Cruz - RN,RN
+240550,3ª Região de Saúde - João Câmara - RN,RN
+240560,4ª Região de Saúde - Caicó - RN,RN
+240570,4ª Região de Saúde - Caicó - RN,RN
+240580,3ª Região de Saúde - João Câmara - RN,RN
+240590,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240600,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240610,4ª Região de Saúde - Caicó - RN,RN
+240615,1ª Região de Saúde - São José de Mipibu - RN,RN
+240620,1ª Região de Saúde - São José de Mipibu - RN,RN
+240630,1ª Região de Saúde - São José de Mipibu - RN,RN
+240640,5ª Região de Saúde - Santa Cruz - RN,RN
+240650,4ª Região de Saúde - Caicó - RN,RN
+240660,1ª Região de Saúde - São José de Mipibu - RN,RN
+240670,3ª Região de Saúde - João Câmara - RN,RN
+240680,5ª Região de Saúde - Santa Cruz - RN,RN
+240690,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240700,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240710,7ª Região de Saúde - Metropolitana - RN,RN
+240720,3ª Região de Saúde - João Câmara - RN,RN
+240725,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240730,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240740,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240750,3ª Região de Saúde - João Câmara - RN,RN
+240760,2ª Região de Saúde - Mossoró - RN,RN
+240770,1ª Região de Saúde - São José de Mipibu - RN,RN
+240780,1ª Região de Saúde - São José de Mipibu - RN,RN
+240790,1ª Região de Saúde - São José de Mipibu - RN,RN
+240800,2ª Região de Saúde - Mossoró - RN,RN
+240810,7ª Região de Saúde - Metropolitana - RN,RN
+240820,1ª Região de Saúde - São José de Mipibu - RN,RN
+240830,1ª Região de Saúde - São José de Mipibu - RN,RN
+240840,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240850,4ª Região de Saúde - Caicó - RN,RN
+240860,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240870,8ª Região de Saúde - Açu - RN,RN
+240880,3ª Região de Saúde - João Câmara - RN,RN
+240890,4ª Região de Saúde - Caicó - RN,RN
+240895,3ª Região de Saúde - João Câmara - RN,RN
+240910,1ª Região de Saúde - São José de Mipibu - RN,RN
+240920,1ª Região de Saúde - São José de Mipibu - RN,RN
+240930,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240933,5ª Região de Saúde - Santa Cruz - RN,RN
+240940,6ª Região de Saúde - Pau dos Ferros - RN,RN
+240950,3ª Região de Saúde - João Câmara - RN,RN
+240960,3ª Região de Saúde - João Câmara - RN,RN
+240970,3ª Região de Saúde - João Câmara - RN,RN
+240980,1ª Região de Saúde - São José de Mipibu - RN,RN
+240990,8ª Região de Saúde - Açu - RN,RN
+241000,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241010,3ª Região de Saúde - João Câmara - RN,RN
+241020,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241025,8ª Região de Saúde - Açu - RN,RN
+241030,5ª Região de Saúde - Santa Cruz - RN,RN
+241040,3ª Região de Saúde - João Câmara - RN,RN
+241050,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241060,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241070,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241080,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241090,3ª Região de Saúde - João Câmara - RN,RN
+241100,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241105,2ª Região de Saúde - Mossoró - RN,RN
+241110,5ª Região de Saúde - Santa Cruz - RN,RN
+241120,5ª Região de Saúde - Santa Cruz - RN,RN
+241140,4ª Região de Saúde - Caicó - RN,RN
+241142,4ª Região de Saúde - Caicó - RN,RN
+241150,1ª Região de Saúde - São José de Mipibu - RN,RN
+241160,3ª Região de Saúde - João Câmara - RN,RN
+241170,5ª Região de Saúde - Santa Cruz - RN,RN
+241180,4ª Região de Saúde - Caicó - RN,RN
+241190,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241200,7ª Região de Saúde - Metropolitana - RN,RN
+241210,4ª Região de Saúde - Caicó - RN,RN
+241220,1ª Região de Saúde - São José de Mipibu - RN,RN
+241230,5ª Região de Saúde - Santa Cruz - RN,RN
+241240,4ª Região de Saúde - Caicó - RN,RN
+241250,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241255,3ª Região de Saúde - João Câmara - RN,RN
+241260,5ª Região de Saúde - Santa Cruz - RN,RN
+241270,5ª Região de Saúde - Santa Cruz - RN,RN
+241280,8ª Região de Saúde - Açu - RN,RN
+241290,5ª Região de Saúde - Santa Cruz - RN,RN
+241300,4ª Região de Saúde - Caicó - RN,RN
+241310,5ª Região de Saúde - Santa Cruz - RN,RN
+241320,1ª Região de Saúde - São José de Mipibu - RN,RN
+241330,1ª Região de Saúde - São José de Mipibu - RN,RN
+241335,2ª Região de Saúde - Mossoró - RN,RN
+241340,4ª Região de Saúde - Caicó - RN,RN
+241350,1ª Região de Saúde - São José de Mipibu - RN,RN
+241355,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241360,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241370,5ª Região de Saúde - Santa Cruz - RN,RN
+241380,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241390,3ª Região de Saúde - João Câmara - RN,RN
+241400,5ª Região de Saúde - Santa Cruz - RN,RN
+241410,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241415,4ª Região de Saúde - Caicó - RN,RN
+241420,1ª Região de Saúde - São José de Mipibu - RN,RN
+241430,4ª Região de Saúde - Caicó - RN,RN
+241440,3ª Região de Saúde - João Câmara - RN,RN
+241445,8ª Região de Saúde - Açu - RN,RN
+241450,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241460,2ª Região de Saúde - Mossoró - RN,RN
+241470,1ª Região de Saúde - São José de Mipibu - RN,RN
+241475,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241480,1ª Região de Saúde - São José de Mipibu - RN,RN
+241490,6ª Região de Saúde - Pau dos Ferros - RN,RN
+241500,1ª Região de Saúde - São José de Mipibu - RN,RN
+250010,11ª Região - PB,PB
+250020,7ª Região - PB,PB
+250030,3ª Região - PB,PB
+250040,3ª Região - PB,PB
+250050,2ª Região - PB,PB
+250053,15ª Região - PB,PB
+250057,3ª Região - PB,PB
+250060,1ª Região Mata Atlântica - PB,PB
+250070,9ª Região - PB,PB
+250073,5ª Região - PB,PB
+250077,10ª Região - PB,PB
+250080,2ª Região - PB,PB
+250090,3ª Região - PB,PB
+250100,2ª Região - PB,PB
+250110,3ª Região - PB,PB
+250115,6ª Região - PB,PB
+250120,3ª Região - PB,PB
+250130,15ª Região - PB,PB
+250135,16ª Região - PB,PB
+250140,14ª Região - PB,PB
+250150,2ª Região - PB,PB
+250153,4ª Região - PB,PB
+250157,15ª Região - PB,PB
+250160,4ª Região - PB,PB
+250170,15ª Região - PB,PB
+250180,1ª Região Mata Atlântica - PB,PB
+250190,2ª Região - PB,PB
+250200,8ª Região - PB,PB
+250205,9ª Região - PB,PB
+250210,7ª Região - PB,PB
+250215,16ª Região - PB,PB
+250220,9ª Região - PB,PB
+250230,8ª Região - PB,PB
+250240,9ª Região - PB,PB
+250250,15ª Região - PB,PB
+250260,7ª Região - PB,PB
+250270,2ª Região - PB,PB
+250280,8ª Região - PB,PB
+250290,8ª Região - PB,PB
+250300,1ª Região Mata Atlântica - PB,PB
+250310,15ª Região - PB,PB
+250320,1ª Região Mata Atlântica - PB,PB
+250330,9ª Região - PB,PB
+250340,6ª Região - PB,PB
+250350,2ª Região - PB,PB
+250355,6ª Região - PB,PB
+250360,2ª Região - PB,PB
+250370,9ª Região - PB,PB
+250375,13ª Região - PB,PB
+250380,12ª Região - PB,PB
+250390,5ª Região - PB,PB
+250400,16ª Região - PB,PB
+250403,14ª Região - PB,PB
+250407,5ª Região - PB,PB
+250410,9ª Região - PB,PB
+250415,2ª Região - PB,PB
+250420,6ª Região - PB,PB
+250430,8ª Região - PB,PB
+250435,15ª Região - PB,PB
+250440,7ª Região - PB,PB
+250450,6ª Região - PB,PB
+250460,1ª Região Mata Atlântica - PB,PB
+250470,5ª Região - PB,PB
+250480,7ª Região - PB,PB
+250485,5ª Região - PB,PB
+250490,1ª Região Mata Atlântica - PB,PB
+250500,4ª Região - PB,PB
+250510,4ª Região - PB,PB
+250520,2ª Região - PB,PB
+250523,14ª Região - PB,PB
+250527,14ª Região - PB,PB
+250530,7ª Região - PB,PB
+250535,4ª Região - PB,PB
+250540,6ª Região - PB,PB
+250550,6ª Região - PB,PB
+250560,7ª Região - PB,PB
+250570,2ª Região - PB,PB
+250580,2ª Região - PB,PB
+250590,6ª Região - PB,PB
+250600,3ª Região - PB,PB
+250610,16ª Região - PB,PB
+250620,4ª Região - PB,PB
+250625,15ª Região - PB,PB
+250630,2ª Região - PB,PB
+250640,12ª Região - PB,PB
+250650,5ª Região - PB,PB
+250660,7ª Região - PB,PB
+250670,11ª Região - PB,PB
+250680,12ª Região - PB,PB
+250690,12ª Região - PB,PB
+250700,7ª Região - PB,PB
+250710,14ª Região - PB,PB
+250720,12ª Região - PB,PB
+250730,14ª Região - PB,PB
+250740,8ª Região - PB,PB
+250750,1ª Região Mata Atlântica - PB,PB
+250760,12ª Região - PB,PB
+250770,16ª Região - PB,PB
+250780,6ª Região - PB,PB
+250790,12ª Região - PB,PB
+250800,11ª Região - PB,PB
+250810,13ª Região - PB,PB
+250820,2ª Região - PB,PB
+250830,3ª Região - PB,PB
+250840,10ª Região - PB,PB
+250850,16ª Região - PB,PB
+250855,2ª Região - PB,PB
+250860,1ª Região Mata Atlântica - PB,PB
+250870,6ª Região - PB,PB
+250880,6ª Região - PB,PB
+250890,14ª Região - PB,PB
+250900,11ª Região - PB,PB
+250905,14ª Região - PB,PB
+250910,1ª Região Mata Atlântica - PB,PB
+250915,10ª Região - PB,PB
+250920,16ª Região - PB,PB
+250930,14ª Região - PB,PB
+250933,3ª Região - PB,PB
+250937,8ª Região - PB,PB
+250939,6ª Região - PB,PB
+250940,12ª Região - PB,PB
+250950,3ª Região - PB,PB
+250960,9ª Região - PB,PB
+250970,5ª Região - PB,PB
+250980,2ª Região - PB,PB
+250990,15ª Região - PB,PB
+251000,10ª Região - PB,PB
+251010,4ª Região - PB,PB
+251020,7ª Região - PB,PB
+251030,4ª Região - PB,PB
+251040,7ª Região - PB,PB
+251050,16ª Região - PB,PB
+251060,5ª Região - PB,PB
+251065,5ª Região - PB,PB
+251070,6ª Região - PB,PB
+251080,6ª Região - PB,PB
+251090,13ª Região - PB,PB
+251100,7ª Região - PB,PB
+251110,4ª Região - PB,PB
+251120,12ª Região - PB,PB
+251130,7ª Região - PB,PB
+251140,4ª Região - PB,PB
+251150,12ª Região - PB,PB
+251160,2ª Região - PB,PB
+251170,2ª Região - PB,PB
+251180,2ª Região - PB,PB
+251190,1ª Região Mata Atlântica - PB,PB
+251200,16ª Região - PB,PB
+251203,9ª Região - PB,PB
+251207,9ª Região - PB,PB
+251210,13ª Região - PB,PB
+251220,5ª Região - PB,PB
+251230,11ª Região - PB,PB
+251240,16ª Região - PB,PB
+251250,15ª Região - PB,PB
+251260,6ª Região - PB,PB
+251270,3ª Região - PB,PB
+251272,14ª Região - PB,PB
+251274,2ª Região - PB,PB
+251275,12ª Região - PB,PB
+251276,1ª Região Mata Atlântica - PB,PB
+251278,15ª Região - PB,PB
+251280,8ª Região - PB,PB
+251290,14ª Região - PB,PB
+251300,6ª Região - PB,PB
+251310,12ª Região - PB,PB
+251315,15ª Região - PB,PB
+251320,10ª Região - PB,PB
+251330,9ª Região - PB,PB
+251335,7ª Região - PB,PB
+251340,6ª Região - PB,PB
+251350,7ª Região - PB,PB
+251360,7ª Região - PB,PB
+251365,9ª Região - PB,PB
+251370,1ª Região Mata Atlântica - PB,PB
+251380,6ª Região - PB,PB
+251385,16ª Região - PB,PB
+251390,8ª Região - PB,PB
+251392,13ª Região - PB,PB
+251394,15ª Região - PB,PB
+251396,13ª Região - PB,PB
+251398,10ª Região - PB,PB
+251400,5ª Região - PB,PB
+251410,5ª Região - PB,PB
+251420,10ª Região - PB,PB
+251430,7ª Região - PB,PB
+251440,6ª Região - PB,PB
+251445,12ª Região - PB,PB
+251450,9ª Região - PB,PB
+251455,11ª Região - PB,PB
+251460,6ª Região - PB,PB
+251465,8ª Região - PB,PB
+251470,6ª Região - PB,PB
+251480,5ª Região - PB,PB
+251490,6ª Região - PB,PB
+251500,12ª Região - PB,PB
+251510,3ª Região - PB,PB
+251520,5ª Região - PB,PB
+251530,1ª Região Mata Atlântica - PB,PB
+251540,4ª Região - PB,PB
+251550,5ª Região - PB,PB
+251560,2ª Região - PB,PB
+251570,7ª Região - PB,PB
+251580,16ª Região - PB,PB
+251590,2ª Região - PB,PB
+251593,2ª Região - PB,PB
+251597,1ª Região Mata Atlântica - PB,PB
+251600,2ª Região - PB,PB
+251610,16ª Região - PB,PB
+251615,4ª Região - PB,PB
+251620,10ª Região - PB,PB
+251630,5ª Região - PB,PB
+251640,2ª Região - PB,PB
+251650,16ª Região - PB,PB
+251660,11ª Região - PB,PB
+251670,6ª Região - PB,PB
+251675,16ª Região - PB,PB
+251680,9ª Região - PB,PB
+251690,9ª Região - PB,PB
+251700,15ª Região - PB,PB
+251710,6ª Região - PB,PB
+251720,10ª Região - PB,PB
+251740,5ª Região - PB,PB
+260005,I Região de Saúde - PE,PE
+260010,X Região de Saúde - PE,PE
+260020,VIII Região de Saúde - PE,PE
+260030,IV Região de Saúde - PE,PE
+260040,III Região de Saúde - PE,PE
+260050,V Região de Saúde - PE,PE
+260060,IV Região de Saúde - PE,PE
+260070,XII Região de Saúde - PE,PE
+260080,IV Região de Saúde - PE,PE
+260090,III Região de Saúde - PE,PE
+260100,V Região de Saúde - PE,PE
+260105,I Região de Saúde - PE,PE
+260110,IX Região de Saúde - PE,PE
+260120,VI Região de Saúde - PE,PE
+260130,IV Região de Saúde - PE,PE
+260140,III Região de Saúde - PE,PE
+260150,III Região de Saúde - PE,PE
+260160,VII Região de Saúde - PE,PE
+260170,IV Região de Saúde - PE,PE
+260180,XI Região de Saúde - PE,PE
+260190,IV Região de Saúde - PE,PE
+260200,IX Região de Saúde - PE,PE
+260210,V Região de Saúde - PE,PE
+260220,II Região de Saúde - PE,PE
+260230,IV Região de Saúde - PE,PE
+260240,V Região de Saúde - PE,PE
+260250,X Região de Saúde - PE,PE
+260260,IV Região de Saúde - PE,PE
+260270,II Região de Saúde - PE,PE
+260280,VI Região de Saúde - PE,PE
+260290,I Região de Saúde - PE,PE
+260300,VIII Região de Saúde - PE,PE
+260310,IV Região de Saúde - PE,PE
+260320,V Região de Saúde - PE,PE
+260330,V Região de Saúde - PE,PE
+260340,XI Região de Saúde - PE,PE
+260345,I Região de Saúde - PE,PE
+260350,IV Região de Saúde - PE,PE
+260360,XII Região de Saúde - PE,PE
+260370,V Região de Saúde - PE,PE
+260380,V Região de Saúde - PE,PE
+260390,X Região de Saúde - PE,PE
+260392,XI Região de Saúde - PE,PE
+260400,II Região de Saúde - PE,PE
+260410,IV Região de Saúde - PE,PE
+260415,II Região de Saúde - PE,PE
+260420,III Região de Saúde - PE,PE
+260430,VII Região de Saúde - PE,PE
+260440,I Região de Saúde - PE,PE
+260450,I Região de Saúde - PE,PE
+260460,XII Região de Saúde - PE,PE
+260470,V Região de Saúde - PE,PE
+260480,III Região de Saúde - PE,PE
+260490,II Região de Saúde - PE,PE
+260500,IV Região de Saúde - PE,PE
+260510,VI Região de Saúde - PE,PE
+260515,VIII Região de Saúde - PE,PE
+260520,III Região de Saúde - PE,PE
+260530,IX Região de Saúde - PE,PE
+260540,II Região de Saúde - PE,PE
+260545,I Região de Saúde - PE,PE
+260550,XII Região de Saúde - PE,PE
+260560,XI Região de Saúde - PE,PE
+260570,XI Região de Saúde - PE,PE
+260580,IV Região de Saúde - PE,PE
+260590,III Região de Saúde - PE,PE
+260600,V Região de Saúde - PE,PE
+260610,I Região de Saúde - PE,PE
+260620,XII Região de Saúde - PE,PE
+260630,IX Região de Saúde - PE,PE
+260640,IV Região de Saúde - PE,PE
+260650,V Região de Saúde - PE,PE
+260660,VI Região de Saúde - PE,PE
+260670,IV Região de Saúde - PE,PE
+260680,I Região de Saúde - PE,PE
+260690,X Região de Saúde - PE,PE
+260700,VI Região de Saúde - PE,PE
+260710,X Região de Saúde - PE,PE
+260720,I Região de Saúde - PE,PE
+260730,IX Região de Saúde - PE,PE
+260740,XI Região de Saúde - PE,PE
+260750,V Região de Saúde - PE,PE
+260760,I Região de Saúde - PE,PE
+260765,XII Região de Saúde - PE,PE
+260770,X Região de Saúde - PE,PE
+260775,I Região de Saúde - PE,PE
+260780,XII Região de Saúde - PE,PE
+260790,I Região de Saúde - PE,PE
+260795,III Região de Saúde - PE,PE
+260800,IV Região de Saúde - PE,PE
+260805,VI Região de Saúde - PE,PE
+260810,II Região de Saúde - PE,PE
+260820,III Região de Saúde - PE,PE
+260825,V Região de Saúde - PE,PE
+260830,V Região de Saúde - PE,PE
+260840,IV Região de Saúde - PE,PE
+260845,II Região de Saúde - PE,PE
+260850,II Região de Saúde - PE,PE
+260860,V Região de Saúde - PE,PE
+260870,III Região de Saúde - PE,PE
+260875,VIII Região de Saúde - PE,PE
+260880,V Região de Saúde - PE,PE
+260890,II Região de Saúde - PE,PE
+260900,XII Região de Saúde - PE,PE
+260910,II Região de Saúde - PE,PE
+260915,VI Região de Saúde - PE,PE
+260920,III Região de Saúde - PE,PE
+260930,VII Região de Saúde - PE,PE
+260940,I Região de Saúde - PE,PE
+260950,II Região de Saúde - PE,PE
+260960,I Região de Saúde - PE,PE
+260970,II Região de Saúde - PE,PE
+260980,VIII Região de Saúde - PE,PE
+260990,IX Região de Saúde - PE,PE
+261000,III Região de Saúde - PE,PE
+261010,V Região de Saúde - PE,PE
+261020,IV Região de Saúde - PE,PE
+261030,V Região de Saúde - PE,PE
+261040,IX Região de Saúde - PE,PE
+261050,II Região de Saúde - PE,PE
+261060,II Região de Saúde - PE,PE
+261070,I Região de Saúde - PE,PE
+261080,VI Região de Saúde - PE,PE
+261090,IV Região de Saúde - PE,PE
+261100,VI Região de Saúde - PE,PE
+261110,VIII Região de Saúde - PE,PE
+261120,IV Região de Saúde - PE,PE
+261130,I Região de Saúde - PE,PE
+261140,III Região de Saúde - PE,PE
+261150,III Região de Saúde - PE,PE
+261153,X Região de Saúde - PE,PE
+261160,I Região de Saúde - PE,PE
+261170,IV Região de Saúde - PE,PE
+261180,III Região de Saúde - PE,PE
+261190,III Região de Saúde - PE,PE
+261200,IV Região de Saúde - PE,PE
+261210,II Região de Saúde - PE,PE
+261220,VII Região de Saúde - PE,PE
+261230,V Região de Saúde - PE,PE
+261240,IV Região de Saúde - PE,PE
+261245,IX Região de Saúde - PE,PE
+261247,XI Região de Saúde - PE,PE
+261250,IV Região de Saúde - PE,PE
+261255,IX Região de Saúde - PE,PE
+261260,VIII Região de Saúde - PE,PE
+261270,IV Região de Saúde - PE,PE
+261280,X Região de Saúde - PE,PE
+261290,III Região de Saúde - PE,PE
+261300,IV Região de Saúde - PE,PE
+261310,IV Região de Saúde - PE,PE
+261320,V Região de Saúde - PE,PE
+261330,IV Região de Saúde - PE,PE
+261340,III Região de Saúde - PE,PE
+261350,XI Região de Saúde - PE,PE
+261360,X Região de Saúde - PE,PE
+261370,I Região de Saúde - PE,PE
+261380,XII Região de Saúde - PE,PE
+261390,XI Região de Saúde - PE,PE
+261400,VII Região de Saúde - PE,PE
+261410,VI Região de Saúde - PE,PE
+261420,III Região de Saúde - PE,PE
+261430,IX Região de Saúde - PE,PE
+261440,X Região de Saúde - PE,PE
+261450,II Região de Saúde - PE,PE
+261460,X Região de Saúde - PE,PE
+261470,IV Região de Saúde - PE,PE
+261480,VI Região de Saúde - PE,PE
+261485,III Região de Saúde - PE,PE
+261500,IV Região de Saúde - PE,PE
+261510,V Região de Saúde - PE,PE
+261520,VII Região de Saúde - PE,PE
+261530,XII Região de Saúde - PE,PE
+261540,IV Região de Saúde - PE,PE
+261550,II Região de Saúde - PE,PE
+261560,IX Região de Saúde - PE,PE
+261570,XI Região de Saúde - PE,PE
+261580,VI Região de Saúde - PE,PE
+261590,X Região de Saúde - PE,PE
+261600,VI Região de Saúde - PE,PE
+261610,VII Região de Saúde - PE,PE
+261618,II Região de Saúde - PE,PE
+261620,IV Região de Saúde - PE,PE
+261630,II Região de Saúde - PE,PE
+261640,I Região de Saúde - PE,PE
+261650,III Região de Saúde - PE,PE
+270010,10ª Região de Saúde - AL,AL
+270020,5ª Região de Saúde - AL,AL
+270030,7ª Região de Saúde - AL,AL
+270040,4ª Região de Saúde - AL,AL
+270050,1ª Região de Saúde - AL,AL
+270060,1ª Região de Saúde - AL,AL
+270070,7ª Região de Saúde - AL,AL
+270080,8ª Região de Saúde - AL,AL
+270090,7ª Região de Saúde - AL,AL
+270100,5ª Região de Saúde - AL,AL
+270110,3ª Região de Saúde - AL,AL
+270120,8ª Região de Saúde - AL,AL
+270130,4ª Região de Saúde - AL,AL
+270135,3ª Região de Saúde - AL,AL
+270140,5ª Região de Saúde - AL,AL
+270150,7ª Região de Saúde - AL,AL
+270160,9ª Região de Saúde - AL,AL
+270170,4ª Região de Saúde - AL,AL
+270180,9ª Região de Saúde - AL,AL
+270190,4ª Região de Saúde - AL,AL
+270200,7ª Região de Saúde - AL,AL
+270210,3ª Região de Saúde - AL,AL
+270220,1ª Região de Saúde - AL,AL
+270230,6ª Região de Saúde - AL,AL
+270235,7ª Região de Saúde - AL,AL
+270240,10ª Região de Saúde - AL,AL
+270250,9ª Região de Saúde - AL,AL
+270255,8ª Região de Saúde - AL,AL
+270260,7ª Região de Saúde - AL,AL
+270270,6ª Região de Saúde - AL,AL
+270280,1ª Região de Saúde - AL,AL
+270290,7ª Região de Saúde - AL,AL
+270300,3ª Região de Saúde - AL,AL
+270310,8ª Região de Saúde - AL,AL
+270320,6ª Região de Saúde - AL,AL
+270330,10ª Região de Saúde - AL,AL
+270340,7ª Região de Saúde - AL,AL
+270350,2ª Região de Saúde - AL,AL
+270360,2ª Região de Saúde - AL,AL
+270370,7ª Região de Saúde - AL,AL
+270375,6ª Região de Saúde - AL,AL
+270380,3ª Região de Saúde - AL,AL
+270390,3ª Região de Saúde - AL,AL
+270400,5ª Região de Saúde - AL,AL
+270410,7ª Região de Saúde - AL,AL
+270420,7ª Região de Saúde - AL,AL
+270430,1ª Região de Saúde - AL,AL
+270440,7ª Região de Saúde - AL,AL
+270450,2ª Região de Saúde - AL,AL
+270460,9ª Região de Saúde - AL,AL
+270470,1ª Região de Saúde - AL,AL
+270480,8ª Região de Saúde - AL,AL
+270490,4ª Região de Saúde - AL,AL
+270500,10ª Região de Saúde - AL,AL
+270510,2ª Região de Saúde - AL,AL
+270520,1ª Região de Saúde - AL,AL
+270530,8ª Região de Saúde - AL,AL
+270540,9ª Região de Saúde - AL,AL
+270550,3ª Região de Saúde - AL,AL
+270560,3ª Região de Saúde - AL,AL
+270570,9ª Região de Saúde - AL,AL
+270580,10ª Região de Saúde - AL,AL
+270590,7ª Região de Saúde - AL,AL
+270600,9ª Região de Saúde - AL,AL
+270610,9ª Região de Saúde - AL,AL
+270620,9ª Região de Saúde - AL,AL
+270630,8ª Região de Saúde - AL,AL
+270640,9ª Região de Saúde - AL,AL
+270642,10ª Região de Saúde - AL,AL
+270644,1ª Região de Saúde - AL,AL
+270650,2ª Região de Saúde - AL,AL
+270660,4ª Região de Saúde - AL,AL
+270670,6ª Região de Saúde - AL,AL
+270680,6ª Região de Saúde - AL,AL
+270690,1ª Região de Saúde - AL,AL
+270700,4ª Região de Saúde - AL,AL
+270710,10ª Região de Saúde - AL,AL
+270720,9ª Região de Saúde - AL,AL
+270730,2ª Região de Saúde - AL,AL
+270740,2ª Região de Saúde - AL,AL
+270750,6ª Região de Saúde - AL,AL
+270760,4ª Região de Saúde - AL,AL
+270770,1ª Região de Saúde - AL,AL
+270780,5ª Região de Saúde - AL,AL
+270790,1ª Região de Saúde - AL,AL
+270800,9ª Região de Saúde - AL,AL
+270810,3ª Região de Saúde - AL,AL
+270820,6ª Região de Saúde - AL,AL
+270830,3ª Região de Saúde - AL,AL
+270840,9ª Região de Saúde - AL,AL
+270850,2ª Região de Saúde - AL,AL
+270860,5ª Região de Saúde - AL,AL
+270870,2ª Região de Saúde - AL,AL
+270880,7ª Região de Saúde - AL,AL
+270890,1ª Região de Saúde - AL,AL
+270895,9ª Região de Saúde - AL,AL
+270900,8ª Região de Saúde - AL,AL
+270910,7ª Região de Saúde - AL,AL
+270915,5ª Região de Saúde - AL,AL
+270920,7ª Região de Saúde - AL,AL
+270930,3ª Região de Saúde - AL,AL
+270940,4ª Região de Saúde - AL,AL
+280010,Propriá - SE,SE
+280020,Propriá - SE,SE
+280030,Aracaju - SE,SE
+280040,Estância - SE,SE
+280050,Itabaiana - SE,SE
+280060,Aracaju - SE,SE
+280067,Estância - SE,SE
+280070,Propriá - SE,SE
+280100,Itabaiana - SE,SE
+280110,Propriá - SE,SE
+280120,Nossa Senhora da Glória - SE,SE
+280130,Nossa Senhora do Socorro - SE,SE
+280140,Itabaiana - SE,SE
+280150,Nossa Senhora do Socorro - SE,SE
+280160,Propriá - SE,SE
+280170,Estância - SE,SE
+280190,Nossa Senhora do Socorro - SE,SE
+280200,Aracaju - SE,SE
+280210,Estância - SE,SE
+280220,Nossa Senhora da Glória - SE,SE
+280230,Itabaiana - SE,SE
+280240,Nossa Senhora da Glória - SE,SE
+280250,Nossa Senhora do Socorro - SE,SE
+280260,Nossa Senhora da Glória - SE,SE
+280270,Propriá - SE,SE
+280280,Estância - SE,SE
+280290,Itabaiana - SE,SE
+280300,Estância - SE,SE
+280310,Nossa Senhora da Glória - SE,SE
+280320,Aracaju - SE,SE
+280330,Nossa Senhora do Socorro - SE,SE
+280340,Propriá - SE,SE
+280350,Lagarto - SE,SE
+280360,Aracaju - SE,SE
+280370,Itabaiana - SE,SE
+280380,Propriá - SE,SE
+280390,Itabaiana - SE,SE
+280400,Nossa Senhora do Socorro - SE,SE
+280410,Itabaiana - SE,SE
+280420,Nossa Senhora da Glória - SE,SE
+280430,Propriá - SE,SE
+280440,Propriá - SE,SE
+280445,Itabaiana - SE,SE
+280450,Nossa Senhora da Glória - SE,SE
+280460,Nossa Senhora do Socorro - SE,SE
+280470,Propriá - SE,SE
+280480,Nossa Senhora do Socorro - SE,SE
+280490,Propriá - SE,SE
+280500,Itabaiana - SE,SE
+280510,Estância - SE,SE
+280520,Itabaiana - SE,SE
+280530,Nossa Senhora do Socorro - SE,SE
+280540,Nossa Senhora da Glória - SE,SE
+280550,Lagarto - SE,SE
+280560,Nossa Senhora da Glória - SE,SE
+280570,Propriá - SE,SE
+280580,Lagarto - SE,SE
+280590,Aracaju - SE,SE
+280600,Itabaiana - SE,SE
+280610,Nossa Senhora do Socorro - SE,SE
+280620,Lagarto - SE,SE
+280630,Estância - SE,SE
+280640,Propriá - SE,SE
+280650,Aracaju - SE,SE
+280660,Nossa Senhora do Socorro - SE,SE
+280670,Aracaju - SE,SE
+280680,Itabaiana - SE,SE
+280690,Propriá - SE,SE
+280700,Itabaiana - SE,SE
+280710,Lagarto - SE,SE
+280720,Nossa Senhora do Socorro - SE,SE
+280730,Propriá - SE,SE
+280740,Lagarto - SE,SE
+280750,Estância - SE,SE
+280760,Estância - SE,SE
+290010,Seabra - BA,BA
+290020,Paulo Afonso - BA,BA
+290030,Alagoinhas - BA,BA
+290035,Ribeira do Pombal - BA,BA
+290040,Serrinha - BA,BA
+290050,Brumado - BA,BA
+290060,Jequié - BA,BA
+290070,Alagoinhas - BA,BA
+290080,Teixeira de Freitas - BA,BA
+290090,Itabuna - BA,BA
+290100,Santo Antônio de Jesus - BA,BA
+290110,Feira de Santana - BA,BA
+290115,Irecê - BA,BA
+290120,Vitória da Conquista - BA,BA
+290130,Itaberaba - BA,BA
+290135,Senhor do Bonfim - BA,BA
+290140,Barreiras - BA,BA
+290150,Feira de Santana - BA,BA
+290160,Ribeira do Pombal - BA,BA
+290170,Feira de Santana - BA,BA
+290180,Senhor do Bonfim - BA,BA
+290190,Alagoinhas - BA,BA
+290195,Jequié - BA,BA
+290200,Brumado - BA,BA
+290205,Alagoinhas - BA,BA
+290210,Serrinha - BA,BA
+290220,Alagoinhas - BA,BA
+290225,Ilhéus - BA,BA
+290230,Santo Antônio de Jesus - BA,BA
+290240,Itabuna - BA,BA
+290250,Barreiras - BA,BA
+290260,Feira de Santana - BA,BA
+290265,Ribeira do Pombal - BA,BA
+290270,Ibotirama - BA,BA
+290280,Brumado - BA,BA
+290290,Vitória da Conquista - BA,BA
+290300,Irecê - BA,BA
+290310,Jequié - BA,BA
+290320,Barreiras - BA,BA
+290323,Irecê - BA,BA
+290327,Serrinha - BA,BA
+290330,Itabuna - BA,BA
+290340,Porto Seguro - BA,BA
+290350,Vitória da Conquista - BA,BA
+290360,Serrinha - BA,BA
+290370,Jequié - BA,BA
+290380,Itaberaba - BA,BA
+290390,Santa Maria da Vitória - BA,BA
+290395,Vitória da Conquista - BA,BA
+290400,Seabra - BA,BA
+290405,Itaberaba - BA,BA
+290410,Brumado - BA,BA
+290420,Guanambi - BA,BA
+290430,Jequié - BA,BA
+290440,Barreiras - BA,BA
+290450,Ibotirama - BA,BA
+290460,Brumado - BA,BA
+290470,Itabuna - BA,BA
+290475,Ibotirama - BA,BA
+290480,Itapetinga - BA,BA
+290485,Cruz das Almas - BA,BA
+290490,Cruz das Almas - BA,BA
+290500,Guanambi - BA,BA
+290510,Jacobina - BA,BA
+290515,Vitória da Conquista - BA,BA
+290520,Guanambi - BA,BA
+290530,Irecê - BA,BA
+290540,Valença - BA,BA
+290550,Jacobina - BA,BA
+290560,Itabuna - BA,BA
+290570,Camaçari - BA,BA
+290580,Valença - BA,BA
+290590,Juazeiro - BA,BA
+290600,Senhor do Bonfim - BA,BA
+290610,Santa Maria da Vitória - BA,BA
+290620,Irecê - BA,BA
+290630,Ilhéus - BA,BA
+290640,Feira de Santana - BA,BA
+290650,Salvador - BA,BA
+290660,Guanambi - BA,BA
+290670,Vitória da Conquista - BA,BA
+290680,Serrinha - BA,BA
+290682,Juazeiro - BA,BA
+290685,Feira de Santana - BA,BA
+290687,Jacobina - BA,BA
+290689,Vitória da Conquista - BA,BA
+290690,Teixeira de Freitas - BA,BA
+290700,Alagoinhas - BA,BA
+290710,Guanambi - BA,BA
+290720,Juazeiro - BA,BA
+290730,Santo Antônio de Jesus - BA,BA
+290740,Barreiras - BA,BA
+290750,Alagoinhas - BA,BA
+290755,Brumado - BA,BA
+290760,Irecê - BA,BA
+290770,Paulo Afonso - BA,BA
+290780,Ribeira do Pombal - BA,BA
+290790,Ribeira do Pombal - BA,BA
+290800,Itabuna - BA,BA
+290810,Santa Maria da Vitória - BA,BA
+290820,Cruz das Almas - BA,BA
+290830,Santo Antônio de Jesus - BA,BA
+290840,Serrinha - BA,BA
+290850,Feira de Santana - BA,BA
+290860,Camaçari - BA,BA
+290870,Vitória da Conquista - BA,BA
+290880,Brumado - BA,BA
+290890,Feira de Santana - BA,BA
+290900,Vitória da Conquista - BA,BA
+290910,Santa Maria da Vitória - BA,BA
+290920,Ribeira do Pombal - BA,BA
+290930,Santa Maria da Vitória - BA,BA
+290940,Barreiras - BA,BA
+290950,Jequié - BA,BA
+290960,Alagoinhas - BA,BA
+290970,Barreiras - BA,BA
+290980,Cruz das Almas - BA,BA
+290990,Juazeiro - BA,BA
+291000,Jequié - BA,BA
+291005,Camaçari - BA,BA
+291010,Brumado - BA,BA
+291020,Santo Antônio de Jesus - BA,BA
+291030,Santo Antônio de Jesus - BA,BA
+291040,Vitória da Conquista - BA,BA
+291050,Alagoinhas - BA,BA
+291060,Alagoinhas - BA,BA
+291070,Serrinha - BA,BA
+291072,Porto Seguro - BA,BA
+291075,Ribeira do Pombal - BA,BA
+291077,Guanambi - BA,BA
+291080,Feira de Santana - BA,BA
+291085,Senhor do Bonfim - BA,BA
+291090,Itapetinga - BA,BA
+291100,Itabuna - BA,BA
+291110,Barreiras - BA,BA
+291120,Valença - BA,BA
+291125,Feira de Santana - BA,BA
+291130,Irecê - BA,BA
+291140,Paulo Afonso - BA,BA
+291150,Itabuna - BA,BA
+291160,Cruz das Almas - BA,BA
+291165,Brumado - BA,BA
+291170,Guanambi - BA,BA
+291180,Porto Seguro - BA,BA
+291185,Ribeira do Pombal - BA,BA
+291190,Itaberaba - BA,BA
+291200,Guanambi - BA,BA
+291210,Itabuna - BA,BA
+291220,Brumado - BA,BA
+291230,Itapetinga - BA,BA
+291240,Irecê - BA,BA
+291250,Brumado - BA,BA
+291260,Itaberaba - BA,BA
+291270,Itabuna - BA,BA
+291280,Teixeira de Freitas - BA,BA
+291290,Jequié - BA,BA
+291300,Seabra - BA,BA
+291310,Irecê - BA,BA
+291320,Ibotirama - BA,BA
+291330,Feira de Santana - BA,BA
+291340,Guanambi - BA,BA
+291345,Valença - BA,BA
+291350,Itapetinga - BA,BA
+291360,Ilhéus - BA,BA
+291370,Alagoinhas - BA,BA
+291380,Feira de Santana - BA,BA
+291390,Jequié - BA,BA
+291400,Feira de Santana - BA,BA
+291410,Ibotirama - BA,BA
+291420,Jequié - BA,BA
+291430,Jequié - BA,BA
+291440,Seabra - BA,BA
+291450,Feira de Santana - BA,BA
+291460,Irecê - BA,BA
+291465,Porto Seguro - BA,BA
+291470,Itaberaba - BA,BA
+291480,Itabuna - BA,BA
+291490,Ilhéus - BA,BA
+291500,Itaberaba - BA,BA
+291510,Jequié - BA,BA
+291520,Jequié - BA,BA
+291530,Porto Seguro - BA,BA
+291535,Irecê - BA,BA
+291540,Itabuna - BA,BA
+291550,Itabuna - BA,BA
+291560,Teixeira de Freitas - BA,BA
+291570,Jequié - BA,BA
+291580,Itapetinga - BA,BA
+291590,Alagoinhas - BA,BA
+291600,Teixeira de Freitas - BA,BA
+291610,Salvador - BA,BA
+291620,Itabuna - BA,BA
+291630,Porto Seguro - BA,BA
+291640,Itapetinga - BA,BA
+291650,Alagoinhas - BA,BA
+291660,Itabuna - BA,BA
+291670,Jequié - BA,BA
+291680,Itapetinga - BA,BA
+291685,Santo Antônio de Jesus - BA,BA
+291690,Jequié - BA,BA
+291700,Senhor do Bonfim - BA,BA
+291710,Itapetinga - BA,BA
+291720,Brumado - BA,BA
+291730,Valença - BA,BA
+291733,Guanambi - BA,BA
+291735,Santa Maria da Vitória - BA,BA
+291740,Guanambi - BA,BA
+291750,Jacobina - BA,BA
+291760,Jequié - BA,BA
+291770,Senhor do Bonfim - BA,BA
+291780,Santo Antônio de Jesus - BA,BA
+291790,Alagoinhas - BA,BA
+291800,Jequié - BA,BA
+291810,Paulo Afonso - BA,BA
+291820,Santo Antônio de Jesus - BA,BA
+291830,Jequié - BA,BA
+291835,Irecê - BA,BA
+291840,Juazeiro - BA,BA
+291845,Teixeira de Freitas - BA,BA
+291850,Irecê - BA,BA
+291855,Itabuna - BA,BA
+291860,Brumado - BA,BA
+291870,Jequié - BA,BA
+291875,Guanambi - BA,BA
+291880,Santo Antônio de Jesus - BA,BA
+291890,Teixeira de Freitas - BA,BA
+291900,Itaberaba - BA,BA
+291905,Jequié - BA,BA
+291910,Serrinha - BA,BA
+291915,Irecê - BA,BA
+291920,Salvador - BA,BA
+291930,Seabra - BA,BA
+291940,Guanambi - BA,BA
+291950,Brumado - BA,BA
+291955,Barreiras - BA,BA
+291960,Itaberaba - BA,BA
+291970,Itapetinga - BA,BA
+291980,Brumado - BA,BA
+291990,Paulo Afonso - BA,BA
+291992,Salvador - BA,BA
+291995,Vitória da Conquista - BA,BA
+292000,Itapetinga - BA,BA
+292010,Jacobina - BA,BA
+292020,Guanambi - BA,BA
+292030,Brumado - BA,BA
+292040,Jequié - BA,BA
+292045,Barreiras - BA,BA
+292050,Jequié - BA,BA
+292060,Cruz das Almas - BA,BA
+292070,Itabuna - BA,BA
+292080,Itaberaba - BA,BA
+292090,Ilhéus - BA,BA
+292100,Camaçari - BA,BA
+292105,Guanambi - BA,BA
+292110,Teixeira de Freitas - BA,BA
+292120,Jacobina - BA,BA
+292130,Santo Antônio de Jesus - BA,BA
+292140,Jacobina - BA,BA
+292145,Vitória da Conquista - BA,BA
+292150,Serrinha - BA,BA
+292160,Ibotirama - BA,BA
+292170,Jacobina - BA,BA
+292180,Guanambi - BA,BA
+292190,Seabra - BA,BA
+292200,Teixeira de Freitas - BA,BA
+292205,Irecê - BA,BA
+292210,Feira de Santana - BA,BA
+292220,Santo Antônio de Jesus - BA,BA
+292225,Ibotirama - BA,BA
+292230,Cruz das Almas - BA,BA
+292240,Santo Antônio de Jesus - BA,BA
+292250,Santo Antônio de Jesus - BA,BA
+292260,Valença - BA,BA
+292265,Serrinha - BA,BA
+292270,Itapetinga - BA,BA
+292273,Feira de Santana - BA,BA
+292275,Valença - BA,BA
+292280,Jequié - BA,BA
+292285,Itaberaba - BA,BA
+292290,Ribeira do Pombal - BA,BA
+292300,Teixeira de Freitas - BA,BA
+292303,Seabra - BA,BA
+292305,Ribeira do Pombal - BA,BA
+292310,Ribeira do Pombal - BA,BA
+292320,Ibotirama - BA,BA
+292330,Alagoinhas - BA,BA
+292335,Jacobina - BA,BA
+292340,Guanambi - BA,BA
+292350,Seabra - BA,BA
+292360,Brumado - BA,BA
+292370,Ibotirama - BA,BA
+292380,Ribeira do Pombal - BA,BA
+292390,Itabuna - BA,BA
+292400,Paulo Afonso - BA,BA
+292405,Feira de Santana - BA,BA
+292410,Alagoinhas - BA,BA
+292420,Paulo Afonso - BA,BA
+292430,Seabra - BA,BA
+292440,Juazeiro - BA,BA
+292450,Guanambi - BA,BA
+292460,Senhor do Bonfim - BA,BA
+292465,Feira de Santana - BA,BA
+292467,Valença - BA,BA
+292470,Vitória da Conquista - BA,BA
+292480,Jacobina - BA,BA
+292490,Jequié - BA,BA
+292500,Vitória da Conquista - BA,BA
+292510,Vitória da Conquista - BA,BA
+292520,Camaçari - BA,BA
+292525,Senhor do Bonfim - BA,BA
+292530,Porto Seguro - BA,BA
+292540,Itapetinga - BA,BA
+292550,Teixeira de Freitas - BA,BA
+292560,Irecê - BA,BA
+292570,Vitória da Conquista - BA,BA
+292575,Santo Antônio de Jesus - BA,BA
+292580,Serrinha - BA,BA
+292590,Serrinha - BA,BA
+292593,Jacobina - BA,BA
+292595,Feira de Santana - BA,BA
+292600,Juazeiro - BA,BA
+292610,Serrinha - BA,BA
+292620,Barreiras - BA,BA
+292630,Feira de Santana - BA,BA
+292640,Guanambi - BA,BA
+292650,Ribeira do Pombal - BA,BA
+292660,Ribeira do Pombal - BA,BA
+292665,Vitória da Conquista - BA,BA
+292670,Brumado - BA,BA
+292680,Guanambi - BA,BA
+292690,Brumado - BA,BA
+292700,Alagoinhas - BA,BA
+292710,Paulo Afonso - BA,BA
+292720,Itaberaba - BA,BA
+292730,Santo Antônio de Jesus - BA,BA
+292740,Salvador - BA,BA
+292750,Feira de Santana - BA,BA
+292760,Paulo Afonso - BA,BA
+292770,Porto Seguro - BA,BA
+292780,Itabuna - BA,BA
+292790,Jequié - BA,BA
+292800,Serrinha - BA,BA
+292805,Ilhéus - BA,BA
+292810,Santa Maria da Vitória - BA,BA
+292820,Santa Maria da Vitória - BA,BA
+292830,Feira de Santana - BA,BA
+292840,Barreiras - BA,BA
+292850,Santo Antônio de Jesus - BA,BA
+292860,Salvador - BA,BA
+292870,Santo Antônio de Jesus - BA,BA
+292880,Feira de Santana - BA,BA
+292890,Barreiras - BA,BA
+292895,Serrinha - BA,BA
+292900,Cruz das Almas - BA,BA
+292905,Santa Maria da Vitória - BA,BA
+292910,Santo Antônio de Jesus - BA,BA
+292920,Salvador - BA,BA
+292925,Irecê - BA,BA
+292930,Feira de Santana - BA,BA
+292935,Itabuna - BA,BA
+292937,Jacobina - BA,BA
+292940,Santo Antônio de Jesus - BA,BA
+292950,Salvador - BA,BA
+292960,Cruz das Almas - BA,BA
+292970,Alagoinhas - BA,BA
+292975,Salvador - BA,BA
+292980,Jacobina - BA,BA
+292990,Seabra - BA,BA
+293000,Guanambi - BA,BA
+293010,Senhor do Bonfim - BA,BA
+293015,Santa Maria da Vitória - BA,BA
+293020,Juazeiro - BA,BA
+293030,Santa Maria da Vitória - BA,BA
+293040,Feira de Santana - BA,BA
+293050,Serrinha - BA,BA
+293060,Jacobina - BA,BA
+293070,Camaçari - BA,BA
+293075,Santa Maria da Vitória - BA,BA
+293076,Ribeira do Pombal - BA,BA
+293077,Juazeiro - BA,BA
+293080,Seabra - BA,BA
+293090,Barreiras - BA,BA
+293100,Brumado - BA,BA
+293105,Guanambi - BA,BA
+293110,Feira de Santana - BA,BA
+293120,Valença - BA,BA
+293130,Jacobina - BA,BA
+293135,Teixeira de Freitas - BA,BA
+293140,Feira de Santana - BA,BA
+293150,Serrinha - BA,BA
+293160,Santo Antônio de Jesus - BA,BA
+293170,Feira de Santana - BA,BA
+293180,Vitória da Conquista - BA,BA
+293190,Ribeira do Pombal - BA,BA
+293200,Juazeiro - BA,BA
+293210,Santo Antônio de Jesus - BA,BA
+293220,Itabuna - BA,BA
+293230,Itabuna - BA,BA
+293240,Irecê - BA,BA
+293245,Jacobina - BA,BA
+293250,Ilhéus - BA,BA
+293260,Guanambi - BA,BA
+293270,Ilhéus - BA,BA
+293280,Itaberaba - BA,BA
+293290,Valença - BA,BA
+293300,Serrinha - BA,BA
+293305,Jacobina - BA,BA
+293310,Jacobina - BA,BA
+293315,Jacobina - BA,BA
+293317,Santo Antônio de Jesus - BA,BA
+293320,Salvador - BA,BA
+293325,Teixeira de Freitas - BA,BA
+293330,Vitória da Conquista - BA,BA
+293340,Itaberaba - BA,BA
+293345,Barreiras - BA,BA
+293350,Valença - BA,BA
+293360,Irecê - BA,BA
+310010,Patrocínio/Monte Carmelo - MG,MG
+310020,Sete Lagoas - MG,MG
+310030,Manhuaçu - MG,MG
+310040,Ponte Nova - MG,MG
+310050,Ipatinga - MG,MG
+310060,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+310070,Uberaba - MG,MG
+310080,Campo Belo - MG,MG
+310090,Águas Formosas - MG,MG
+310100,Pedra azul - MG,MG
+310110,Resplendor - MG,MG
+310120,São Lourenço - MG,MG
+310130,São Lourenço - MG,MG
+310140,Poços de Caldas - MG,MG
+310150,Além Paraíba - MG,MG
+310160,Alfenas/Machado - MG,MG
+310163,Barbacena - MG,MG
+310170,Almenara/Jacinto - MG,MG
+310180,Governador Valadares - MG,MG
+310190,Passos - MG,MG
+310200,Alfenas/Machado - MG,MG
+310205,Manhuaçu - MG,MG
+310210,Barbacena - MG,MG
+310220,Governador Valadares - MG,MG
+310230,Ponte Nova - MG,MG
+310240,Serro - MG,MG
+310250,Ponte Nova - MG,MG
+310260,Poços de Caldas - MG,MG
+310270,Pedra azul - MG,MG
+310280,Lima Duarte - MG,MG
+310285,Teófilo Otoni/Malacacheta - MG,MG
+310290,Barbacena - MG,MG
+310300,Coronel Fabriciano/Timóteo - MG,MG
+310310,Muriaé - MG,MG
+310320,Sete Lagoas - MG,MG
+310330,Santos Dumont - MG,MG
+310340,Araçuaí - MG,MG
+310350,Uberlândia/Araguari - MG,MG
+310360,Lima Duarte - MG,MG
+310370,Viçosa - MG,MG
+310375,Uberlândia/Araguari - MG,MG
+310380,São Gotardo - MG,MG
+310390,Divinópolis - MG,MG
+310400,Araxá - MG,MG
+310410,Guaxupé - MG,MG
+310420,Formiga - MG,MG
+310430,Alfenas/Machado - MG,MG
+310440,Leopoldina/Cataguases - MG,MG
+310445,Turmalina/Minas Novas/Capelinha - MG,MG
+310450,Unaí/Paracatu - MG,MG
+310460,Leopoldina/Cataguases - MG,MG
+310470,Teófilo Otoni/Malacacheta - MG,MG
+310480,Curvelo - MG,MG
+310490,São Lourenço - MG,MG
+310500,Sete Lagoas - MG,MG
+310510,Formiga - MG,MG
+310520,Almenara/Jacinto - MG,MG
+310530,Alfenas/Machado - MG,MG
+310540,Itabira - MG,MG
+310550,Muriaé - MG,MG
+310560,Barbacena - MG,MG
+310570,Ponte Nova - MG,MG
+310590,São João Del Rei - MG,MG
+310600,João Monlevade - MG,MG
+310610,Juiz de Fora - MG,MG
+310620,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+310630,Ipatinga - MG,MG
+310640,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+310650,Araçuaí - MG,MG
+310660,Águas Formosas - MG,MG
+310665,Taiobeiras - MG,MG
+310670,Betim - MG,MG
+310680,Lima Duarte - MG,MG
+310690,São João Nepomuceno - MG,MG
+310700,Sete Lagoas - MG,MG
+310710,Três Pontas - MG,MG
+310720,Lima Duarte - MG,MG
+310730,Bocaiúva - MG,MG
+310740,Bom Despacho - MG,MG
+310750,Lima Duarte - MG,MG
+310760,Passos - MG,MG
+310770,Itabira - MG,MG
+310780,Caratinga - MG,MG
+310790,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+310800,São João Del Rei - MG,MG
+310810,Betim - MG,MG
+310820,Unaí/Paracatu - MG,MG
+310825,Januária - MG,MG
+310830,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+310840,Alfenas/Machado - MG,MG
+310850,Francisco Sá - MG,MG
+310855,João Pinheiro - MG,MG
+310860,Brasília de Minas - MG,MG
+310870,Ubá - MG,MG
+310880,Ipatinga - MG,MG
+310890,Itajubá - MG,MG
+310900,Betim - MG,MG
+310910,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+310920,Curvelo - MG,MG
+310925,Ipatinga - MG,MG
+310930,Unaí/Paracatu - MG,MG
+310940,Pirapora - MG,MG
+310945,Unaí/Paracatu - MG,MG
+310950,Guaxupé - MG,MG
+310960,Sete Lagoas - MG,MG
+310970,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+310980,Ituiutaba - MG,MG
+310990,Sete Lagoas - MG,MG
+311000,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+311010,Carangola - MG,MG
+311020,Viçosa - MG,MG
+311030,Poços de Caldas - MG,MG
+311040,Campo Belo - MG,MG
+311050,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311060,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311070,Três Corações - MG,MG
+311080,Itambacuri - MG,MG
+311090,Varginha  - MG,MG
+311100,Alfenas/Machado - MG,MG
+311110,Ituiutaba - MG,MG
+311115,Brasília de Minas - MG,MG
+311120,Campo Belo - MG,MG
+311130,Alfenas/Machado - MG,MG
+311140,Uberaba - MG,MG
+311150,Araxá - MG,MG
+311160,Alfenas/Machado - MG,MG
+311170,Viçosa - MG,MG
+311180,Ituiutaba - MG,MG
+311190,Campo Belo - MG,MG
+311200,Campo Belo - MG,MG
+311205,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+311210,Carangola - MG,MG
+311220,Barbacena - MG,MG
+311230,Turmalina/Minas Novas/Capelinha - MG,MG
+311240,Cássia - MG,MG
+311250,Sete Lagoas - MG,MG
+311260,Ituiutaba - MG,MG
+311265,Governador Valadares - MG,MG
+311270,Francisco Sá - MG,MG
+311280,Piumhi - MG,MG
+311290,Manhuaçu - MG,MG
+311300,Padre Paraíso - MG,MG
+311310,Conselheiro Lafaiete - MG,MG
+311320,Barbacena - MG,MG
+311330,Carangola - MG,MG
+311340,Caratinga - MG,MG
+311350,Diamantina/Itamarandiba - MG,MG
+311360,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311370,Nanuque - MG,MG
+311380,Guanhães - MG,MG
+311390,Três Corações - MG,MG
+311400,Oliveira/Santo Antônio do Amparo - MG,MG
+311410,São Lourenço - MG,MG
+311420,Divinópolis - MG,MG
+311430,São Gotardo - MG,MG
+311440,Passos - MG,MG
+311450,Oliveira/Santo Antônio do Amparo - MG,MG
+311455,Frutal/Iturama - MG,MG
+311460,Lavras - MG,MG
+311470,Alfenas/Machado - MG,MG
+311480,São Lourenço - MG,MG
+311490,Conselheiro Lafaiete - MG,MG
+311500,Uberlândia/Araguari - MG,MG
+311510,Cássia - MG,MG
+311520,São João Del Rei - MG,MG
+311530,Leopoldina/Cataguases - MG,MG
+311535,Itabira - MG,MG
+311540,Conselheiro Lafaiete - MG,MG
+311545,Padre Paraíso - MG,MG
+311547,Janaúba/Monte Azul - MG,MG
+311550,São Lourenço - MG,MG
+311560,Sete Lagoas - MG,MG
+311570,Mantena/Itabirinha - MG,MG
+311580,Ituiutaba - MG,MG
+311590,Juiz de Fora - MG,MG
+311600,Manhuaçu - MG,MG
+311610,Turmalina/Minas Novas/Capelinha - MG,MG
+311615,Unaí/Paracatu - MG,MG
+311620,Juiz de Fora - MG,MG
+311630,Barbacena - MG,MG
+311640,Cássia - MG,MG
+311650,Montes Claros  - MG,MG
+311660,Divinópolis - MG,MG
+311670,Ubá - MG,MG
+311680,Diamantina/Itamarandiba - MG,MG
+311690,Frutal/Iturama - MG,MG
+311700,Itaobim - MG,MG
+311710,Alfenas/Machado - MG,MG
+311720,Itajubá - MG,MG
+311730,Uberaba - MG,MG
+311740,Manhuaçu - MG,MG
+311750,Serro - MG,MG
+311760,Pará de Minas/Nova Serrana - MG,MG
+311770,São Lourenço - MG,MG
+311780,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311783,Januária - MG,MG
+311787,Vespasiano/Lagoa Santa - MG,MG
+311790,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311800,Congonhas - MG,MG
+311810,Diamantina/Itamarandiba - MG,MG
+311820,Uberaba - MG,MG
+311830,Conselheiro Lafaiete - MG,MG
+311840,Resplendor - MG,MG
+311850,Itajubá - MG,MG
+311860,Contagem - MG,MG
+311870,Três Pontas - MG,MG
+311880,Coração de Jesus - MG,MG
+311890,Sete Lagoas - MG,MG
+311900,Varginha  - MG,MG
+311910,Curvelo - MG,MG
+311920,Governador Valadares - MG,MG
+311930,Patrocínio/Monte Carmelo - MG,MG
+311940,Coronel Fabriciano/Timóteo - MG,MG
+311950,Araçuaí - MG,MG
+311960,Juiz de Fora - MG,MG
+311970,São João Del Rei - MG,MG
+311980,Bom Despacho - MG,MG
+311990,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+311995,Formiga - MG,MG
+312000,Coronel Fabriciano/Timóteo - MG,MG
+312010,Diamantina/Itamarandiba - MG,MG
+312015,Águas Formosas - MG,MG
+312020,Campo Belo - MG,MG
+312030,Francisco Sá - MG,MG
+312040,Conselheiro Lafaiete - MG,MG
+312050,São Lourenço - MG,MG
+312060,Betim - MG,MG
+312070,Patos de Minas - MG,MG
+312080,São Lourenço - MG,MG
+312083,Resplendor - MG,MG
+312087,Taiobeiras - MG,MG
+312090,Curvelo - MG,MG
+312100,Diamantina/Itamarandiba - MG,MG
+312110,Itajubá - MG,MG
+312120,Cássia - MG,MG
+312125,Uberaba - MG,MG
+312130,São João Nepomuceno - MG,MG
+312140,Congonhas - MG,MG
+312150,Barbacena - MG,MG
+312160,Diamantina/Itamarandiba - MG,MG
+312170,Ponte Nova - MG,MG
+312180,Coronel Fabriciano/Timóteo - MG,MG
+312190,Ubá - MG,MG
+312200,Carangola - MG,MG
+312210,Mantena/Itabirinha - MG,MG
+312220,Governador Valadares - MG,MG
+312230,Divinópolis - MG,MG
+312235,Pedra azul - MG,MG
+312240,Alfenas/Machado - MG,MG
+312245,Pedra azul - MG,MG
+312247,Unaí/Paracatu - MG,MG
+312250,Ipatinga - MG,MG
+312260,Guanhães - MG,MG
+312270,Ponte Nova - MG,MG
+312280,São Lourenço - MG,MG
+312290,Leopoldina/Cataguases - MG,MG
+312300,São João Del Rei - MG,MG
+312310,Guanhães - MG,MG
+312320,Bom Despacho - MG,MG
+312330,Ubá - MG,MG
+312340,Piumhi - MG,MG
+312350,Patrocínio/Monte Carmelo - MG,MG
+312352,Manhuaçu - MG,MG
+312360,Varginha  - MG,MG
+312370,Governador Valadares - MG,MG
+312380,Bocaiúva - MG,MG
+312385,Caratinga - MG,MG
+312390,Congonhas - MG,MG
+312400,Ubá - MG,MG
+312410,Betim - MG,MG
+312420,Carangola - MG,MG
+312430,Janaúba/Monte Azul - MG,MG
+312440,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+312450,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+312460,Além Paraíba - MG,MG
+312470,Bom Despacho - MG,MG
+312480,Patrocínio/Monte Carmelo - MG,MG
+312490,Muriaé - MG,MG
+312500,Juiz de Fora - MG,MG
+312510,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+312520,Alfenas/Machado - MG,MG
+312530,Carangola - MG,MG
+312540,Diamantina/Itamarandiba - MG,MG
+312550,Diamantina/Itamarandiba - MG,MG
+312560,Almenara/Jacinto - MG,MG
+312570,Curvelo - MG,MG
+312580,Governador Valadares - MG,MG
+312590,Itabira - MG,MG
+312595,Carangola - MG,MG
+312600,Betim - MG,MG
+312610,Formiga - MG,MG
+312620,Unaí/Paracatu - MG,MG
+312630,Passos - MG,MG
+312640,Sete Lagoas - MG,MG
+312650,Araçuaí - MG,MG
+312660,Bocaiúva - MG,MG
+312670,Francisco Sá - MG,MG
+312675,Teófilo Otoni/Malacacheta - MG,MG
+312680,Teófilo Otoni/Malacacheta - MG,MG
+312690,Governador Valadares - MG,MG
+312695,Diamantina/Itamarandiba - MG,MG
+312700,Frutal/Iturama - MG,MG
+312705,Águas Formosas - MG,MG
+312707,Salinas - MG,MG
+312710,Frutal/Iturama - MG,MG
+312720,Sete Lagoas - MG,MG
+312730,Governador Valadares - MG,MG
+312733,Janaúba/Monte Azul - MG,MG
+312735,Montes Claros  - MG,MG
+312737,Resplendor - MG,MG
+312738,Juiz de Fora - MG,MG
+312740,Itajubá - MG,MG
+312750,Governador Valadares - MG,MG
+312760,Diamantina/Itamarandiba - MG,MG
+312770,Governador Valadares - MG,MG
+312780,Francisco Sá - MG,MG
+312790,Patrocínio/Monte Carmelo - MG,MG
+312800,Guanhães - MG,MG
+312810,Piumhi - MG,MG
+312820,Ponte Nova - MG,MG
+312825,Bocaiúva - MG,MG
+312830,Guaxupé - MG,MG
+312840,Ubá - MG,MG
+312850,São João Nepomuceno - MG,MG
+312860,Patos de Minas - MG,MG
+312870,Guaxupé - MG,MG
+312880,Ubá - MG,MG
+312890,Patos de Minas - MG,MG
+312900,Ubá - MG,MG
+312910,Ituiutaba - MG,MG
+312920,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+312930,Ipatinga - MG,MG
+312940,Barbacena - MG,MG
+312950,Araxá - MG,MG
+312960,Pirapora - MG,MG
+312965,Brasília de Minas - MG,MG
+312970,Cássia - MG,MG
+312980,Contagem - MG,MG
+312990,Poços de Caldas - MG,MG
+313000,São João Del Rei - MG,MG
+313005,São Francisco - MG,MG
+313010,Betim - MG,MG
+313020,Pará de Minas/Nova Serrana - MG,MG
+313030,Formiga - MG,MG
+313040,Lavras - MG,MG
+313050,Três Pontas - MG,MG
+313055,Caratinga - MG,MG
+313060,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+313065,Taiobeiras - MG,MG
+313070,Uberlândia/Araguari - MG,MG
+313080,Lavras - MG,MG
+313090,Caratinga - MG,MG
+313100,Sete Lagoas - MG,MG
+313110,Curvelo - MG,MG
+313115,Ipatinga - MG,MG
+313120,Manhuaçu - MG,MG
+313130,Ipatinga - MG,MG
+313140,Ituiutaba - MG,MG
+313150,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+313160,Patrocínio/Monte Carmelo - MG,MG
+313170,Itabira - MG,MG
+313180,Mantena/Itabirinha - MG,MG
+313190,Ouro Preto - MG,MG
+313200,Montes Claros  - MG,MG
+313210,Januária - MG,MG
+313220,Itaúna - MG,MG
+313230,Padre Paraíso - MG,MG
+313240,Itajubá - MG,MG
+313250,Diamantina/Itamarandiba - MG,MG
+313260,Leopoldina/Cataguases - MG,MG
+313270,Itambacuri - MG,MG
+313280,Itabira - MG,MG
+313290,São Sebastião do Paraíso - MG,MG
+313300,São Lourenço - MG,MG
+313310,São Lourenço - MG,MG
+313320,Governador Valadares - MG,MG
+313330,Itaobim - MG,MG
+313340,Frutal/Iturama - MG,MG
+313350,Divinópolis - MG,MG
+313360,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+313370,Itaúna - MG,MG
+313375,Passos - MG,MG
+313380,Itaúna - MG,MG
+313390,Conselheiro Lafaiete - MG,MG
+313400,Itaobim - MG,MG
+313410,Resplendor - MG,MG
+313420,Ituiutaba - MG,MG
+313430,Lavras - MG,MG
+313440,Frutal/Iturama - MG,MG
+313450,Lavras - MG,MG
+313460,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+313470,Almenara/Jacinto - MG,MG
+313480,São Sebastião do Paraíso - MG,MG
+313490,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+313500,Coronel Fabriciano/Timóteo - MG,MG
+313505,Janaúba/Monte Azul - MG,MG
+313507,Governador Valadares - MG,MG
+313510,Janaúba/Monte Azul - MG,MG
+313520,Januária - MG,MG
+313530,Lagoa da Prata/Santo Antônio do Monte - MG,MG
+313535,Brasília de Minas - MG,MG
+313540,Congonhas - MG,MG
+313545,Araçuaí - MG,MG
+313550,Ponte Nova - MG,MG
+313560,Coração de Jesus - MG,MG
+313570,Sete Lagoas - MG,MG
+313580,Almenara/Jacinto - MG,MG
+313590,São Lourenço - MG,MG
+313600,Almenara/Jacinto - MG,MG
+313610,Ipatinga - MG,MG
+313620,João Monlevade - MG,MG
+313630,João Pinheiro - MG,MG
+313640,Bocaiúva - MG,MG
+313650,Almenara/Jacinto - MG,MG
+313652,Turmalina/Minas Novas/Capelinha - MG,MG
+313655,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+313657,Francisco Sá - MG,MG
+313660,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+313665,Betim - MG,MG
+313670,Juiz de Fora - MG,MG
+313680,Montes Claros  - MG,MG
+313690,Guaxupé - MG,MG
+313695,Manga - MG,MG
+313700,Teófilo Otoni/Malacacheta - MG,MG
+313710,Patos de Minas - MG,MG
+313720,Lagoa da Prata/Santo Antônio do Monte - MG,MG
+313730,Coração de Jesus - MG,MG
+313740,São João Del Rei - MG,MG
+313750,Patos de Minas - MG,MG
+313753,João Pinheiro - MG,MG
+313760,Vespasiano/Lagoa Santa - MG,MG
+313770,Manhuaçu - MG,MG
+313780,São Lourenço - MG,MG
+313790,Conselheiro Lafaiete - MG,MG
+313800,Leopoldina/Cataguases - MG,MG
+313810,Pirapora - MG,MG
+313820,Lavras - MG,MG
+313830,Pará de Minas/Nova Serrana - MG,MG
+313835,Turmalina/Minas Novas/Capelinha - MG,MG
+313840,Leopoldina/Cataguases - MG,MG
+313850,Lima Duarte - MG,MG
+313860,Lima Duarte - MG,MG
+313862,Frutal/Iturama - MG,MG
+313865,Brasília de Minas - MG,MG
+313867,Manhuaçu - MG,MG
+313868,Brasília de Minas - MG,MG
+313870,Lavras - MG,MG
+313880,Bom Despacho - MG,MG
+313890,Águas Formosas - MG,MG
+313900,Alfenas/Machado - MG,MG
+313910,São João Del Rei - MG,MG
+313920,Teófilo Otoni/Malacacheta - MG,MG
+313925,Janaúba/Monte Azul - MG,MG
+313930,Manga - MG,MG
+313940,Manhuaçu - MG,MG
+313950,Manhuaçu - MG,MG
+313960,Mantena/Itabirinha - MG,MG
+313970,Sete Lagoas - MG,MG
+313980,São João Nepomuceno - MG,MG
+313990,Itajubá - MG,MG
+314000,Ouro Preto - MG,MG
+314010,Governador Valadares - MG,MG
+314015,Betim - MG,MG
+314020,São João Nepomuceno - MG,MG
+314030,Coronel Fabriciano/Timóteo - MG,MG
+314040,Itajubá - MG,MG
+314050,Bom Despacho - MG,MG
+314053,Manhuaçu - MG,MG
+314055,Almenara/Jacinto - MG,MG
+314060,Guanhães - MG,MG
+314070,Betim - MG,MG
+314080,Juiz de Fora - MG,MG
+314085,Janaúba/Monte Azul - MG,MG
+314090,Manhuaçu - MG,MG
+314100,Janaúba/Monte Azul - MG,MG
+314110,Vespasiano/Lagoa Santa - MG,MG
+314120,São Gotardo - MG,MG
+314130,Formiga - MG,MG
+314140,Itaobim - MG,MG
+314150,Mantena/Itabirinha - MG,MG
+314160,Ubá - MG,MG
+314170,Ipatinga - MG,MG
+314180,Turmalina/Minas Novas/Capelinha - MG,MG
+314190,São Lourenço - MG,MG
+314200,Montes Claros  - MG,MG
+314210,Muriaé - MG,MG
+314220,Muriaé - MG,MG
+314225,Manga - MG,MG
+314230,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+314240,Bom Despacho - MG,MG
+314250,Curvelo - MG,MG
+314260,Varginha  - MG,MG
+314270,Manga - MG,MG
+314280,Uberlândia/Araguari - MG,MG
+314290,Janaúba/Monte Azul - MG,MG
+314300,Guaxupé - MG,MG
+314310,Patrocínio/Monte Carmelo - MG,MG
+314315,Itaobim - MG,MG
+314320,São Sebastião do Paraíso - MG,MG
+314330,Montes Claros  - MG,MG
+314340,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+314345,Taiobeiras - MG,MG
+314350,Sete Lagoas - MG,MG
+314360,Curvelo - MG,MG
+314370,Itabira - MG,MG
+314380,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+314390,Muriaé - MG,MG
+314400,Manhuaçu - MG,MG
+314410,Guaxupé - MG,MG
+314420,Governador Valadares - MG,MG
+314430,Nanuque - MG,MG
+314435,Ipatinga - MG,MG
+314437,Unaí/Paracatu - MG,MG
+314440,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+314450,São João Del Rei - MG,MG
+314460,Lavras - MG,MG
+314465,Taiobeiras - MG,MG
+314467,Mantena/Itabirinha - MG,MG
+314470,João Monlevade - MG,MG
+314480,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+314490,Itambacuri - MG,MG
+314500,Uberlândia/Araguari - MG,MG
+314505,Janaúba/Monte Azul - MG,MG
+314510,Passos - MG,MG
+314520,Pará de Minas/Nova Serrana - MG,MG
+314530,Teófilo Otoni/Malacacheta - MG,MG
+314535,Teófilo Otoni/Malacacheta - MG,MG
+314537,Salinas - MG,MG
+314540,Lima Duarte - MG,MG
+314545,Bocaiúva - MG,MG
+314550,São Lourenço - MG,MG
+314560,Oliveira/Santo Antônio do Amparo - MG,MG
+314570,Santos Dumont - MG,MG
+314580,Pará de Minas/Nova Serrana - MG,MG
+314585,Ponte Nova - MG,MG
+314587,Carangola - MG,MG
+314590,Congonhas - MG,MG
+314600,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+314610,Ouro Preto - MG,MG
+314620,Teófilo Otoni/Malacacheta - MG,MG
+314625,Salinas - MG,MG
+314630,Padre Paraíso - MG,MG
+314640,Sete Lagoas - MG,MG
+314650,Formiga - MG,MG
+314655,Janaúba/Monte Azul - MG,MG
+314660,Barbacena - MG,MG
+314670,Leopoldina/Cataguases - MG,MG
+314675,Almenara/Jacinto - MG,MG
+314690,Sete Lagoas - MG,MG
+314700,Unaí/Paracatu - MG,MG
+314710,Pará de Minas/Nova Serrana - MG,MG
+314720,Alfenas/Machado - MG,MG
+314730,Itajubá - MG,MG
+314740,Sete Lagoas - MG,MG
+314750,Itabira - MG,MG
+314760,São Lourenço - MG,MG
+314770,Oliveira/Santo Antônio do Amparo - MG,MG
+314780,Lima Duarte - MG,MG
+314790,Passos - MG,MG
+314795,Brasília de Minas - MG,MG
+314800,Patos de Minas - MG,MG
+314810,Patrocínio/Monte Carmelo - MG,MG
+314820,Muriaé - MG,MG
+314830,Viçosa - MG,MG
+314840,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+314850,Águas Formosas - MG,MG
+314860,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+314870,Pedra azul - MG,MG
+314875,Carangola - MG,MG
+314880,Viçosa - MG,MG
+314890,Lagoa da Prata/Santo Antônio do Monte - MG,MG
+314900,Carangola - MG,MG
+314910,Itajubá - MG,MG
+314915,Januária - MG,MG
+314920,Araxá - MG,MG
+314930,Vespasiano/Lagoa Santa - MG,MG
+314940,Lima Duarte - MG,MG
+314950,São João Nepomuceno - MG,MG
+314960,Pará de Minas/Nova Serrana - MG,MG
+314970,Divinópolis - MG,MG
+314980,Araxá - MG,MG
+314990,Lavras - MG,MG
+314995,Ipatinga - MG,MG
+315000,Itambacuri - MG,MG
+315010,Juiz de Fora - MG,MG
+315015,Caratinga - MG,MG
+315020,Ponte Nova - MG,MG
+315030,São João Del Rei - MG,MG
+315040,Betim - MG,MG
+315050,Piumhi - MG,MG
+315053,Coronel Fabriciano/Timóteo - MG,MG
+315057,São Francisco - MG,MG
+315060,Itaúna - MG,MG
+315070,Frutal/Iturama - MG,MG
+315080,Conselheiro Lafaiete - MG,MG
+315090,Itajubá - MG,MG
+315100,Itajubá - MG,MG
+315110,Além Paraíba - MG,MG
+315120,Pirapora - MG,MG
+315130,Ubá - MG,MG
+315140,Pará de Minas/Nova Serrana - MG,MG
+315150,Piumhi - MG,MG
+315160,Frutal/Iturama - MG,MG
+315170,Alfenas/Machado - MG,MG
+315180,Poços de Caldas - MG,MG
+315190,Manhuaçu - MG,MG
+315200,Sete Lagoas - MG,MG
+315210,Ponte Nova - MG,MG
+315213,Pirapora - MG,MG
+315217,Itaobim - MG,MG
+315220,Janaúba/Monte Azul - MG,MG
+315230,Viçosa - MG,MG
+315240,Teófilo Otoni/Malacacheta - MG,MG
+315250,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+315260,São Lourenço - MG,MG
+315270,São João Del Rei - MG,MG
+315280,Uberlândia/Araguari - MG,MG
+315290,São Sebastião do Paraíso - MG,MG
+315300,Araxá - MG,MG
+315310,Ubá - MG,MG
+315320,Curvelo - MG,MG
+315330,Diamantina/Itamarandiba - MG,MG
+315340,Patos de Minas - MG,MG
+315350,Manhuaçu - MG,MG
+315360,Sete Lagoas - MG,MG
+315370,Sete Lagoas - MG,MG
+315380,Conselheiro Lafaiete - MG,MG
+315390,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+315400,Ponte Nova - MG,MG
+315410,Leopoldina/Cataguases - MG,MG
+315415,Manhuaçu - MG,MG
+315420,São João Del Rei - MG,MG
+315430,Resplendor - MG,MG
+315440,Barbacena - MG,MG
+315445,Unaí/Paracatu - MG,MG
+315450,Janaúba/Monte Azul - MG,MG
+315460,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+315470,Lavras - MG,MG
+315480,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+315490,Ponte Nova - MG,MG
+315500,Ponte Nova - MG,MG
+315510,Almenara/Jacinto - MG,MG
+315520,Conselheiro Lafaiete - MG,MG
+315530,Betim - MG,MG
+315540,Juiz de Fora - MG,MG
+315550,São Gotardo - MG,MG
+315560,Taiobeiras - MG,MG
+315570,João Monlevade - MG,MG
+315580,Ubá - MG,MG
+315590,Lima Duarte - MG,MG
+315600,Guanhães - MG,MG
+315610,São João Del Rei - MG,MG
+315620,São João Nepomuceno - MG,MG
+315630,Ubá - MG,MG
+315640,Patrocínio/Monte Carmelo - MG,MG
+315645,Muriaé - MG,MG
+315650,Salinas - MG,MG
+315660,Almenara/Jacinto - MG,MG
+315670,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+315680,Guanhães - MG,MG
+315690,Uberaba - MG,MG
+315700,Salinas - MG,MG
+315710,Almenara/Jacinto - MG,MG
+315720,Itabira - MG,MG
+315725,Caratinga - MG,MG
+315727,Lima Duarte - MG,MG
+315730,Barbacena - MG,MG
+315733,São João Del Rei - MG,MG
+315737,Salinas - MG,MG
+315740,Ponte Nova - MG,MG
+315750,Governador Valadares - MG,MG
+315760,Pirapora - MG,MG
+315765,Águas Formosas - MG,MG
+315770,Araxá - MG,MG
+315780,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+315790,Manhuaçu - MG,MG
+315800,Itabira - MG,MG
+315810,Almenara/Jacinto - MG,MG
+315820,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+315830,Três Pontas - MG,MG
+315840,Leopoldina/Cataguases - MG,MG
+315850,Sete Lagoas - MG,MG
+315860,Juiz de Fora - MG,MG
+315870,Barbacena - MG,MG
+315880,Campo Belo - MG,MG
+315890,Manhuaçu - MG,MG
+315895,Ipatinga - MG,MG
+315900,Vespasiano/Lagoa Santa - MG,MG
+315910,Conselheiro Lafaiete - MG,MG
+315920,Poços de Caldas - MG,MG
+315930,Lima Duarte - MG,MG
+315935,Caratinga - MG,MG
+315940,Barbacena - MG,MG
+315950,Resplendor - MG,MG
+315960,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+315970,São Gotardo - MG,MG
+315980,Ituiutaba - MG,MG
+315990,Oliveira/Santo Antônio do Amparo - MG,MG
+316000,Além Paraíba - MG,MG
+316010,Ponte Nova - MG,MG
+316020,Serro - MG,MG
+316030,Almenara/Jacinto - MG,MG
+316040,Lagoa da Prata/Santo Antônio do Monte - MG,MG
+316045,Taiobeiras - MG,MG
+316050,Itabira - MG,MG
+316060,Curvelo - MG,MG
+316070,Santos Dumont - MG,MG
+316080,Três Corações - MG,MG
+316090,Congonhas - MG,MG
+316095,Caratinga - MG,MG
+316100,João Monlevade - MG,MG
+316105,Mantena/Itabirinha - MG,MG
+316110,São Francisco - MG,MG
+316120,Oliveira/Santo Antônio do Amparo - MG,MG
+316130,Frutal/Iturama - MG,MG
+316140,Muriaé - MG,MG
+316150,Ubá - MG,MG
+316160,Governador Valadares - MG,MG
+316165,Governador Valadares - MG,MG
+316170,Patos de Minas - MG,MG
+316180,Divinópolis - MG,MG
+316190,Itabira - MG,MG
+316200,Varginha  - MG,MG
+316210,São Gotardo - MG,MG
+316220,Passos - MG,MG
+316225,Coração de Jesus - MG,MG
+316230,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316240,Brasília de Minas - MG,MG
+316245,Manga - MG,MG
+316250,São João Del Rei - MG,MG
+316255,Manhuaçu - MG,MG
+316257,Mantena/Itabirinha - MG,MG
+316260,Ipatinga - MG,MG
+316265,Coração de Jesus - MG,MG
+316270,Taiobeiras - MG,MG
+316280,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+316290,São João Nepomuceno - MG,MG
+316292,Betim - MG,MG
+316294,Passos - MG,MG
+316295,Vespasiano/Lagoa Santa - MG,MG
+316300,Governador Valadares - MG,MG
+316310,Pará de Minas/Nova Serrana - MG,MG
+316320,Itajubá - MG,MG
+316330,Itambacuri - MG,MG
+316340,Ponte Nova - MG,MG
+316350,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+316360,Manhuaçu - MG,MG
+316370,São Lourenço - MG,MG
+316380,Viçosa - MG,MG
+316390,Passos - MG,MG
+316400,Ponte Nova - MG,MG
+316410,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+316420,São Francisco - MG,MG
+316430,Piumhi - MG,MG
+316440,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316443,Muriaé - MG,MG
+316447,Caratinga - MG,MG
+316450,Peçanha/São João Evangelista/Santa Maria do Suaçuí - MG,MG
+316460,Divinópolis - MG,MG
+316470,São Sebastião do Paraíso - MG,MG
+316480,Itabira - MG,MG
+316490,São Lourenço - MG,MG
+316500,São João Del Rei - MG,MG
+316510,São Sebastião do Paraíso - MG,MG
+316520,Três Corações - MG,MG
+316530,São João Del Rei - MG,MG
+316540,Itajubá - MG,MG
+316550,Governador Valadares - MG,MG
+316553,Contagem - MG,MG
+316555,Teófilo Otoni/Malacacheta - MG,MG
+316556,Ponte Nova - MG,MG
+316557,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316560,São João Nepomuceno - MG,MG
+316570,Ubá - MG,MG
+316580,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316590,Diamantina/Itamarandiba - MG,MG
+316600,Conselheiro Lafaiete - MG,MG
+316610,Guanhães - MG,MG
+316620,Barbacena - MG,MG
+316630,Ponte Nova - MG,MG
+316640,São Lourenço - MG,MG
+316650,Serro - MG,MG
+316660,Bom Despacho - MG,MG
+316670,Nanuque - MG,MG
+316680,Patos de Minas - MG,MG
+316690,Alfenas/Machado - MG,MG
+316695,Janaúba/Monte Azul - MG,MG
+316700,São Lourenço - MG,MG
+316710,Serro - MG,MG
+316720,Sete Lagoas - MG,MG
+316730,Ubá - MG,MG
+316740,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316750,Juiz de Fora - MG,MG
+316760,Manhuaçu - MG,MG
+316770,Governador Valadares - MG,MG
+316780,São Lourenço - MG,MG
+316790,Ubá - MG,MG
+316800,Taiobeiras - MG,MG
+316805,Manhuaçu - MG,MG
+316810,Araxá - MG,MG
+316820,Formiga - MG,MG
+316830,Belo Horizonte/Nova Lima/Santa Luzia   - MG,MG
+316840,Governador Valadares - MG,MG
+316850,Viçosa - MG,MG
+316860,Teófilo Otoni/Malacacheta - MG,MG
+316870,Coronel Fabriciano/Timóteo - MG,MG
+316880,São João Del Rei - MG,MG
+316890,São Gotardo - MG,MG
+316900,Ubá - MG,MG
+316905,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316910,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316920,Carangola - MG,MG
+316930,Três Corações - MG,MG
+316935,Curvelo - MG,MG
+316940,Três Pontas - MG,MG
+316950,Governador Valadares - MG,MG
+316960,Uberlândia/Araguari - MG,MG
+316970,Turmalina/Minas Novas/Capelinha - MG,MG
+316980,Pouso Alegre/Santa Rita do Sapucaí - MG,MG
+316990,Ubá - MG,MG
+317000,Brasília de Minas - MG,MG
+317005,Caratinga - MG,MG
+317010,Uberaba - MG,MG
+317020,Uberlândia/Araguari - MG,MG
+317030,Águas Formosas - MG,MG
+317040,Unaí/Paracatu - MG,MG
+317043,Frutal/Iturama - MG,MG
+317047,Unaí/Paracatu - MG,MG
+317050,Ponte Nova - MG,MG
+317052,São Francisco - MG,MG
+317057,Caratinga - MG,MG
+317060,Piumhi - MG,MG
+317065,Taiobeiras - MG,MG
+317070,Varginha  - MG,MG
+317075,Patos de Minas - MG,MG
+317080,Pirapora - MG,MG
+317090,Brasília de Minas - MG,MG
+317100,Patos de Minas - MG,MG
+317103,Janaúba/Monte Azul - MG,MG
+317107,Turmalina/Minas Novas/Capelinha - MG,MG
+317110,Uberaba - MG,MG
+317115,Caratinga - MG,MG
+317120,Vespasiano/Lagoa Santa - MG,MG
+317130,Viçosa - MG,MG
+317140,Muriaé - MG,MG
+317150,Governador Valadares - MG,MG
+317160,Araçuaí - MG,MG
+317170,São Lourenço - MG,MG
+317180,Guanhães - MG,MG
+317190,Governador Valadares - MG,MG
+317200,Ubá - MG,MG
+317210,Além Paraíba - MG,MG
+317220,Itajubá - MG,MG
+320010,Metropolitana - ES,ES
+320013,Central - ES,ES
+320016,Norte - ES,ES
+320020,Sul - ES,ES
+320030,Sul - ES,ES
+320035,Central - ES,ES
+320040,Sul - ES,ES
+320050,Sul - ES,ES
+320060,Metropolitana - ES,ES
+320070,Sul - ES,ES
+320080,Central - ES,ES
+320090,Norte - ES,ES
+320100,Norte - ES,ES
+320110,Sul - ES,ES
+320115,Metropolitana - ES,ES
+320120,Sul - ES,ES
+320130,Metropolitana - ES,ES
+320140,Sul - ES,ES
+320150,Central - ES,ES
+320160,Norte - ES,ES
+320170,Metropolitana - ES,ES
+320180,Sul - ES,ES
+320190,Metropolitana - ES,ES
+320200,Sul - ES,ES
+320210,Norte - ES,ES
+320220,Metropolitana - ES,ES
+320225,Central - ES,ES
+320230,Sul - ES,ES
+320240,Metropolitana - ES,ES
+320245,Metropolitana - ES,ES
+320250,Metropolitana - ES,ES
+320255,Sul - ES,ES
+320260,Sul - ES,ES
+320265,Sul - ES,ES
+320270,Metropolitana - ES,ES
+320280,Sul - ES,ES
+320290,Metropolitana - ES,ES
+320300,Sul - ES,ES
+320305,Norte - ES,ES
+320310,Sul - ES,ES
+320313,Metropolitana - ES,ES
+320316,Metropolitana - ES,ES
+320320,Central - ES,ES
+320330,Central - ES,ES
+320332,Sul - ES,ES
+320334,Metropolitana - ES,ES
+320335,Central - ES,ES
+320340,Sul - ES,ES
+320350,Norte - ES,ES
+320360,Norte - ES,ES
+320370,Sul - ES,ES
+320380,Sul - ES,ES
+320390,Norte - ES,ES
+320400,Central - ES,ES
+320405,Norte - ES,ES
+320410,Norte - ES,ES
+320420,Sul - ES,ES
+320425,Norte - ES,ES
+320430,Sul - ES,ES
+320435,Central - ES,ES
+320440,Sul - ES,ES
+320450,Metropolitana - ES,ES
+320455,Metropolitana - ES,ES
+320460,Metropolitana - ES,ES
+320465,Central - ES,ES
+320470,Central - ES,ES
+320480,Sul - ES,ES
+320490,Norte - ES,ES
+320495,Central - ES,ES
+320500,Metropolitana - ES,ES
+320501,Central - ES,ES
+320503,Sul - ES,ES
+320506,Metropolitana - ES,ES
+320510,Metropolitana - ES,ES
+320515,Norte - ES,ES
+320517,Central - ES,ES
+320520,Metropolitana - ES,ES
+320530,Metropolitana - ES,ES
+330010,Baia da Ilha Grande - RJ,RJ
+330015,Noroeste - RJ,RJ
+330020,Baixada Litorânea - RJ,RJ
+330022,Centro-Sul - RJ,RJ
+330023,Baixada Litorânea - RJ,RJ
+330025,Baixada Litorânea - RJ,RJ
+330030,Médio Paraíba - RJ,RJ
+330040,Médio Paraíba - RJ,RJ
+330045,Metropolitana I - RJ,RJ
+330050,Serrana - RJ,RJ
+330060,Noroeste - RJ,RJ
+330070,Baixada Litorânea - RJ,RJ
+330080,Serrana - RJ,RJ
+330090,Noroeste - RJ,RJ
+330093,Norte - RJ,RJ
+330095,Centro-Sul - RJ,RJ
+330100,Norte - RJ,RJ
+330110,Serrana - RJ,RJ
+330115,Noroeste - RJ,RJ
+330120,Serrana - RJ,RJ
+330130,Baixada Litorânea - RJ,RJ
+330140,Norte - RJ,RJ
+330150,Serrana - RJ,RJ
+330160,Serrana - RJ,RJ
+330170,Metropolitana I - RJ,RJ
+330180,Centro-Sul - RJ,RJ
+330185,Serrana - RJ,RJ
+330187,Baixada Litorânea - RJ,RJ
+330190,Metropolitana II - RJ,RJ
+330200,Metropolitana I - RJ,RJ
+330205,Noroeste - RJ,RJ
+330210,Noroeste - RJ,RJ
+330220,Noroeste - RJ,RJ
+330225,Médio Paraíba - RJ,RJ
+330227,Metropolitana I - RJ,RJ
+330230,Noroeste - RJ,RJ
+330240,Norte - RJ,RJ
+330245,Serrana - RJ,RJ
+330250,Metropolitana I - RJ,RJ
+330260,Baia da Ilha Grande - RJ,RJ
+330270,Metropolitana II - RJ,RJ
+330280,Centro-Sul - RJ,RJ
+330285,Metropolitana I - RJ,RJ
+330290,Centro-Sul - RJ,RJ
+330300,Noroeste - RJ,RJ
+330310,Noroeste - RJ,RJ
+330320,Metropolitana I - RJ,RJ
+330330,Metropolitana II - RJ,RJ
+330340,Serrana - RJ,RJ
+330350,Metropolitana I - RJ,RJ
+330360,Centro-Sul - RJ,RJ
+330370,Centro-Sul - RJ,RJ
+330380,Baia da Ilha Grande - RJ,RJ
+330385,Centro-Sul - RJ,RJ
+330390,Serrana - RJ,RJ
+330395,Médio Paraíba - RJ,RJ
+330400,Médio Paraíba - RJ,RJ
+330410,Noroeste - RJ,RJ
+330411,Médio Paraíba - RJ,RJ
+330412,Médio Paraíba - RJ,RJ
+330414,Metropolitana I - RJ,RJ
+330415,Norte - RJ,RJ
+330420,Médio Paraíba - RJ,RJ
+330430,Metropolitana II - RJ,RJ
+330440,Médio Paraíba - RJ,RJ
+330450,Médio Paraíba - RJ,RJ
+330452,Baixada Litorânea - RJ,RJ
+330455,Metropolitana I - RJ,RJ
+330460,Serrana - RJ,RJ
+330470,Noroeste - RJ,RJ
+330475,Norte - RJ,RJ
+330480,Norte - RJ,RJ
+330490,Metropolitana II - RJ,RJ
+330500,Norte - RJ,RJ
+330510,Metropolitana I - RJ,RJ
+330513,Noroeste - RJ,RJ
+330515,Serrana - RJ,RJ
+330520,Baixada Litorânea - RJ,RJ
+330530,Serrana - RJ,RJ
+330540,Centro-Sul - RJ,RJ
+330550,Baixada Litorânea - RJ,RJ
+330555,Metropolitana I - RJ,RJ
+330560,Metropolitana II - RJ,RJ
+330570,Serrana - RJ,RJ
+330575,Metropolitana II - RJ,RJ
+330580,Serrana - RJ,RJ
+330590,Serrana - RJ,RJ
+330600,Centro-Sul - RJ,RJ
+330610,Médio Paraíba - RJ,RJ
+330615,Noroeste - RJ,RJ
+330620,Centro-Sul - RJ,RJ
+330630,Médio Paraíba - RJ,RJ
+350010,Adamantina - SP,SP
+350020,José Bonifácio - SP,SP
+350030,Mantiqueira - SP,SP
+350040,Mantiqueira - SP,SP
+350050,Circuito das Águas - SP,SP
+350055,Vale do Jurumirim - SP,SP
+350060,Piracicaba - SP,SP
+350070,Bauru - SP,SP
+350075,Itapetininga - SP,SP
+350080,Alta Sorocabana - SP,SP
+350090,Norte - Barretos - SP,SP
+350100,Vale das Cachoeiras - SP,SP
+350110,Consórcios do DRS II - SP,SP
+350115,Sorocaba - SP,SP
+350120,Votuporanga - SP,SP
+350130,Alta Sorocabana - SP,SP
+350140,Marília - SP,SP
+350150,Marília - SP,SP
+350160,Região Metropolitana de Campinas - SP,SP
+350170,Central do DRS III - SP,SP
+350180,Votuporanga - SP,SP
+350190,Circuito das Águas - SP,SP
+350200,Rio Claro - SP,SP
+350210,Lagos do DRS II - SP,SP
+350220,Itapetininga - SP,SP
+350230,Polo Cuesta - SP,SP
+350240,Alta Sorocabana - SP,SP
+350250,Circuito da Fé e Vale Histórico - SP,SP
+350260,Jales - SP,SP
+350270,Itapeva - SP,SP
+350275,Sorocaba - SP,SP
+350280,Central do DRS II - SP,SP
+350290,Sorocaba - SP,SP
+350300,Alta Mogiana - SP,SP
+350310,Vale do Jurumirim - SP,SP
+350315,Circuito da Fé e Vale Histórico - SP,SP
+350320,Central do DRS III - SP,SP
+350330,Araras - SP,SP
+350335,Tupã - SP,SP
+350340,Bauru - SP,SP
+350350,Circuito da Fé e Vale Histórico - SP,SP
+350360,Polo Cuesta - SP,SP
+350370,Catanduva - SP,SP
+350380,Região Metropolitana de Campinas - SP,SP
+350390,Alto do Tietê - SP,SP
+350395,Jales - SP,SP
+350400,Assis - SP,SP
+350410,Bragança - SP,SP
+350420,Central do DRS II - SP,SP
+350430,Bauru - SP,SP
+350440,Consórcios do DRS II - SP,SP
+350450,Vale do Jurumirim - SP,SP
+350460,São José do Rio Preto - SP,SP
+350470,Bauru - SP,SP
+350480,São José do Rio Preto - SP,SP
+350490,Circuito da Fé e Vale Histórico - SP,SP
+350500,Vale do Jurumirim - SP,SP
+350510,Consórcios do DRS II - SP,SP
+350520,Jaú - SP,SP
+350530,Jaú - SP,SP
+350535,Itapeva - SP,SP
+350540,Vale do Ribeira - SP,SP
+350550,Norte - Barretos - SP,SP
+350560,Horizonte Verde - SP,SP
+350570,Rota dos Bandeirantes - SP,SP
+350580,Tupã - SP,SP
+350590,Vale das Cachoeiras - SP,SP
+350600,Bauru - SP,SP
+350610,Sul - Barretos - SP,SP
+350620,Central do DRS II - SP,SP
+350630,Ourinhos - SP,SP
+350635,Baixada Santista - SP,SP
+350640,Central do DRS II - SP,SP
+350650,Consórcios do DRS II - SP,SP
+350660,Alto do Tietê - SP,SP
+350670,Central do DRS III - SP,SP
+350680,Jaú - SP,SP
+350690,Polo Cuesta - SP,SP
+350700,Sorocaba - SP,SP
+350710,Bragança - SP,SP
+350715,Itapeva - SP,SP
+350720,Assis - SP,SP
+350730,Jaú - SP,SP
+350740,Noroeste do DRS III - SP,SP
+350745,Bauru - SP,SP
+350750,Polo Cuesta - SP,SP
+350760,Bragança - SP,SP
+350770,Consórcios do DRS II - SP,SP
+350775,Consórcios do DRS II - SP,SP
+350780,Vale das Cachoeiras - SP,SP
+350790,Jaú - SP,SP
+350800,Itapeva - SP,SP
+350810,Consórcios do DRS II - SP,SP
+350820,Alta Mogiana - SP,SP
+350830,Bauru - SP,SP
+350840,Jundiaí - SP,SP
+350850,Alto Vale do Paraíba - SP,SP
+350860,Circuito da Fé e Vale Histórico - SP,SP
+350870,Rio Pardo - SP,SP
+350880,Lins - SP,SP
+350890,Alta Sorocabana - SP,SP
+350900,Franco da Rocha - SP,SP
+350910,Extremo Oeste Paulista - SP,SP
+350920,Franco da Rocha - SP,SP
+350925,Vale do Ribeira - SP,SP
+350930,Norte - Barretos - SP,SP
+350940,Vale das Cachoeiras - SP,SP
+350945,Itapetininga - SP,SP
+350950,Região Metropolitana de Campinas - SP,SP
+350960,Jundiaí - SP,SP
+350970,Vale do Paraíba/Região Serrana - SP,SP
+350980,Marília - SP,SP
+350990,Vale do Ribeira - SP,SP
+350995,Circuito da Fé e Vale Histórico - SP,SP
+351000,Assis - SP,SP
+351010,Noroeste do DRS III - SP,SP
+351015,Ourinhos - SP,SP
+351020,Itapetininga - SP,SP
+351030,Sorocaba - SP,SP
+351040,Piracicaba - SP,SP
+351050,Litoral Norte - SP,SP
+351060,Rota dos Bandeirantes - SP,SP
+351070,Votuporanga - SP,SP
+351080,Rio Pardo - SP,SP
+351090,Vale das Cachoeiras - SP,SP
+351100,Lagos do DRS II - SP,SP
+351110,Catanduva - SP,SP
+351120,Catanduva - SP,SP
+351130,São José do Rio Preto - SP,SP
+351140,Vale do Jurumirim - SP,SP
+351150,Itapetininga - SP,SP
+351160,Itapetininga - SP,SP
+351170,Piracicaba - SP,SP
+351190,Consórcios do DRS II - SP,SP
+351200,Norte - Barretos - SP,SP
+351210,Norte - Barretos - SP,SP
+351220,Araras - SP,SP
+351230,Polo Cuesta - SP,SP
+351240,Limeira - SP,SP
+351250,Consórcios do DRS II - SP,SP
+351260,Vale do Jurumirim - SP,SP
+351270,Rio Claro - SP,SP
+351280,Região Metropolitana de Campinas - SP,SP
+351290,Votuporanga - SP,SP
+351300,Mananciais - SP,SP
+351310,Aquífero Guarani - SP,SP
+351320,Três Colinas - SP,SP
+351330,Assis - SP,SP
+351340,Circuito da Fé e Vale Histórico - SP,SP
+351350,Baixada Santista - SP,SP
+351360,Circuito da Fé e Vale Histórico - SP,SP
+351370,Coração do DRS III - SP,SP
+351380,Grande ABC - SP,SP
+351385,Jales - SP,SP
+351390,Rio Pardo - SP,SP
+351400,Noroeste do DRS III - SP,SP
+351410,Jaú - SP,SP
+351420,Jales - SP,SP
+351430,Coração do DRS III - SP,SP
+351440,Alta Paulista - SP,SP
+351450,Bauru - SP,SP
+351460,Horizonte Verde - SP,SP
+351470,Marília - SP,SP
+351480,Vale do Ribeira - SP,SP
+351490,Piracicaba - SP,SP
+351492,Catanduva - SP,SP
+351495,Catanduva - SP,SP
+351500,Mananciais - SP,SP
+351510,Mananciais - SP,SP
+351512,Alta Sorocabana - SP,SP
+351515,Limeira - SP,SP
+351518,Mantiqueira - SP,SP
+351519,Ourinhos - SP,SP
+351520,Fernandópolis - SP,SP
+351530,Alta Sorocabana - SP,SP
+351535,Pontal do Paranapanema - SP,SP
+351540,Vale do Jurumirim - SP,SP
+351550,Fernandópolis - SP,SP
+351560,Catanduva - SP,SP
+351565,Marília - SP,SP
+351570,Alto do Tietê - SP,SP
+351580,Alta Paulista - SP,SP
+351590,Votuporanga - SP,SP
+351600,Adamantina - SP,SP
+351610,Assis - SP,SP
+351620,Três Colinas - SP,SP
+351630,Franco da Rocha - SP,SP
+351640,Franco da Rocha - SP,SP
+351650,Consórcios do DRS II - SP,SP
+351660,Marília - SP,SP
+351670,Marília - SP,SP
+351680,Votuporanga - SP,SP
+351685,Central do DRS III - SP,SP
+351690,Votuporanga - SP,SP
+351700,Lins - SP,SP
+351710,Consórcios do DRS II - SP,SP
+351720,Lins - SP,SP
+351730,Marília - SP,SP
+351740,Norte - Barretos - SP,SP
+351750,São José do Rio Preto - SP,SP
+351760,Itapeva - SP,SP
+351770,Alta Mogiana - SP,SP
+351780,Lagos do DRS II - SP,SP
+351790,Norte - Barretos - SP,SP
+351800,Fernandópolis - SP,SP
+351810,Marília - SP,SP
+351820,Central do DRS II - SP,SP
+351830,Alto do Tietê - SP,SP
+351840,Circuito da Fé e Vale Histórico - SP,SP
+351850,Itapetininga - SP,SP
+351860,Horizonte Verde - SP,SP
+351870,Baixada Santista - SP,SP
+351880,Alto do Tietê - SP,SP
+351885,Aquífero Guarani - SP,SP
+351890,Central do DRS II - SP,SP
+351900,Tupã - SP,SP
+351905,Região Metropolitana de Campinas - SP,SP
+351907,Região Metropolitana de Campinas - SP,SP
+351910,Bauru - SP,SP
+351920,Tupã - SP,SP
+351925,Vale do Jurumirim - SP,SP
+351930,Coração do DRS III - SP,SP
+351940,São José do Rio Preto - SP,SP
+351950,Ourinhos - SP,SP
+351960,Noroeste do DRS III - SP,SP
+351970,Sorocaba - SP,SP
+351980,São José do Rio Preto - SP,SP
+351990,Alto Capivari - SP,SP
+352000,Jaú - SP,SP
+352010,Alta Mogiana - SP,SP
+352020,Alto Vale do Paraíba - SP,SP
+352030,Vale do Ribeira - SP,SP
+352040,Litoral Norte - SP,SP
+352042,Vale do Ribeira - SP,SP
+352044,Lagos do DRS II - SP,SP
+352050,Região Metropolitana de Campinas - SP,SP
+352060,Alta Sorocabana - SP,SP
+352070,Fernandópolis - SP,SP
+352080,Adamantina - SP,SP
+352090,Ourinhos - SP,SP
+352100,Sorocaba - SP,SP
+352110,Rio Claro - SP,SP
+352115,São José do Rio Preto - SP,SP
+352120,Vale do Ribeira - SP,SP
+352130,Alta Anhanguera - SP,SP
+352140,Limeira - SP,SP
+352150,Catanduva - SP,SP
+352160,Alta Paulista - SP,SP
+352170,Itapeva - SP,SP
+352180,Vale do Jurumirim - SP,SP
+352190,Catanduva - SP,SP
+352200,Jaú - SP,SP
+352210,Baixada Santista - SP,SP
+352215,Itapeva - SP,SP
+352220,Mananciais - SP,SP
+352230,Itapetininga - SP,SP
+352240,Itapeva - SP,SP
+352250,Rota dos Bandeirantes - SP,SP
+352260,Baixa Mogiana - SP,SP
+352265,Itapeva - SP,SP
+352270,Noroeste do DRS III - SP,SP
+352280,Vale do Jurumirim - SP,SP
+352290,Jaú - SP,SP
+352300,Lagos do DRS II - SP,SP
+352310,Alto do Tietê - SP,SP
+352320,Itapeva - SP,SP
+352330,Vale do Ribeira - SP,SP
+352340,Região Metropolitana de Campinas - SP,SP
+352350,Polo Cuesta - SP,SP
+352360,Rio Claro - SP,SP
+352370,Três Colinas - SP,SP
+352380,Rio Pardo - SP,SP
+352390,Sorocaba - SP,SP
+352400,Jundiaí - SP,SP
+352410,Alta Mogiana - SP,SP
+352420,Norte - Barretos - SP,SP
+352430,Horizonte Verde - SP,SP
+352440,Alto Vale do Paraíba - SP,SP
+352450,José Bonifácio - SP,SP
+352460,Vale do Ribeira - SP,SP
+352470,Região Metropolitana de Campinas - SP,SP
+352480,Jales - SP,SP
+352490,Alto Vale do Paraíba - SP,SP
+352500,Rota dos Bandeirantes - SP,SP
+352510,Aquífero Guarani - SP,SP
+352520,Jundiaí - SP,SP
+352530,Jaú - SP,SP
+352540,Três Colinas - SP,SP
+352550,Bragança - SP,SP
+352560,Alto Capivari - SP,SP
+352570,José Bonifácio - SP,SP
+352580,Marília - SP,SP
+352585,Sorocaba - SP,SP
+352590,Jundiaí - SP,SP
+352600,Alta Paulista - SP,SP
+352610,Vale do Ribeira - SP,SP
+352620,Mananciais - SP,SP
+352630,Vale do Paraíba/Região Serrana - SP,SP
+352640,Polo Cuesta - SP,SP
+352650,Lagos do DRS II - SP,SP
+352660,Circuito da Fé e Vale Histórico - SP,SP
+352670,Araras - SP,SP
+352680,Bauru - SP,SP
+352690,Limeira - SP,SP
+352700,Circuito das Águas - SP,SP
+352710,Lins - SP,SP
+352720,Circuito da Fé e Vale Histórico - SP,SP
+352725,Consórcios do DRS II - SP,SP
+352730,Jundiaí - SP,SP
+352740,Adamantina - SP,SP
+352750,Bauru - SP,SP
+352760,Aquífero Guarani - SP,SP
+352770,Consórcios do DRS II - SP,SP
+352780,Marília - SP,SP
+352790,Assis - SP,SP
+352800,Bauru - SP,SP
+352810,Votuporanga - SP,SP
+352820,Fernandópolis - SP,SP
+352830,Votuporanga - SP,SP
+352840,Sorocaba - SP,SP
+352850,Franco da Rocha - SP,SP
+352860,Vale do Jurumirim - SP,SP
+352870,Extremo Oeste Paulista - SP,SP
+352880,Assis - SP,SP
+352885,Catanduva - SP,SP
+352890,Adamantina - SP,SP
+352900,Marília - SP,SP
+352910,Jales - SP,SP
+352920,Alta Sorocabana - SP,SP
+352930,Noroeste do DRS III - SP,SP
+352940,Grande ABC - SP,SP
+352950,José Bonifácio - SP,SP
+352960,Fernandópolis - SP,SP
+352965,Jales - SP,SP
+352970,Alta Mogiana - SP,SP
+352980,Jaú - SP,SP
+352990,Vale do Ribeira - SP,SP
+353000,Fernandópolis - SP,SP
+353010,Lagos do DRS II - SP,SP
+353020,Pontal do Paranapanema - SP,SP
+353030,São José do Rio Preto - SP,SP
+353040,São José do Rio Preto - SP,SP
+353050,Rio Pardo - SP,SP
+353060,Alto do Tietê - SP,SP
+353070,Baixa Mogiana - SP,SP
+353080,Baixa Mogiana - SP,SP
+353090,Piracicaba - SP,SP
+353100,Votuporanga - SP,SP
+353110,Baixada Santista - SP,SP
+353120,Circuito das Águas - SP,SP
+353130,Horizonte Verde - SP,SP
+353140,José Bonifácio - SP,SP
+353150,Sul - Barretos - SP,SP
+353160,Alta Paulista - SP,SP
+353170,Alto Vale do Paraíba - SP,SP
+353180,Região Metropolitana de Campinas - SP,SP
+353190,Alta Anhanguera - SP,SP
+353200,Região Metropolitana de Campinas - SP,SP
+353205,Central do DRS III - SP,SP
+353210,Lagos do DRS II - SP,SP
+353215,Alto Capivari - SP,SP
+353220,Alta Sorocabana - SP,SP
+353230,Vale do Paraíba/Região Serrana - SP,SP
+353240,Bragança - SP,SP
+353250,São José do Rio Preto - SP,SP
+353260,Votuporanga - SP,SP
+353270,José Bonifácio - SP,SP
+353280,São José do Rio Preto - SP,SP
+353282,Itapeva - SP,SP
+353284,Santa Fé do Sul - SP,SP
+353286,Central do DRS II - SP,SP
+353290,Noroeste do DRS III - SP,SP
+353300,São José do Rio Preto - SP,SP
+353310,Alta Paulista - SP,SP
+353320,Lagos do DRS II - SP,SP
+353325,Catanduva - SP,SP
+353330,Central do DRS II - SP,SP
+353340,Região Metropolitana de Campinas - SP,SP
+353350,Catanduva - SP,SP
+353360,Alta Anhanguera - SP,SP
+353370,Marília - SP,SP
+353380,Ourinhos - SP,SP
+353390,Norte - Barretos - SP,SP
+353400,São José do Rio Preto - SP,SP
+353410,Marília - SP,SP
+353420,São José do Rio Preto - SP,SP
+353430,Alta Anhanguera - SP,SP
+353440,Rota dos Bandeirantes - SP,SP
+353450,Marília - SP,SP
+353460,Adamantina - SP,SP
+353470,Ourinhos - SP,SP
+353475,Fernandópolis - SP,SP
+353480,Alta Paulista - SP,SP
+353490,Adamantina - SP,SP
+353500,São José do Rio Preto - SP,SP
+353510,Catanduva - SP,SP
+353520,Jales - SP,SP
+353530,Assis - SP,SP
+353540,Alta Paulista - SP,SP
+353550,Assis - SP,SP
+353560,Alto Vale do Paraíba - SP,SP
+353570,Catanduva - SP,SP
+353580,Vale do Jurumirim - SP,SP
+353590,Jales - SP,SP
+353600,Tupã - SP,SP
+353610,Polo Cuesta - SP,SP
+353620,Vale do Ribeira - SP,SP
+353625,Votuporanga - SP,SP
+353630,Três Colinas - SP,SP
+353640,Alta Paulista - SP,SP
+353650,Região Metropolitana de Campinas - SP,SP
+353657,Bauru - SP,SP
+353660,São José do Rio Preto - SP,SP
+353670,Bauru - SP,SP
+353680,Bragança - SP,SP
+353690,Fernandópolis - SP,SP
+353700,Três Colinas - SP,SP
+353710,Região Metropolitana de Campinas - SP,SP
+353715,Assis - SP,SP
+353720,Vale do Ribeira - SP,SP
+353730,Consórcios do DRS II - SP,SP
+353740,Lagos do DRS II - SP,SP
+353750,Polo Cuesta - SP,SP
+353760,Baixada Santista - SP,SP
+353770,Consórcios do DRS II - SP,SP
+353780,Sorocaba - SP,SP
+353790,Sorocaba - SP,SP
+353800,Vale do Paraíba/Região Serrana - SP,SP
+353810,Catanduva - SP,SP
+353820,Bragança - SP,SP
+353830,Extremo Oeste Paulista - SP,SP
+353850,Circuito da Fé e Vale Histórico - SP,SP
+353860,Bragança - SP,SP
+353870,Piracicaba - SP,SP
+353880,Vale do Jurumirim - SP,SP
+353890,Bauru - SP,SP
+353900,Catanduva - SP,SP
+353910,Rota dos Bandeirantes - SP,SP
+353920,Alta Sorocabana - SP,SP
+353930,Araras - SP,SP
+353940,Bauru - SP,SP
+353950,Horizonte Verde - SP,SP
+353960,José Bonifácio - SP,SP
+353970,Assis - SP,SP
+353980,Alto do Tietê - SP,SP
+353990,José Bonifácio - SP,SP
+354000,Marília - SP,SP
+354010,Lins - SP,SP
+354020,Horizonte Verde - SP,SP
+354025,Jales - SP,SP
+354030,Votuporanga - SP,SP
+354040,Fernandópolis - SP,SP
+354050,Polo Cuesta - SP,SP
+354060,Sorocaba - SP,SP
+354070,Coração do DRS III - SP,SP
+354075,Circuito da Fé e Vale Histórico - SP,SP
+354080,São José do Rio Preto - SP,SP
+354085,Adamantina - SP,SP
+354090,Horizonte Verde - SP,SP
+354100,Baixada Santista - SP,SP
+354105,Polo Cuesta - SP,SP
+354110,Bauru - SP,SP
+354120,Alta Sorocabana - SP,SP
+354130,Extremo Oeste Paulista - SP,SP
+354140,Alta Sorocabana - SP,SP
+354150,Extremo Oeste Paulista - SP,SP
+354160,Lins - SP,SP
+354165,Itapetininga - SP,SP
+354170,Alto Capivari - SP,SP
+354180,Tupã - SP,SP
+354190,Circuito da Fé e Vale Histórico - SP,SP
+354200,Marília - SP,SP
+354210,Piracicaba - SP,SP
+354220,Alto Capivari - SP,SP
+354230,Vale do Paraíba/Região Serrana - SP,SP
+354240,Alta Sorocabana - SP,SP
+354250,Bauru - SP,SP
+354260,Vale do Ribeira - SP,SP
+354270,Três Colinas - SP,SP
+354280,Itapeva - SP,SP
+354290,Coração do DRS III - SP,SP
+354300,Itapeva - SP,SP
+354310,Três Colinas - SP,SP
+354320,Ourinhos - SP,SP
+354323,Alta Sorocabana - SP,SP
+354325,Itapetininga - SP,SP
+354330,Grande ABC - SP,SP
+354340,Aquífero Guarani - SP,SP
+354350,Itapeva - SP,SP
+354360,Três Colinas - SP,SP
+354370,Central do DRS III - SP,SP
+354380,Tupã - SP,SP
+354390,Rio Claro - SP,SP
+354400,Piracicaba - SP,SP
+354410,Grande ABC - SP,SP
+354420,Votuporanga - SP,SP
+354425,Pontal do Paranapanema - SP,SP
+354430,Circuito da Fé e Vale Histórico - SP,SP
+354440,Central do DRS II - SP,SP
+354450,Santa Fé do Sul - SP,SP
+354460,Lins - SP,SP
+354470,Adamantina - SP,SP
+354480,Catanduva - SP,SP
+354490,Alta Anhanguera - SP,SP
+354500,Alto do Tietê - SP,SP
+354510,Adamantina - SP,SP
+354515,Piracicaba - SP,SP
+354520,Sorocaba - SP,SP
+354530,Sorocaba - SP,SP
+354540,Ourinhos - SP,SP
+354550,Alta Sorocabana - SP,SP
+354560,Catanduva - SP,SP
+354570,Jales - SP,SP
+354580,Região Metropolitana de Campinas - SP,SP
+354600,Alto Vale do Paraíba - SP,SP
+354610,Santa Fé do Sul - SP,SP
+354620,Araras - SP,SP
+354625,Vale das Cachoeiras - SP,SP
+354630,Mantiqueira - SP,SP
+354640,Ourinhos - SP,SP
+354650,Noroeste do DRS III - SP,SP
+354660,Santa Fé do Sul - SP,SP
+354670,Rio Claro - SP,SP
+354680,Alto do Tietê - SP,SP
+354690,Central do DRS III - SP,SP
+354700,Piracicaba - SP,SP
+354710,Alta Paulista - SP,SP
+354720,Jales - SP,SP
+354730,Rota dos Bandeirantes - SP,SP
+354740,Santa Fé do Sul - SP,SP
+354750,Aquífero Guarani - SP,SP
+354760,Aquífero Guarani - SP,SP
+354765,Jales - SP,SP
+354770,Alta Sorocabana - SP,SP
+354780,Grande ABC - SP,SP
+354790,Vale das Cachoeiras - SP,SP
+354800,Região Metropolitana de Campinas - SP,SP
+354805,Central do DRS II - SP,SP
+354810,Mantiqueira - SP,SP
+354820,Vale do Paraíba/Região Serrana - SP,SP
+354830,Alta Sorocabana - SP,SP
+354840,Consórcios do DRS II - SP,SP
+354850,Baixada Santista - SP,SP
+354860,Vale do Paraíba/Região Serrana - SP,SP
+354870,Grande ABC - SP,SP
+354880,Grande ABC - SP,SP
+354890,Coração do DRS III - SP,SP
+354900,Jales - SP,SP
+354910,Mantiqueira - SP,SP
+354920,Fernandópolis - SP,SP
+354925,Fernandópolis - SP,SP
+354930,Alta Paulista - SP,SP
+354940,Alta Anhanguera - SP,SP
+354950,Três Colinas - SP,SP
+354960,Circuito da Fé e Vale Histórico - SP,SP
+354970,Rio Pardo - SP,SP
+354980,São José do Rio Preto - SP,SP
+354990,Alto Vale do Paraíba - SP,SP
+354995,Mananciais - SP,SP
+355000,Vale do Paraíba/Região Serrana - SP,SP
+355010,Polo Cuesta - SP,SP
+355020,Itapetininga - SP,SP
+355030,São Paulo - SP,SP
+355040,Piracicaba - SP,SP
+355050,Ourinhos - SP,SP
+355060,Sorocaba - SP,SP
+355070,Litoral Norte - SP,SP
+355080,Rio Pardo - SP,SP
+355090,Aquífero Guarani - SP,SP
+355100,Baixada Santista - SP,SP
+355110,Itapetininga - SP,SP
+355120,Vale do Jurumirim - SP,SP
+355130,Votuporanga - SP,SP
+355140,Aquífero Guarani - SP,SP
+355150,Aquífero Guarani - SP,SP
+355160,Circuito das Águas - SP,SP
+355170,Horizonte Verde - SP,SP
+355180,Vale do Ribeira - SP,SP
+355190,Norte - Barretos - SP,SP
+355200,Circuito da Fé e Vale Histórico - SP,SP
+355210,Bragança - SP,SP
+355220,Sorocaba - SP,SP
+355230,Lagos do DRS II - SP,SP
+355240,Região Metropolitana de Campinas - SP,SP
+355250,Alto do Tietê - SP,SP
+355255,Lagos do DRS II - SP,SP
+355260,Catanduva - SP,SP
+355270,Noroeste do DRS III - SP,SP
+355280,Mananciais - SP,SP
+355290,Alta Sorocabana - SP,SP
+355300,Vale do Jurumirim - SP,SP
+355310,Sul - Barretos - SP,SP
+355320,Sul - Barretos - SP,SP
+355330,Mantiqueira - SP,SP
+355340,São José do Rio Preto - SP,SP
+355350,Sorocaba - SP,SP
+355360,Rio Pardo - SP,SP
+355365,Sul - Barretos - SP,SP
+355370,Noroeste do DRS III - SP,SP
+355380,Vale do Jurumirim - SP,SP
+355385,Itapeva - SP,SP
+355390,Alta Sorocabana - SP,SP
+355395,Assis - SP,SP
+355400,Itapetininga - SP,SP
+355410,Vale do Paraíba/Região Serrana - SP,SP
+355420,Vale do Jurumirim - SP,SP
+355430,Pontal do Paranapanema - SP,SP
+355440,Sul - Barretos - SP,SP
+355450,Sorocaba - SP,SP
+355460,Ourinhos - SP,SP
+355465,Polo Cuesta - SP,SP
+355470,Jaú - SP,SP
+355475,Central do DRS III - SP,SP
+355480,Vale do Paraíba/Região Serrana - SP,SP
+355490,Santa Fé do Sul - SP,SP
+355495,Bragança - SP,SP
+355500,Tupã - SP,SP
+355510,Alta Paulista - SP,SP
+355520,Consórcios do DRS II - SP,SP
+355530,Fernandópolis - SP,SP
+355535,José Bonifácio - SP,SP
+355540,Litoral Norte - SP,SP
+355550,Marília - SP,SP
+355560,São José do Rio Preto - SP,SP
+355570,José Bonifácio - SP,SP
+355580,Jales - SP,SP
+355590,Lins - SP,SP
+355600,Catanduva - SP,SP
+355610,Votuporanga - SP,SP
+355620,Região Metropolitana de Campinas - SP,SP
+355630,Central do DRS II - SP,SP
+355635,Bragança - SP,SP
+355640,Mantiqueira - SP,SP
+355645,Mananciais - SP,SP
+355650,Jundiaí - SP,SP
+355660,Marília - SP,SP
+355670,Região Metropolitana de Campinas - SP,SP
+355680,Sul - Barretos - SP,SP
+355690,Sul - Barretos - SP,SP
+355695,Jales - SP,SP
+355700,Sorocaba - SP,SP
+355710,Votuporanga - SP,SP
+355715,José Bonifácio - SP,SP
+355720,Ourinhos - SP,SP
+355730,Baixa Mogiana - SP,SP
+410010,18ª RS Cornélio Procópio - PR,PR
+410020,2ª RS Metropolitana - PR,PR
+410030,2ª RS Metropolitana - PR,PR
+410040,2ª RS Metropolitana - PR,PR
+410045,11ª RS Campo Mourão - PR,PR
+410050,12ª RS Umuarama - PR,PR
+410060,14ª RS Paranavaí - PR,PR
+410070,12ª RS Umuarama - PR,PR
+410080,17ª RS Londrina - PR,PR
+410090,14ª RS Paranavaí - PR,PR
+410100,8ª RS Francisco Beltrão - PR,PR
+410105,10ª RS Cascavel - PR,PR
+410110,18ª RS Cornélio Procópio - PR,PR
+410115,15ª RS Maringá - PR,PR
+410120,1ª RS Paranaguá - PR,PR
+410130,6ª RS União da Vitória - PR,PR
+410140,16ª RS Apucarana - PR,PR
+410150,16ª RS Apucarana - PR,PR
+410160,3ª RS Ponta Grossa - PR,PR
+410165,22ª RS Ivaiporã - PR,PR
+410170,11ª RS Campo Mourão - PR,PR
+410180,2ª RS Metropolitana - PR,PR
+410185,22ª RS Ivaiporã - PR,PR
+410190,17ª RS Londrina - PR,PR
+410200,20ª RS Toledo - PR,PR
+410210,15ª RS Maringá - PR,PR
+410220,15ª RS Maringá - PR,PR
+410230,2ª RS Metropolitana - PR,PR
+410240,18ª RS Cornélio Procópio - PR,PR
+410250,11ª RS Campo Mourão - PR,PR
+410260,8ª RS Francisco Beltrão - PR,PR
+410270,19ª RS Jacarezinho - PR,PR
+410275,8ª RS Francisco Beltrão - PR,PR
+410280,17ª RS Londrina - PR,PR
+410290,6ª RS União da Vitória - PR,PR
+410300,11ª RS Campo Mourão - PR,PR
+410302,8ª RS Francisco Beltrão - PR,PR
+410304,5ª RS Guarapuava - PR,PR
+410305,10ª RS Cascavel - PR,PR
+410310,2ª RS Metropolitana - PR,PR
+410315,8ª RS Francisco Beltrão - PR,PR
+410320,16ª RS Apucarana - PR,PR
+410322,7ª RS Pato Branco - PR,PR
+410330,16ª RS Apucarana - PR,PR
+410335,10ª RS Cascavel - PR,PR
+410337,12ª RS Umuarama - PR,PR
+410340,17ª RS Londrina - PR,PR
+410345,10ª RS Cascavel - PR,PR
+410347,12ª RS Umuarama - PR,PR
+410350,16ª RS Apucarana - PR,PR
+410360,19ª RS Jacarezinho - PR,PR
+410370,17ª RS Londrina - PR,PR
+410380,16ª RS Apucarana - PR,PR
+410390,11ª RS Campo Mourão - PR,PR
+410395,5ª RS Guarapuava - PR,PR
+410400,2ª RS Metropolitana - PR,PR
+410405,10ª RS Cascavel - PR,PR
+410410,2ª RS Metropolitana - PR,PR
+410420,2ª RS Metropolitana - PR,PR
+410425,2ª RS Metropolitana - PR,PR
+410430,11ª RS Campo Mourão - PR,PR
+410440,22ª RS Ivaiporã - PR,PR
+410442,5ª RS Guarapuava - PR,PR
+410445,5ª RS Guarapuava - PR,PR
+410450,8ª RS Francisco Beltrão - PR,PR
+410460,10ª RS Cascavel - PR,PR
+410465,3ª RS Ponta Grossa - PR,PR
+410470,19ª RS Jacarezinho - PR,PR
+410480,10ª RS Cascavel - PR,PR
+410490,3ª RS Ponta Grossa - PR,PR
+410500,10ª RS Cascavel - PR,PR
+410510,17ª RS Londrina - PR,PR
+410520,2ª RS Metropolitana - PR,PR
+410530,10ª RS Cascavel - PR,PR
+410540,7ª RS Pato Branco - PR,PR
+410550,13ª RS Cianorte - PR,PR
+410560,13ª RS Cianorte - PR,PR
+410570,7ª RS Pato Branco - PR,PR
+410580,2ª RS Metropolitana - PR,PR
+410590,15ª RS Maringá - PR,PR
+410600,18ª RS Cornélio Procópio - PR,PR
+410610,19ª RS Jacarezinho - PR,PR
+410620,2ª RS Metropolitana - PR,PR
+410630,10ª RS Cascavel - PR,PR
+410640,18ª RS Cornélio Procópio - PR,PR
+410645,7ª RS Pato Branco - PR,PR
+410650,7ª RS Pato Branco - PR,PR
+410655,11ª RS Campo Mourão - PR,PR
+410657,8ª RS Francisco Beltrão - PR,PR
+410660,12ª RS Umuarama - PR,PR
+410670,14ª RS Paranavaí - PR,PR
+410680,6ª RS União da Vitória - PR,PR
+410685,22ª RS Ivaiporã - PR,PR
+410690,2ª RS Metropolitana - PR,PR
+410700,21ª RS Telêmaco Borba - PR,PR
+410710,14ª RS Paranavaí - PR,PR
+410712,10ª RS Cascavel - PR,PR
+410715,20ª RS Toledo - PR,PR
+410720,8ª RS Francisco Beltrão - PR,PR
+410725,12ª RS Umuarama - PR,PR
+410730,15ª RS Maringá - PR,PR
+410740,8ª RS Francisco Beltrão - PR,PR
+410750,11ª RS Campo Mourão - PR,PR
+410752,12ª RS Umuarama - PR,PR
+410753,20ª RS Toledo - PR,PR
+410754,10ª RS Cascavel - PR,PR
+410755,11ª RS Campo Mourão - PR,PR
+410760,16ª RS Apucarana - PR,PR
+410765,2ª RS Metropolitana - PR,PR
+410770,11ª RS Campo Mourão - PR,PR
+410773,4ª RS Irati - PR,PR
+410775,19ª RS Jacarezinho - PR,PR
+410780,15ª RS Maringá - PR,PR
+410785,8ª RS Francisco Beltrão - PR,PR
+410790,15ª RS Maringá - PR,PR
+410800,17ª RS Londrina - PR,PR
+410810,15ª RS Maringá - PR,PR
+410820,10ª RS Cascavel - PR,PR
+410830,9ª RS Foz do Iguaçu - PR,PR
+410832,12ª RS Umuarama - PR,PR
+410840,8ª RS Francisco Beltrão - PR,PR
+410845,5ª RS Guarapuava - PR,PR
+410850,6ª RS União da Vitória - PR,PR
+410855,22ª RS Ivaiporã - PR,PR
+410860,11ª RS Campo Mourão - PR,PR
+410865,5ª RS Guarapuava - PR,PR
+410870,16ª RS Apucarana - PR,PR
+410880,20ª RS Toledo - PR,PR
+410890,14ª RS Paranavaí - PR,PR
+410895,4ª RS Irati - PR,PR
+410900,19ª RS Jacarezinho - PR,PR
+410910,13ª RS Cianorte - PR,PR
+410920,17ª RS Londrina - PR,PR
+410930,10ª RS Cascavel - PR,PR
+410940,5ª RS Guarapuava - PR,PR
+410950,1ª RS Paranaguá - PR,PR
+410960,1ª RS Paranaguá - PR,PR
+410965,7ª RS Pato Branco - PR,PR
+410970,19ª RS Jacarezinho - PR,PR
+410975,10ª RS Cascavel - PR,PR
+410980,17ª RS Londrina - PR,PR
+410990,12ª RS Umuarama - PR,PR
+411000,15ª RS Maringá - PR,PR
+411005,10ª RS Cascavel - PR,PR
+411007,21ª RS Telêmaco Borba - PR,PR
+411010,4ª RS Irati - PR,PR
+411020,4ª RS Irati - PR,PR
+411030,14ª RS Paranavaí - PR,PR
+411040,13ª RS Cianorte - PR,PR
+411050,3ª RS Ponta Grossa - PR,PR
+411060,12ª RS Umuarama - PR,PR
+411065,10ª RS Cascavel - PR,PR
+411070,4ª RS Irati - PR,PR
+411080,11ª RS Campo Mourão - PR,PR
+411090,15ª RS Maringá - PR,PR
+411095,9ª RS Foz do Iguaçu - PR,PR
+411100,18ª RS Cornélio Procópio - PR,PR
+411110,15ª RS Maringá - PR,PR
+411120,7ª RS Pato Branco - PR,PR
+411125,2ª RS Metropolitana - PR,PR
+411130,14ª RS Paranavaí - PR,PR
+411140,3ª RS Ponta Grossa - PR,PR
+411150,22ª RS Ivaiporã - PR,PR
+411155,12ª RS Umuarama - PR,PR
+411160,15ª RS Maringá - PR,PR
+411170,19ª RS Jacarezinho - PR,PR
+411180,19ª RS Jacarezinho - PR,PR
+411190,17ª RS Londrina - PR,PR
+411200,3ª RS Ponta Grossa - PR,PR
+411210,16ª RS Apucarana - PR,PR
+411220,11ª RS Campo Mourão - PR,PR
+411230,19ª RS Jacarezinho - PR,PR
+411240,13ª RS Cianorte - PR,PR
+411250,22ª RS Ivaiporã - PR,PR
+411260,14ª RS Paranavaí - PR,PR
+411270,17ª RS Londrina - PR,PR
+411275,10ª RS Cascavel - PR,PR
+411280,19ª RS Jacarezinho - PR,PR
+411290,19ª RS Jacarezinho - PR,PR
+411295,11ª RS Campo Mourão - PR,PR
+411300,13ª RS Cianorte - PR,PR
+411310,16ª RS Apucarana - PR,PR
+411320,2ª RS Metropolitana - PR,PR
+411325,5ª RS Guarapuava - PR,PR
+411330,5ª RS Guarapuava - PR,PR
+411340,18ª RS Cornélio Procópio - PR,PR
+411342,22ª RS Ivaiporã - PR,PR
+411345,10ª RS Cascavel - PR,PR
+411350,14ª RS Paranavaí - PR,PR
+411360,15ª RS Maringá - PR,PR
+411370,17ª RS Londrina - PR,PR
+411373,11ª RS Campo Mourão - PR,PR
+411375,22ª RS Ivaiporã - PR,PR
+411380,17ª RS Londrina - PR,PR
+411390,4ª RS Irati - PR,PR
+411400,11ª RS Campo Mourão - PR,PR
+411410,15ª RS Maringá - PR,PR
+411420,15ª RS Maringá - PR,PR
+411430,2ª RS Metropolitana - PR,PR
+411435,8ª RS Francisco Beltrão - PR,PR
+411440,7ª RS Pato Branco - PR,PR
+411450,22ª RS Ivaiporã - PR,PR
+411460,20ª RS Toledo - PR,PR
+411470,12ª RS Umuarama - PR,PR
+411480,15ª RS Maringá - PR,PR
+411490,16ª RS Apucarana - PR,PR
+411500,14ª RS Paranavaí - PR,PR
+411510,12ª RS Umuarama - PR,PR
+411520,15ª RS Maringá - PR,PR
+411530,7ª RS Pato Branco - PR,PR
+411535,20ª RS Toledo - PR,PR
+411540,8ª RS Francisco Beltrão - PR,PR
+411545,5ª RS Guarapuava - PR,PR
+411550,16ª RS Apucarana - PR,PR
+411560,9ª RS Foz do Iguaçu - PR,PR
+411570,1ª RS Paranaguá - PR,PR
+411573,22ª RS Ivaiporã - PR,PR
+411575,16ª RS Apucarana - PR,PR
+411580,9ª RS Foz do Iguaçu - PR,PR
+411585,20ª RS Toledo - PR,PR
+411590,14ª RS Paranavaí - PR,PR
+411600,17ª RS Londrina - PR,PR
+411605,9ª RS Foz do Iguaçu - PR,PR
+411610,11ª RS Campo Mourão - PR,PR
+411620,1ª RS Paranaguá - PR,PR
+411630,15ª RS Maringá - PR,PR
+411640,15ª RS Maringá - PR,PR
+411650,14ª RS Paranavaí - PR,PR
+411660,18ª RS Cornélio Procópio - PR,PR
+411670,10ª RS Cascavel - PR,PR
+411680,11ª RS Campo Mourão - PR,PR
+411690,15ª RS Maringá - PR,PR
+411695,8ª RS Francisco Beltrão - PR,PR
+411700,18ª RS Cornélio Procópio - PR,PR
+411705,5ª RS Guarapuava - PR,PR
+411710,14ª RS Paranavaí - PR,PR
+411720,12ª RS Umuarama - PR,PR
+411721,18ª RS Cornélio Procópio - PR,PR
+411722,20ª RS Toledo - PR,PR
+411725,8ª RS Francisco Beltrão - PR,PR
+411727,22ª RS Ivaiporã - PR,PR
+411729,16ª RS Apucarana - PR,PR
+411730,21ª RS Telêmaco Borba - PR,PR
+411740,15ª RS Maringá - PR,PR
+411745,20ª RS Toledo - PR,PR
+411750,15ª RS Maringá - PR,PR
+411760,7ª RS Pato Branco - PR,PR
+411770,3ª RS Ponta Grossa - PR,PR
+411780,5ª RS Guarapuava - PR,PR
+411790,20ª RS Toledo - PR,PR
+411800,14ª RS Paranavaí - PR,PR
+411810,15ª RS Maringá - PR,PR
+411820,1ª RS Paranaguá - PR,PR
+411830,14ª RS Paranavaí - PR,PR
+411840,14ª RS Paranavaí - PR,PR
+411845,20ª RS Toledo - PR,PR
+411850,7ª RS Pato Branco - PR,PR
+411860,6ª RS União da Vitória - PR,PR
+411870,6ª RS União da Vitória - PR,PR
+411880,11ª RS Campo Mourão - PR,PR
+411885,12ª RS Umuarama - PR,PR
+411890,12ª RS Umuarama - PR,PR
+411900,8ª RS Francisco Beltrão - PR,PR
+411910,2ª RS Metropolitana - PR,PR
+411915,2ª RS Metropolitana - PR,PR
+411920,19ª RS Jacarezinho - PR,PR
+411925,8ª RS Francisco Beltrão - PR,PR
+411930,5ª RS Guarapuava - PR,PR
+411940,3ª RS Ponta Grossa - PR,PR
+411950,2ª RS Metropolitana - PR,PR
+411960,5ª RS Guarapuava - PR,PR
+411965,17ª RS Londrina - PR,PR
+411970,14ª RS Paranavaí - PR,PR
+411980,8ª RS Francisco Beltrão - PR,PR
+411990,3ª RS Ponta Grossa - PR,PR
+411995,1ª RS Paranaguá - PR,PR
+412000,17ª RS Londrina - PR,PR
+412010,3ª RS Ponta Grossa - PR,PR
+412015,5ª RS Guarapuava - PR,PR
+412020,14ª RS Paranavaí - PR,PR
+412030,6ª RS União da Vitória - PR,PR
+412033,17ª RS Londrina - PR,PR
+412035,8ª RS Francisco Beltrão - PR,PR
+412040,15ª RS Maringá - PR,PR
+412050,17ª RS Londrina - PR,PR
+412060,5ª RS Guarapuava - PR,PR
+412065,11ª RS Campo Mourão - PR,PR
+412070,19ª RS Jacarezinho - PR,PR
+412080,2ª RS Metropolitana - PR,PR
+412085,20ª RS Toledo - PR,PR
+412090,10ª RS Cascavel - PR,PR
+412100,14ª RS Paranavaí - PR,PR
+412110,11ª RS Campo Mourão - PR,PR
+412120,2ª RS Metropolitana - PR,PR
+412125,9ª RS Foz do Iguaçu - PR,PR
+412130,18ª RS Cornélio Procópio - PR,PR
+412135,11ª RS Campo Mourão - PR,PR
+412140,8ª RS Francisco Beltrão - PR,PR
+412150,4ª RS Irati - PR,PR
+412160,8ª RS Francisco Beltrão - PR,PR
+412170,21ª RS Telêmaco Borba - PR,PR
+412175,5ª RS Guarapuava - PR,PR
+412180,19ª RS Jacarezinho - PR,PR
+412190,18ª RS Cornélio Procópio - PR,PR
+412200,4ª RS Irati - PR,PR
+412210,16ª RS Apucarana - PR,PR
+412215,5ª RS Guarapuava - PR,PR
+412217,22ª RS Ivaiporã - PR,PR
+412220,2ª RS Metropolitana - PR,PR
+412230,2ª RS Metropolitana - PR,PR
+412240,17ª RS Londrina - PR,PR
+412250,11ª RS Campo Mourão - PR,PR
+412260,13ª RS Cianorte - PR,PR
+412265,22ª RS Ivaiporã - PR,PR
+412270,16ª RS Apucarana - PR,PR
+412280,8ª RS Francisco Beltrão - PR,PR
+412290,19ª RS Jacarezinho - PR,PR
+412300,8ª RS Francisco Beltrão - PR,PR
+412310,18ª RS Cornélio Procópio - PR,PR
+412320,18ª RS Cornélio Procópio - PR,PR
+412330,14ª RS Paranavaí - PR,PR
+412340,15ª RS Maringá - PR,PR
+412350,20ª RS Toledo - PR,PR
+412360,15ª RS Maringá - PR,PR
+412370,14ª RS Paranavaí - PR,PR
+412380,8ª RS Francisco Beltrão - PR,PR
+412382,10ª RS Cascavel - PR,PR
+412385,22ª RS Ivaiporã - PR,PR
+412390,18ª RS Cornélio Procópio - PR,PR
+412395,14ª RS Paranavaí - PR,PR
+412400,19ª RS Jacarezinho - PR,PR
+412402,10ª RS Cascavel - PR,PR
+412405,9ª RS Foz do Iguaçu - PR,PR
+412410,19ª RS Jacarezinho - PR,PR
+412420,14ª RS Paranavaí - PR,PR
+412430,18ª RS Cornélio Procópio - PR,PR
+412440,8ª RS Francisco Beltrão - PR,PR
+412450,15ª RS Maringá - PR,PR
+412460,14ª RS Paranavaí - PR,PR
+412470,18ª RS Cornélio Procópio - PR,PR
+412480,7ª RS Pato Branco - PR,PR
+412490,14ª RS Paranavaí - PR,PR
+412500,22ª RS Ivaiporã - PR,PR
+412510,3ª RS Ponta Grossa - PR,PR
+412520,8ª RS Francisco Beltrão - PR,PR
+412530,15ª RS Maringá - PR,PR
+412535,12ª RS Umuarama - PR,PR
+412540,19ª RS Jacarezinho - PR,PR
+412545,20ª RS Toledo - PR,PR
+412550,2ª RS Metropolitana - PR,PR
+412555,13ª RS Cianorte - PR,PR
+412560,6ª RS União da Vitória - PR,PR
+412570,9ª RS Foz do Iguaçu - PR,PR
+412575,20ª RS Toledo - PR,PR
+412580,16ª RS Apucarana - PR,PR
+412590,14ª RS Paranavaí - PR,PR
+412600,18ª RS Cornélio Procópio - PR,PR
+412610,13ª RS Cianorte - PR,PR
+412620,18ª RS Cornélio Procópio - PR,PR
+412625,15ª RS Maringá - PR,PR
+412627,7ª RS Pato Branco - PR,PR
+412630,3ª RS Ponta Grossa - PR,PR
+412635,9ª RS Foz do Iguaçu - PR,PR
+412640,18ª RS Cornélio Procópio - PR,PR
+412650,17ª RS Londrina - PR,PR
+412660,19ª RS Jacarezinho - PR,PR
+412665,7ª RS Pato Branco - PR,PR
+412667,17ª RS Londrina - PR,PR
+412670,14ª RS Paranavaí - PR,PR
+412680,13ª RS Cianorte - PR,PR
+412690,12ª RS Umuarama - PR,PR
+412700,4ª RS Irati - PR,PR
+412710,21ª RS Telêmaco Borba - PR,PR
+412720,11ª RS Campo Mourão - PR,PR
+412730,14ª RS Paranavaí - PR,PR
+412740,20ª RS Toledo - PR,PR
+412750,21ª RS Telêmaco Borba - PR,PR
+412760,2ª RS Metropolitana - PR,PR
+412770,20ª RS Toledo - PR,PR
+412780,19ª RS Jacarezinho - PR,PR
+412785,10ª RS Cascavel - PR,PR
+412788,2ª RS Metropolitana - PR,PR
+412790,13ª RS Cianorte - PR,PR
+412795,20ª RS Toledo - PR,PR
+412796,5ª RS Guarapuava - PR,PR
+412800,11ª RS Campo Mourão - PR,PR
+412810,12ª RS Umuarama - PR,PR
+412820,6ª RS União da Vitória - PR,PR
+412830,15ª RS Maringá - PR,PR
+412840,18ª RS Cornélio Procópio - PR,PR
+412850,19ª RS Jacarezinho - PR,PR
+412853,21ª RS Telêmaco Borba - PR,PR
+412855,10ª RS Cascavel - PR,PR
+412860,8ª RS Francisco Beltrão - PR,PR
+412862,12ª RS Umuarama - PR,PR
+412863,2ª RS Metropolitana - PR,PR
+412865,5ª RS Guarapuava - PR,PR
+412870,7ª RS Pato Branco - PR,PR
+412880,12ª RS Umuarama - PR,PR
+420005,Meio Oeste - SC,SC
+420010,Xanxerê - SC,SC
+420020,Alto Vale do Itajaí - SC,SC
+420030,Alto Vale do Itajaí - SC,SC
+420040,Meio Oeste - SC,SC
+420050,Oeste - SC,SC
+420055,Oeste - SC,SC
+420060,Grande Florianópolis - SC,SC
+420070,Grande Florianópolis - SC,SC
+420075,Alto Uruguai Catarinense - SC,SC
+420080,Extremo Oeste - SC,SC
+420090,Grande Florianópolis - SC,SC
+420100,Serra Catarinense - SC,SC
+420110,Grande Florianópolis - SC,SC
+420120,Grande Florianópolis - SC,SC
+420125,Médio Vale do Itajaí - SC,SC
+420127,Alto Uruguai Catarinense - SC,SC
+420130,Nordeste - SC,SC
+420140,Extremo Sul Catarinense - SC,SC
+420150,Laguna - SC,SC
+420160,Alto Vale do Rio do Peixe - SC,SC
+420165,Oeste - SC,SC
+420170,Médio Vale do Itajaí - SC,SC
+420180,Alto Vale do Itajaí - SC,SC
+420190,Alto Vale do Itajaí - SC,SC
+420195,Extremo Sul Catarinense - SC,SC
+420200,Foz do Rio Itajaí - SC,SC
+420205,Nordeste - SC,SC
+420207,Extremo Sul Catarinense - SC,SC
+420208,Extremo Oeste - SC,SC
+420209,Extremo Oeste - SC,SC
+420210,Vale do Itapocú - SC,SC
+420213,Planalto Norte - SC,SC
+420215,Extremo Oeste - SC,SC
+420220,Médio Vale do Itajaí - SC,SC
+420230,Grande Florianópolis - SC,SC
+420240,Médio Vale do Itajaí - SC,SC
+420243,Serra Catarinense - SC,SC
+420245,Foz do Rio Itajaí - SC,SC
+420250,Serra Catarinense - SC,SC
+420253,Xanxerê - SC,SC
+420257,Extremo Oeste - SC,SC
+420260,Serra Catarinense - SC,SC
+420270,Médio Vale do Itajaí - SC,SC
+420280,Laguna - SC,SC
+420285,Alto Vale do Itajaí - SC,SC
+420287,Meio Oeste - SC,SC
+420290,Médio Vale do Itajaí - SC,SC
+420300,Alto Vale do Rio do Peixe - SC,SC
+420310,Oeste - SC,SC
+420315,Alto Vale do Rio do Peixe - SC,SC
+420320,Foz do Rio Itajaí - SC,SC
+420325,Serra Catarinense - SC,SC
+420330,Planalto Norte - SC,SC
+420340,Serra Catarinense - SC,SC
+420350,Xanxerê - SC,SC
+420360,Meio Oeste - SC,SC
+420370,Grande Florianópolis - SC,SC
+420380,Planalto Norte - SC,SC
+420390,Meio Oeste - SC,SC
+420395,Laguna - SC,SC
+420400,Meio Oeste - SC,SC
+420410,Oeste - SC,SC
+420415,Meio Oeste - SC,SC
+420417,Serra Catarinense - SC,SC
+420419,Alto Vale do Itajaí - SC,SC
+420420,Oeste - SC,SC
+420425,Carbonífera - SC,SC
+420430,Alto Uruguai Catarinense - SC,SC
+420435,Oeste - SC,SC
+420440,Oeste - SC,SC
+420445,Xanxerê - SC,SC
+420450,Vale do Itapocú - SC,SC
+420455,Serra Catarinense - SC,SC
+420460,Carbonífera - SC,SC
+420470,Oeste - SC,SC
+420475,Oeste - SC,SC
+420480,Alto Vale do Rio do Peixe - SC,SC
+420490,Extremo Oeste - SC,SC
+420500,Extremo Oeste - SC,SC
+420510,Alto Vale do Itajaí - SC,SC
+420515,Médio Vale do Itajaí - SC,SC
+420517,Xanxerê - SC,SC
+420519,Extremo Sul Catarinense - SC,SC
+420520,Meio Oeste - SC,SC
+420530,Xanxerê - SC,SC
+420535,Extremo Oeste - SC,SC
+420540,Grande Florianópolis - SC,SC
+420543,Oeste - SC,SC
+420545,Carbonífera - SC,SC
+420550,Alto Vale do Rio do Peixe - SC,SC
+420555,Alto Vale do Rio do Peixe - SC,SC
+420560,Xanxerê - SC,SC
+420570,Grande Florianópolis - SC,SC
+420580,Nordeste - SC,SC
+420590,Médio Vale do Itajaí - SC,SC
+420600,Grande Florianópolis - SC,SC
+420610,Laguna - SC,SC
+420620,Laguna - SC,SC
+420630,Médio Vale do Itajaí - SC,SC
+420640,Extremo Oeste - SC,SC
+420650,Vale do Itapocú - SC,SC
+420660,Extremo Oeste - SC,SC
+420665,Oeste - SC,SC
+420670,Meio Oeste - SC,SC
+420675,Alto Vale do Rio do Peixe - SC,SC
+420680,Meio Oeste - SC,SC
+420690,Alto Vale do Itajaí - SC,SC
+420700,Carbonífera - SC,SC
+420710,Foz do Rio Itajaí - SC,SC
+420720,Laguna - SC,SC
+420730,Laguna - SC,SC
+420740,Alto Vale do Itajaí - SC,SC
+420750,Médio Vale do Itajaí - SC,SC
+420757,Alto Vale do Rio do Peixe - SC,SC
+420760,Alto Uruguai Catarinense - SC,SC
+420765,Extremo Oeste - SC,SC
+420768,Xanxerê - SC,SC
+420770,Alto Uruguai Catarinense - SC,SC
+420775,Extremo Oeste - SC,SC
+420780,Alto Uruguai Catarinense - SC,SC
+420785,Oeste - SC,SC
+420790,Planalto Norte - SC,SC
+420800,Alto Uruguai Catarinense - SC,SC
+420810,Planalto Norte - SC,SC
+420820,Foz do Rio Itajaí - SC,SC
+420830,Foz do Rio Itajaí - SC,SC
+420840,Extremo Oeste - SC,SC
+420845,Nordeste - SC,SC
+420850,Alto Vale do Itajaí - SC,SC
+420860,Meio Oeste - SC,SC
+420870,Extremo Sul Catarinense - SC,SC
+420880,Laguna - SC,SC
+420890,Vale do Itapocú - SC,SC
+420895,Oeste - SC,SC
+420900,Meio Oeste - SC,SC
+420910,Nordeste - SC,SC
+420915,Alto Vale do Itajaí - SC,SC
+420917,Xanxerê - SC,SC
+420920,Meio Oeste - SC,SC
+420930,Serra Catarinense - SC,SC
+420940,Laguna - SC,SC
+420945,Xanxerê - SC,SC
+420950,Alto Vale do Itajaí - SC,SC
+420960,Carbonífera - SC,SC
+420970,Alto Vale do Rio do Peixe - SC,SC
+420980,Grande Florianópolis - SC,SC
+420985,Alto Uruguai Catarinense - SC,SC
+420990,Alto Vale do Itajaí - SC,SC
+421000,Foz do Rio Itajaí - SC,SC
+421003,Meio Oeste - SC,SC
+421005,Alto Vale do Rio do Peixe - SC,SC
+421010,Planalto Norte - SC,SC
+421020,Grande Florianópolis - SC,SC
+421030,Planalto Norte - SC,SC
+421040,Extremo Sul Catarinense - SC,SC
+421050,Extremo Oeste - SC,SC
+421055,Xanxerê - SC,SC
+421060,Vale do Itapocú - SC,SC
+421070,Alto Vale do Rio do Peixe - SC,SC
+421080,Extremo Sul Catarinense - SC,SC
+421085,Alto Vale do Itajaí - SC,SC
+421090,Extremo Oeste - SC,SC
+421100,Extremo Oeste - SC,SC
+421105,Meio Oeste - SC,SC
+421110,Planalto Norte - SC,SC
+421120,Carbonífera - SC,SC
+421125,Extremo Sul Catarinense - SC,SC
+421130,Foz do Rio Itajaí - SC,SC
+421140,Oeste - SC,SC
+421145,Oeste - SC,SC
+421150,Grande Florianópolis - SC,SC
+421160,Carbonífera - SC,SC
+421165,Xanxerê - SC,SC
+421170,Carbonífera - SC,SC
+421175,Serra Catarinense - SC,SC
+421180,Meio Oeste - SC,SC
+421185,Xanxerê - SC,SC
+421187,Oeste - SC,SC
+421189,Serra Catarinense - SC,SC
+421190,Grande Florianópolis - SC,SC
+421200,Extremo Oeste - SC,SC
+421205,Serra Catarinense - SC,SC
+421210,Oeste - SC,SC
+421220,Planalto Norte - SC,SC
+421223,Extremo Oeste - SC,SC
+421225,Extremo Sul Catarinense - SC,SC
+421227,Xanxerê - SC,SC
+421230,Grande Florianópolis - SC,SC
+421240,Laguna - SC,SC
+421250,Foz do Rio Itajaí - SC,SC
+421260,Alto Uruguai Catarinense - SC,SC
+421265,Laguna - SC,SC
+421270,Alto Vale do Itajaí - SC,SC
+421280,Foz do Rio Itajaí - SC,SC
+421290,Oeste - SC,SC
+421300,Alto Vale do Rio do Peixe - SC,SC
+421310,Alto Uruguai Catarinense - SC,SC
+421315,Oeste - SC,SC
+421320,Médio Vale do Itajaí - SC,SC
+421330,Serra Catarinense - SC,SC
+421335,Alto Vale do Rio do Peixe - SC,SC
+421340,Xanxerê - SC,SC
+421350,Foz do Rio Itajaí - SC,SC
+421360,Planalto Norte - SC,SC
+421370,Alto Vale do Itajaí - SC,SC
+421380,Extremo Sul Catarinense - SC,SC
+421390,Alto Uruguai Catarinense - SC,SC
+421400,Alto Vale do Itajaí - SC,SC
+421410,Alto Vale do Itajaí - SC,SC
+421415,Extremo Oeste - SC,SC
+421420,Oeste - SC,SC
+421430,Grande Florianópolis - SC,SC
+421440,Alto Vale do Rio do Peixe - SC,SC
+421450,Alto Vale do Itajaí - SC,SC
+421460,Alto Vale do Itajaí - SC,SC
+421470,Médio Vale do Itajaí - SC,SC
+421480,Alto Vale do Itajaí - SC,SC
+421490,Laguna - SC,SC
+421500,Planalto Norte - SC,SC
+421505,Serra Catarinense - SC,SC
+421507,Oeste - SC,SC
+421510,Médio Vale do Itajaí - SC,SC
+421520,Extremo Oeste - SC,SC
+421530,Alto Vale do Itajaí - SC,SC
+421535,Extremo Oeste - SC,SC
+421540,Alto Vale do Rio do Peixe - SC,SC
+421545,Laguna - SC,SC
+421550,Alto Vale do Rio do Peixe - SC,SC
+421555,Extremo Oeste - SC,SC
+421560,Laguna - SC,SC
+421565,Extremo Sul Catarinense - SC,SC
+421567,Alto Vale do Itajaí - SC,SC
+421568,Extremo Oeste - SC,SC
+421569,Oeste - SC,SC
+421570,Grande Florianópolis - SC,SC
+421575,Xanxerê - SC,SC
+421580,Planalto Norte - SC,SC
+421590,Grande Florianópolis - SC,SC
+421600,Oeste - SC,SC
+421605,Alto Vale do Rio do Peixe - SC,SC
+421610,Xanxerê - SC,SC
+421620,Nordeste - SC,SC
+421625,Extremo Oeste - SC,SC
+421630,Grande Florianópolis - SC,SC
+421635,Vale do Itapocú - SC,SC
+421640,Extremo Sul Catarinense - SC,SC
+421650,Serra Catarinense - SC,SC
+421660,Grande Florianópolis - SC,SC
+421670,Extremo Oeste - SC,SC
+421680,Serra Catarinense - SC,SC
+421690,Xanxerê - SC,SC
+421700,Laguna - SC,SC
+421710,Laguna - SC,SC
+421715,Extremo Oeste - SC,SC
+421720,Extremo Oeste - SC,SC
+421725,Grande Florianópolis - SC,SC
+421730,Extremo Oeste - SC,SC
+421740,Vale do Itapocú - SC,SC
+421750,Alto Uruguai Catarinense - SC,SC
+421755,Oeste - SC,SC
+421760,Carbonífera - SC,SC
+421770,Extremo Sul Catarinense - SC,SC
+421775,Oeste - SC,SC
+421780,Alto Vale do Itajaí - SC,SC
+421790,Alto Vale do Rio do Peixe - SC,SC
+421795,Extremo Oeste - SC,SC
+421800,Grande Florianópolis - SC,SC
+421810,Extremo Sul Catarinense - SC,SC
+421820,Médio Vale do Itajaí - SC,SC
+421825,Alto Vale do Rio do Peixe - SC,SC
+421830,Planalto Norte - SC,SC
+421835,Carbonífera - SC,SC
+421840,Laguna - SC,SC
+421850,Meio Oeste - SC,SC
+421860,Alto Vale do Itajaí - SC,SC
+421870,Laguna - SC,SC
+421875,Extremo Oeste - SC,SC
+421880,Extremo Sul Catarinense - SC,SC
+421885,Oeste - SC,SC
+421890,Serra Catarinense - SC,SC
+421895,Serra Catarinense - SC,SC
+421900,Carbonífera - SC,SC
+421910,Xanxerê - SC,SC
+421915,Meio Oeste - SC,SC
+421917,Meio Oeste - SC,SC
+421920,Alto Vale do Itajaí - SC,SC
+421930,Alto Vale do Rio do Peixe - SC,SC
+421935,Alto Vale do Itajaí - SC,SC
+421940,Alto Vale do Itajaí - SC,SC
+421950,Xanxerê - SC,SC
+421960,Alto Uruguai Catarinense - SC,SC
+421970,Xanxerê - SC,SC
+421985,Meio Oeste - SC,SC
+422000,Carbonífera - SC,SC
+430003,Região 22 - Pampa - RS,RS
+430005,Região 18 - Araucárias - RS,RS
+430010,Região 01 - Verdes Campos - RS,RS
+430020,Região 13 - Diversidade - RS,RS
+430030,Região 14 - Fronteira Noroeste - RS,RS
+430040,Região 03 - Fronteira Oeste - RS,RS
+430045,Região 14 - Fronteira Noroeste - RS,RS
+430047,Região 17 - Planalto - RS,RS
+430050,Região 15 - Caminho das Águas - RS,RS
+430055,Região 19 - Botucaraí - RS,RS
+430057,Região 26 - Uva Vale - RS,RS
+430060,Região 10 - Capital e Vale do Gravataí - RS,RS
+430063,Região 21 - Sul - RS,RS
+430064,Região 15 - Caminho das Águas - RS,RS
+430066,Região 18 - Araucárias - RS,RS
+430070,Região 29 - Vales e Montanhas - RS,RS
+430080,Região 26 - Uva Vale - RS,RS
+430085,Região 09 - Carbonífera/Costa Doce - RS,RS
+430087,Região 07 - Vale dos Sinos - RS,RS
+430090,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430100,Região 29 - Vales e Montanhas - RS,RS
+430105,Região 04 - Belas Praias - RS,RS
+430107,Região 21 - Sul - RS,RS
+430110,Região 09 - Carbonífera/Costa Doce - RS,RS
+430120,Região 27 - Jacuí Centro - RS,RS
+430130,Região 21 - Sul - RS,RS
+430140,Região 19 - Botucaraí - RS,RS
+430150,Região 13 - Diversidade - RS,RS
+430155,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430160,Região 22 - Pampa - RS,RS
+430163,Região 05 - Bons Ventos - RS,RS
+430165,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430170,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430175,Região 09 - Carbonífera/Costa Doce - RS,RS
+430180,Região 18 - Araucárias - RS,RS
+430185,Região 15 - Caminho das Águas - RS,RS
+430187,Região 03 - Fronteira Oeste - RS,RS
+430190,Região 09 - Carbonífera/Costa Doce - RS,RS
+430192,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430195,Região 20 - Rota da Produção - RS,RS
+430200,Região 19 - Botucaraí - RS,RS
+430205,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430210,Região 25 - Vinhedos e Basalto - RS,RS
+430215,Região 20 - Rota da Produção - RS,RS
+430220,Região 14 - Fronteira Noroeste - RS,RS
+430222,Região 12 - Portal das Missões - RS,RS
+430223,Região 12 - Portal das Missões - RS,RS
+430225,Região 25 - Vinhedos e Basalto - RS,RS
+430230,Região 24 - Campos de Cima da Serra - RS,RS
+430235,Região 26 - Uva Vale - RS,RS
+430237,Região 15 - Caminho das Águas - RS,RS
+430240,Região 30 - Vale da Luz - RS,RS
+430245,Região 29 - Vales e Montanhas - RS,RS
+430250,Região 11 - Sete Povos das Missões - RS,RS
+430258,Região 13 - Diversidade - RS,RS
+430260,Região 20 - Rota da Produção - RS,RS
+430265,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430270,Região 09 - Carbonífera/Costa Doce - RS,RS
+430280,Região 27 - Jacuí Centro - RS,RS
+430290,Região 02 - Entre Rios - RS,RS
+430300,Região 27 - Jacuí Centro - RS,RS
+430310,Região 10 - Capital e Vale do Gravataí - RS,RS
+430320,Região 18 - Araucárias - RS,RS
+430330,Região 11 - Sete Povos das Missões - RS,RS
+430340,Região 15 - Caminho das Águas - RS,RS
+430350,Região 09 - Carbonífera/Costa Doce - RS,RS
+430355,Região 17 - Planalto - RS,RS
+430360,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+430367,Região 24 - Campos de Cima da Serra - RS,RS
+430370,Região 14 - Fronteira Noroeste - RS,RS
+430380,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430390,Região 07 - Vale dos Sinos - RS,RS
+430400,Região 13 - Diversidade - RS,RS
+430410,Região 19 - Botucaraí - RS,RS
+430420,Região 28 - Vinte e Oito - RS,RS
+430430,Região 14 - Fronteira Noroeste - RS,RS
+430435,Região 22 - Pampa - RS,RS
+430440,Região 23 - Caxias e Hortênsias - RS,RS
+430450,Região 21 - Sul - RS,RS
+430460,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430461,Região 29 - Vales e Montanhas - RS,RS
+430462,Região 18 - Araucárias - RS,RS
+430463,Região 04 - Belas Praias - RS,RS
+430465,Região 02 - Entre Rios - RS,RS
+430466,Região 21 - Sul - RS,RS
+430467,Região 05 - Bons Ventos - RS,RS
+430468,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430469,Região 29 - Vales e Montanhas - RS,RS
+430470,Região 17 - Planalto - RS,RS
+430471,Região 05 - Bons Ventos - RS,RS
+430480,Região 25 - Vinhedos e Basalto - RS,RS
+430485,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430490,Região 17 - Planalto - RS,RS
+430495,Região 18 - Araucárias - RS,RS
+430500,Região 13 - Diversidade - RS,RS
+430510,Região 23 - Caxias e Hortênsias - RS,RS
+430511,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430512,Região 21 - Sul - RS,RS
+430513,Região 27 - Jacuí Centro - RS,RS
+430515,Região 20 - Rota da Produção - RS,RS
+430517,Região 09 - Carbonífera/Costa Doce - RS,RS
+430520,Região 11 - Sete Povos das Missões - RS,RS
+430530,Região 20 - Rota da Produção - RS,RS
+430535,Região 09 - Carbonífera/Costa Doce - RS,RS
+430537,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430540,Região 13 - Diversidade - RS,RS
+430543,Região 21 - Sul - RS,RS
+430544,Região 09 - Carbonífera/Costa Doce - RS,RS
+430545,Região 05 - Bons Ventos - RS,RS
+430550,Região 17 - Planalto - RS,RS
+430558,Região 30 - Vale da Luz - RS,RS
+430560,Região 12 - Portal das Missões - RS,RS
+430570,Região 13 - Diversidade - RS,RS
+430580,Região 20 - Rota da Produção - RS,RS
+430583,Região 29 - Vales e Montanhas - RS,RS
+430585,Região 17 - Planalto - RS,RS
+430587,Região 13 - Diversidade - RS,RS
+430590,Região 20 - Rota da Produção - RS,RS
+430593,Região 25 - Vinhedos e Basalto - RS,RS
+430595,Região 25 - Vinhedos e Basalto - RS,RS
+430597,Região 17 - Planalto - RS,RS
+430600,Região 13 - Diversidade - RS,RS
+430605,Região 09 - Carbonífera/Costa Doce - RS,RS
+430607,Região 15 - Caminho das Águas - RS,RS
+430610,Região 12 - Portal das Missões - RS,RS
+430613,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430620,Região 29 - Vales e Montanhas - RS,RS
+430630,Região 17 - Planalto - RS,RS
+430632,Região 15 - Caminho das Águas - RS,RS
+430635,Região 11 - Sete Povos das Missões - RS,RS
+430637,Região 01 - Verdes Campos - RS,RS
+430640,Região 07 - Vale dos Sinos - RS,RS
+430642,Região 20 - Rota da Produção - RS,RS
+430645,Região 29 - Vales e Montanhas - RS,RS
+430650,Região 09 - Carbonífera/Costa Doce - RS,RS
+430655,Região 04 - Belas Praias - RS,RS
+430660,Região 22 - Pampa - RS,RS
+430670,Região 01 - Verdes Campos - RS,RS
+430673,Região 14 - Fronteira Noroeste - RS,RS
+430675,Região 29 - Vales e Montanhas - RS,RS
+430676,Região 09 - Carbonífera/Costa Doce - RS,RS
+430680,Região 29 - Vales e Montanhas - RS,RS
+430690,Região 27 - Jacuí Centro - RS,RS
+430692,Região 20 - Rota da Produção - RS,RS
+430693,Região 11 - Sete Povos das Missões - RS,RS
+430695,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430697,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430700,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430705,Região 17 - Planalto - RS,RS
+430710,Região 21 - Sul - RS,RS
+430720,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430730,Região 15 - Caminho das Águas - RS,RS
+430740,Região 24 - Campos de Cima da Serra - RS,RS
+430745,Região 15 - Caminho das Águas - RS,RS
+430750,Região 19 - Botucaraí - RS,RS
+430755,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430760,Região 07 - Vale dos Sinos - RS,RS
+430770,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430780,Região 30 - Vale da Luz - RS,RS
+430781,Região 27 - Jacuí Centro - RS,RS
+430783,Região 11 - Sete Povos das Missões - RS,RS
+430786,Região 25 - Vinhedos e Basalto - RS,RS
+430790,Região 26 - Uva Vale - RS,RS
+430800,Região 01 - Verdes Campos - RS,RS
+430805,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430807,Região 30 - Vale da Luz - RS,RS
+430810,Região 26 - Uva Vale - RS,RS
+430820,Região 26 - Uva Vale - RS,RS
+430825,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430830,Região 19 - Botucaraí - RS,RS
+430840,Região 01 - Verdes Campos - RS,RS
+430843,Região 29 - Vales e Montanhas - RS,RS
+430845,Região 12 - Portal das Missões - RS,RS
+430850,Região 15 - Caminho das Águas - RS,RS
+430860,Região 25 - Vinhedos e Basalto - RS,RS
+430865,Região 11 - Sete Povos das Missões - RS,RS
+430870,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430880,Região 09 - Carbonífera/Costa Doce - RS,RS
+430885,Região 17 - Planalto - RS,RS
+430890,Região 16 - Alto Uruguai Gaúcho - RS,RS
+430900,Região 14 - Fronteira Noroeste - RS,RS
+430905,Região 10 - Capital e Vale do Gravataí - RS,RS
+430910,Região 23 - Caxias e Hortênsias - RS,RS
+430912,Região 20 - Rota da Produção - RS,RS
+430915,Região 28 - Vinte e Oito - RS,RS
+430920,Região 10 - Capital e Vale do Gravataí - RS,RS
+430925,Região 25 - Vinhedos e Basalto - RS,RS
+430930,Região 09 - Carbonífera/Costa Doce - RS,RS
+430940,Região 25 - Vinhedos e Basalto - RS,RS
+430950,Região 11 - Sete Povos das Missões - RS,RS
+430955,Região 08 - Vale do Caí e Metropolitana - RS,RS
+430957,Região 28 - Vinte e Oito - RS,RS
+430960,Região 14 - Fronteira Noroeste - RS,RS
+430965,Região 22 - Pampa - RS,RS
+430970,Região 13 - Diversidade - RS,RS
+430975,Região 27 - Jacuí Centro - RS,RS
+430980,Região 18 - Araucárias - RS,RS
+430990,Região 18 - Araucárias - RS,RS
+430995,Região 19 - Botucaraí - RS,RS
+431000,Região 12 - Portal das Missões - RS,RS
+431010,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+431020,Região 13 - Diversidade - RS,RS
+431030,Região 29 - Vales e Montanhas - RS,RS
+431033,Região 05 - Bons Ventos - RS,RS
+431036,Região 30 - Vale da Luz - RS,RS
+431040,Região 14 - Fronteira Noroeste - RS,RS
+431041,Região 13 - Diversidade - RS,RS
+431043,Região 26 - Uva Vale - RS,RS
+431046,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431050,Região 15 - Caminho das Águas - RS,RS
+431053,Região 01 - Verdes Campos - RS,RS
+431055,Região 02 - Entre Rios - RS,RS
+431057,Região 19 - Botucaraí - RS,RS
+431060,Região 03 - Fronteira Oeste - RS,RS
+431065,Região 04 - Belas Praias - RS,RS
+431070,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431075,Região 01 - Verdes Campos - RS,RS
+431080,Região 07 - Vale dos Sinos - RS,RS
+431085,Região 20 - Rota da Produção - RS,RS
+431087,Região 12 - Portal das Missões - RS,RS
+431090,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431100,Região 21 - Sul - RS,RS
+431110,Região 02 - Entre Rios - RS,RS
+431112,Região 24 - Campos de Cima da Serra - RS,RS
+431113,Região 02 - Entre Rios - RS,RS
+431115,Região 13 - Diversidade - RS,RS
+431120,Região 01 - Verdes Campos - RS,RS
+431123,Região 27 - Jacuí Centro - RS,RS
+431125,Região 19 - Botucaraí - RS,RS
+431127,Região 17 - Planalto - RS,RS
+431130,Região 18 - Araucárias - RS,RS
+431140,Região 29 - Vales e Montanhas - RS,RS
+431142,Região 20 - Rota da Produção - RS,RS
+431150,Região 22 - Pampa - RS,RS
+431160,Região 15 - Caminho das Águas - RS,RS
+431162,Região 07 - Vale dos Sinos - RS,RS
+431164,Região 23 - Caxias e Hortênsias - RS,RS
+431170,Região 18 - Araucárias - RS,RS
+431171,Região 03 - Fronteira Oeste - RS,RS
+431173,Região 04 - Belas Praias - RS,RS
+431175,Região 03 - Fronteira Oeste - RS,RS
+431177,Região 04 - Belas Praias - RS,RS
+431179,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431180,Região 17 - Planalto - RS,RS
+431190,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431198,Região 09 - Carbonífera/Costa Doce - RS,RS
+431200,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431205,Região 29 - Vales e Montanhas - RS,RS
+431210,Região 02 - Entre Rios - RS,RS
+431213,Região 17 - Planalto - RS,RS
+431215,Região 28 - Vinte e Oito - RS,RS
+431217,Região 11 - Sete Povos das Missões - RS,RS
+431220,Região 18 - Araucárias - RS,RS
+431225,Região 09 - Carbonífera/Costa Doce - RS,RS
+431230,Região 20 - Rota da Produção - RS,RS
+431235,Região 17 - Planalto - RS,RS
+431237,Região 24 - Campos de Cima da Serra - RS,RS
+431238,Região 25 - Vinhedos e Basalto - RS,RS
+431240,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431242,Região 19 - Botucaraí - RS,RS
+431244,Região 04 - Belas Praias - RS,RS
+431245,Região 21 - Sul - RS,RS
+431247,Região 07 - Vale dos Sinos - RS,RS
+431250,Região 05 - Bons Ventos - RS,RS
+431260,Região 29 - Vales e Montanhas - RS,RS
+431261,Região 24 - Campos de Cima da Serra - RS,RS
+431262,Região 17 - Planalto - RS,RS
+431265,Região 17 - Planalto - RS,RS
+431267,Região 17 - Planalto - RS,RS
+431270,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431275,Região 17 - Planalto - RS,RS
+431280,Região 25 - Vinhedos e Basalto - RS,RS
+431290,Região 25 - Vinhedos e Basalto - RS,RS
+431295,Região 20 - Rota da Produção - RS,RS
+431300,Região 29 - Vales e Montanhas - RS,RS
+431301,Região 14 - Fronteira Noroeste - RS,RS
+431303,Região 02 - Entre Rios - RS,RS
+431306,Região 07 - Vale dos Sinos - RS,RS
+431308,Região 26 - Uva Vale - RS,RS
+431310,Região 01 - Verdes Campos - RS,RS
+431320,Região 23 - Caxias e Hortênsias - RS,RS
+431330,Região 25 - Vinhedos e Basalto - RS,RS
+431333,Região 13 - Diversidade - RS,RS
+431335,Região 26 - Uva Vale - RS,RS
+431337,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431339,Região 27 - Jacuí Centro - RS,RS
+431340,Região 07 - Vale dos Sinos - RS,RS
+431342,Região 14 - Fronteira Noroeste - RS,RS
+431344,Região 15 - Caminho das Águas - RS,RS
+431346,Região 20 - Rota da Produção - RS,RS
+431349,Região 20 - Rota da Produção - RS,RS
+431350,Região 05 - Bons Ventos - RS,RS
+431360,Região 18 - Araucárias - RS,RS
+431365,Região 05 - Bons Ventos - RS,RS
+431370,Região 20 - Rota da Produção - RS,RS
+431380,Região 15 - Caminho das Águas - RS,RS
+431390,Região 13 - Diversidade - RS,RS
+431395,Região 28 - Vinte e Oito - RS,RS
+431400,Região 25 - Vinhedos e Basalto - RS,RS
+431402,Região 01 - Verdes Campos - RS,RS
+431403,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431405,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+431406,Região 27 - Jacuí Centro - RS,RS
+431407,Região 28 - Vinte e Oito - RS,RS
+431410,Região 17 - Planalto - RS,RS
+431413,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431415,Região 30 - Vale da Luz - RS,RS
+431417,Região 21 - Sul - RS,RS
+431420,Região 21 - Sul - RS,RS
+431430,Região 13 - Diversidade - RS,RS
+431440,Região 21 - Sul - RS,RS
+431442,Região 23 - Caxias e Hortênsias - RS,RS
+431445,Região 15 - Caminho das Águas - RS,RS
+431446,Região 24 - Campos de Cima da Serra - RS,RS
+431447,Região 01 - Verdes Campos - RS,RS
+431449,Região 15 - Caminho das Águas - RS,RS
+431450,Região 21 - Sul - RS,RS
+431454,Região 25 - Vinhedos e Basalto - RS,RS
+431455,Região 11 - Sete Povos das Missões - RS,RS
+431460,Região 21 - Sul - RS,RS
+431470,Região 15 - Caminho das Águas - RS,RS
+431475,Região 30 - Vale da Luz - RS,RS
+431477,Região 17 - Planalto - RS,RS
+431478,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431480,Região 07 - Vale dos Sinos - RS,RS
+431490,Região 10 - Capital e Vale do Gravataí - RS,RS
+431500,Região 14 - Fronteira Noroeste - RS,RS
+431505,Região 14 - Fronteira Noroeste - RS,RS
+431507,Região 14 - Fronteira Noroeste - RS,RS
+431510,Região 11 - Sete Povos das Missões - RS,RS
+431513,Região 29 - Vales e Montanhas - RS,RS
+431514,Região 07 - Vale dos Sinos - RS,RS
+431515,Região 29 - Vales e Montanhas - RS,RS
+431517,Região 25 - Vinhedos e Basalto - RS,RS
+431520,Região 29 - Vales e Montanhas - RS,RS
+431530,Região 03 - Fronteira Oeste - RS,RS
+431531,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431532,Região 01 - Verdes Campos - RS,RS
+431535,Região 12 - Portal das Missões - RS,RS
+431540,Região 20 - Rota da Produção - RS,RS
+431545,Região 29 - Vales e Montanhas - RS,RS
+431550,Região 01 - Verdes Campos - RS,RS
+431555,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431560,Região 21 - Sul - RS,RS
+431570,Região 28 - Vinte e Oito - RS,RS
+431575,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+431580,Região 29 - Vales e Montanhas - RS,RS
+431590,Região 15 - Caminho das Águas - RS,RS
+431595,Região 11 - Sete Povos das Missões - RS,RS
+431600,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+431610,Região 20 - Rota da Produção - RS,RS
+431620,Região 20 - Rota da Produção - RS,RS
+431630,Região 11 - Sete Povos das Missões - RS,RS
+431640,Região 03 - Fronteira Oeste - RS,RS
+431642,Região 20 - Rota da Produção - RS,RS
+431643,Região 12 - Portal das Missões - RS,RS
+431645,Região 12 - Portal das Missões - RS,RS
+431647,Região 11 - Sete Povos das Missões - RS,RS
+431650,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431660,Região 18 - Araucárias - RS,RS
+431670,Região 12 - Portal das Missões - RS,RS
+431673,Região 18 - Araucárias - RS,RS
+431675,Região 29 - Vales e Montanhas - RS,RS
+431680,Região 28 - Vinte e Oito - RS,RS
+431690,Região 01 - Verdes Campos - RS,RS
+431695,Região 07 - Vale dos Sinos - RS,RS
+431697,Região 03 - Fronteira Oeste - RS,RS
+431700,Região 21 - Sul - RS,RS
+431710,Região 03 - Fronteira Oeste - RS,RS
+431720,Região 14 - Fronteira Noroeste - RS,RS
+431725,Região 25 - Vinhedos e Basalto - RS,RS
+431730,Região 21 - Sul - RS,RS
+431740,Região 02 - Entre Rios - RS,RS
+431750,Região 11 - Sete Povos das Missões - RS,RS
+431755,Região 17 - Planalto - RS,RS
+431760,Região 05 - Bons Ventos - RS,RS
+431770,Região 11 - Sete Povos das Missões - RS,RS
+431775,Região 17 - Planalto - RS,RS
+431780,Região 13 - Diversidade - RS,RS
+431790,Região 14 - Fronteira Noroeste - RS,RS
+431795,Região 18 - Araucárias - RS,RS
+431800,Região 11 - Sete Povos das Missões - RS,RS
+431805,Região 17 - Planalto - RS,RS
+431810,Região 02 - Entre Rios - RS,RS
+431820,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+431830,Região 03 - Fronteira Oeste - RS,RS
+431840,Região 09 - Carbonífera/Costa Doce - RS,RS
+431842,Região 18 - Araucárias - RS,RS
+431843,Região 01 - Verdes Campos - RS,RS
+431844,Região 25 - Vinhedos e Basalto - RS,RS
+431845,Região 20 - Rota da Produção - RS,RS
+431846,Região 29 - Vales e Montanhas - RS,RS
+431848,Região 07 - Vale dos Sinos - RS,RS
+431849,Região 14 - Fronteira Noroeste - RS,RS
+431850,Região 21 - Sul - RS,RS
+431860,Região 18 - Araucárias - RS,RS
+431861,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431862,Região 24 - Campos de Cima da Serra - RS,RS
+431870,Região 07 - Vale dos Sinos - RS,RS
+431880,Região 21 - Sul - RS,RS
+431890,Região 11 - Sete Povos das Missões - RS,RS
+431900,Região 26 - Uva Vale - RS,RS
+431910,Região 13 - Diversidade - RS,RS
+431912,Região 01 - Verdes Campos - RS,RS
+431915,Região 11 - Sete Povos das Missões - RS,RS
+431920,Região 11 - Sete Povos das Missões - RS,RS
+431930,Região 14 - Fronteira Noroeste - RS,RS
+431935,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431936,Região 20 - Rota da Produção - RS,RS
+431937,Região 11 - Sete Povos das Missões - RS,RS
+431940,Região 01 - Verdes Campos - RS,RS
+431950,Região 08 - Vale do Caí e Metropolitana - RS,RS
+431960,Região 01 - Verdes Campos - RS,RS
+431970,Região 16 - Alto Uruguai Gaúcho - RS,RS
+431971,Região 29 - Vales e Montanhas - RS,RS
+431973,Região 13 - Diversidade - RS,RS
+431975,Região 26 - Uva Vale - RS,RS
+431980,Região 02 - Entre Rios - RS,RS
+431990,Região 07 - Vale dos Sinos - RS,RS
+432000,Região 08 - Vale do Caí e Metropolitana - RS,RS
+432010,Região 20 - Rota da Produção - RS,RS
+432020,Região 15 - Caminho das Águas - RS,RS
+432023,Região 13 - Diversidade - RS,RS
+432026,Região 27 - Jacuí Centro - RS,RS
+432030,Região 12 - Portal das Missões - RS,RS
+432032,Região 14 - Fronteira Noroeste - RS,RS
+432035,Região 09 - Carbonífera/Costa Doce - RS,RS
+432040,Região 17 - Planalto - RS,RS
+432045,Região 29 - Vales e Montanhas - RS,RS
+432050,Região 17 - Planalto - RS,RS
+432055,Região 09 - Carbonífera/Costa Doce - RS,RS
+432057,Região 11 - Sete Povos das Missões - RS,RS
+432060,Região 16 - Alto Uruguai Gaúcho - RS,RS
+432065,Região 01 - Verdes Campos - RS,RS
+432067,Região 28 - Vinte e Oito - RS,RS
+432070,Região 27 - Jacuí Centro - RS,RS
+432080,Região 19 - Botucaraí - RS,RS
+432085,Região 08 - Vale do Caí e Metropolitana - RS,RS
+432090,Região 18 - Araucárias - RS,RS
+432100,Região 19 - Botucaraí - RS,RS
+432110,Região 09 - Carbonífera/Costa Doce - RS,RS
+432120,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+432130,Região 30 - Vale da Luz - RS,RS
+432132,Região 15 - Caminho das Águas - RS,RS
+432135,Região 05 - Bons Ventos - RS,RS
+432140,Região 15 - Caminho das Águas - RS,RS
+432143,Região 04 - Belas Praias - RS,RS
+432145,Região 30 - Vale da Luz - RS,RS
+432146,Região 19 - Botucaraí - RS,RS
+432147,Região 15 - Caminho das Águas - RS,RS
+432149,Região 01 - Verdes Campos - RS,RS
+432150,Região 04 - Belas Praias - RS,RS
+432160,Região 05 - Bons Ventos - RS,RS
+432162,Região 29 - Vales e Montanhas - RS,RS
+432163,Região 16 - Alto Uruguai Gaúcho - RS,RS
+432166,Região 04 - Belas Praias - RS,RS
+432170,Região 06 - Vale do Paranhana e Costa Serra - RS,RS
+432180,Região 14 - Fronteira Noroeste - RS,RS
+432183,Região 04 - Belas Praias - RS,RS
+432185,Região 20 - Rota da Produção - RS,RS
+432190,Região 15 - Caminho das Águas - RS,RS
+432195,Região 20 - Rota da Produção - RS,RS
+432200,Região 08 - Vale do Caí e Metropolitana - RS,RS
+432210,Região 14 - Fronteira Noroeste - RS,RS
+432215,Região 19 - Botucaraí - RS,RS
+432218,Região 18 - Araucárias - RS,RS
+432220,Região 01 - Verdes Campos - RS,RS
+432225,Região 08 - Vale do Caí e Metropolitana - RS,RS
+432230,Região 14 - Fronteira Noroeste - RS,RS
+432232,Região 21 - Sul - RS,RS
+432234,Região 11 - Sete Povos das Missões - RS,RS
+432235,Região 25 - Vinhedos e Basalto - RS,RS
+432237,Região 02 - Entre Rios - RS,RS
+432240,Região 03 - Fronteira Oeste - RS,RS
+432250,Região 24 - Campos de Cima da Serra - RS,RS
+432252,Região 28 - Vinte e Oito - RS,RS
+432253,Região 28 - Vinte e Oito - RS,RS
+432254,Região 26 - Uva Vale - RS,RS
+432255,Região 17 - Planalto - RS,RS
+432260,Região 28 - Vinte e Oito - RS,RS
+432270,Região 28 - Vinte e Oito - RS,RS
+432280,Região 25 - Vinhedos e Basalto - RS,RS
+432285,Região 29 - Vales e Montanhas - RS,RS
+432290,Região 16 - Alto Uruguai Gaúcho - RS,RS
+432300,Região 10 - Capital e Vale do Gravataí - RS,RS
+432310,Região 15 - Caminho das Águas - RS,RS
+432320,Região 17 - Planalto - RS,RS
+432330,Região 25 - Vinhedos e Basalto - RS,RS
+432335,Região 18 - Araucárias - RS,RS
+432340,Região 17 - Planalto - RS,RS
+432345,Região 01 - Verdes Campos - RS,RS
+432350,Região 15 - Caminho das Águas - RS,RS
+432360,Região 25 - Vinhedos e Basalto - RS,RS
+432370,Região 15 - Caminho das Águas - RS,RS
+432375,Região 11 - Sete Povos das Missões - RS,RS
+432377,Região 30 - Vale da Luz - RS,RS
+432380,Região 04 - Belas Praias - RS,RS
+500020,Leste - MS,MS
+500025,Norte - MS,MS
+500060,Sul Fronteira - MS,MS
+500070,Baixo Pantanal - MS,MS
+500080,Sudeste - MS,MS
+500085,Sudeste - MS,MS
+500090,Sul Fronteira - MS,MS
+500100,Nordeste - MS,MS
+500110,Baixo Pantanal - MS,MS
+500124,Sul Fronteira - MS,MS
+500150,Centro - MS,MS
+500190,Leste - MS,MS
+500200,Sudeste - MS,MS
+500210,Baixo Pantanal - MS,MS
+500215,Baixo Pantanal - MS,MS
+500220,Baixo Pantanal - MS,MS
+500230,Leste - MS,MS
+500240,Centro Sul - MS,MS
+500260,Centro - MS,MS
+500270,Centro - MS,MS
+500280,Baixo Pantanal - MS,MS
+500290,Nordeste - MS,MS
+500295,Nordeste - MS,MS
+500310,Centro - MS,MS
+500315,Sul Fronteira - MS,MS
+500320,Pantanal - MS,MS
+500325,Nordeste - MS,MS
+500330,Norte - MS,MS
+500345,Centro Sul - MS,MS
+500348,Baixo Pantanal - MS,MS
+500350,Centro Sul - MS,MS
+500370,Centro Sul - MS,MS
+500375,Sul Fronteira - MS,MS
+500380,Centro Sul - MS,MS
+500390,Norte - MS,MS
+500400,Centro Sul - MS,MS
+500410,Baixo Pantanal - MS,MS
+500430,Sul Fronteira - MS,MS
+500440,Nordeste - MS,MS
+500450,Centro Sul - MS,MS
+500460,Sul Fronteira - MS,MS
+500470,Sudeste - MS,MS
+500480,Sul Fronteira - MS,MS
+500490,Centro - MS,MS
+500500,Baixo Pantanal - MS,MS
+500510,Centro Sul - MS,MS
+500515,Sul Fronteira - MS,MS
+500520,Pantanal - MS,MS
+500525,Centro Sul - MS,MS
+500540,Baixo Pantanal - MS,MS
+500560,Pantanal - MS,MS
+500568,Sul Fronteira - MS,MS
+500570,Sul Fronteira - MS,MS
+500580,Baixo Pantanal - MS,MS
+500600,Centro Sul - MS,MS
+500620,Sudeste - MS,MS
+500625,Sudeste - MS,MS
+500627,Nordeste - MS,MS
+500630,Nordeste - MS,MS
+500635,Sul Fronteira - MS,MS
+500640,Norte - MS,MS
+500660,Sul Fronteira - MS,MS
+500690,Baixo Pantanal - MS,MS
+500710,Centro - MS,MS
+500720,Centro Sul - MS,MS
+500730,Norte - MS,MS
+500740,Norte - MS,MS
+500750,Centro - MS,MS
+500755,Leste - MS,MS
+500769,Norte - MS,MS
+500770,Sul Fronteira - MS,MS
+500780,Leste - MS,MS
+500790,Centro - MS,MS
+500793,Norte - MS,MS
+500795,Sul Fronteira - MS,MS
+500797,Sudeste - MS,MS
+500800,Centro - MS,MS
+500830,Leste - MS,MS
+500840,Centro Sul - MS,MS
+510010,Baixada Cuiabana - MT,MT
+510020,Médio Araguaia - MT,MT
+510025,Alto Tapajós - MT,MT
+510030,Sul Matogrossense - MT,MT
+510035,Norte Araguaia Karajá - MT,MT
+510040,Sul Matogrossense - MT,MT
+510050,Centro Norte - MT,MT
+510060,Sul Matogrossense - MT,MT
+510080,Alto Tapajós - MT,MT
+510100,Garças Araguaia - MT,MT
+510120,Sul Matogrossense - MT,MT
+510125,Oeste Matogrossense - MT,MT
+510130,Médio Norte Matogrossense - MT,MT
+510140,Noroeste Matogrossense - MT,MT
+510160,Baixada Cuiabana - MT,MT
+510170,Médio Norte Matogrossense - MT,MT
+510180,Garças Araguaia - MT,MT
+510183,Teles Pires - MT,MT
+510185,Médio Araguaia - MT,MT
+510190,Noroeste Matogrossense - MT,MT
+510250,Oeste Matogrossense - MT,MT
+510260,Garças Araguaia - MT,MT
+510263,Médio Norte Matogrossense - MT,MT
+510267,Sul Matogrossense - MT,MT
+510268,Sudoeste Matogrossense - MT,MT
+510269,Araguaia Xingu - MT,MT
+510270,Médio Araguaia - MT,MT
+510279,Alto Tapajós - MT,MT
+510285,Noroeste Matogrossense - MT,MT
+510300,Baixada Cuiabana - MT,MT
+510305,Teles Pires - MT,MT
+510310,Médio Araguaia - MT,MT
+510320,Norte Matogrossense - MT,MT
+510325,Noroeste Matogrossense - MT,MT
+510330,Sudoeste Matogrossense - MT,MT
+510335,Araguaia Xingu - MT,MT
+510336,Sudoeste Matogrossense - MT,MT
+510337,Noroeste Matogrossense - MT,MT
+510340,Baixada Cuiabana - MT,MT
+510343,Oeste Matogrossense - MT,MT
+510345,Médio Norte Matogrossense - MT,MT
+510350,Centro Norte - MT,MT
+510360,Sul Matogrossense - MT,MT
+510370,Teles Pires - MT,MT
+510380,Sudoeste Matogrossense - MT,MT
+510385,Médio Araguaia - MT,MT
+510390,Garças Araguaia - MT,MT
+510395,Oeste Matogrossense - MT,MT
+510410,Vale do Peixoto - MT,MT
+510420,Sul Matogrossense - MT,MT
+510450,Oeste Matogrossense - MT,MT
+510452,Teles Pires - MT,MT
+510454,Teles Pires - MT,MT
+510455,Norte Matogrossense - MT,MT
+510460,Sul Matogrossense - MT,MT
+510480,Sul Matogrossense - MT,MT
+510490,Baixada Cuiabana - MT,MT
+510500,Sudoeste Matogrossense - MT,MT
+510510,Vale dos Arinos - MT,MT
+510515,Noroeste Matogrossense - MT,MT
+510517,Noroeste Matogrossense - MT,MT
+510520,Sul Matogrossense - MT,MT
+510523,Oeste Matogrossense - MT,MT
+510525,Teles Pires - MT,MT
+510530,Norte Araguaia Karajá - MT,MT
+510550,Sudoeste Matogrossense - MT,MT
+510558,Norte Matogrossense - MT,MT
+510560,Vale do Peixoto - MT,MT
+510562,Oeste Matogrossense - MT,MT
+510590,Centro Norte - MT,MT
+510600,Centro Norte - MT,MT
+510610,Baixada Cuiabana - MT,MT
+510615,Alto Tapajós - MT,MT
+510617,Médio Araguaia - MT,MT
+510618,Sudoeste Matogrossense - MT,MT
+510619,Norte Matogrossense - MT,MT
+510620,Baixada Cuiabana - MT,MT
+510621,Norte Matogrossense - MT,MT
+510622,Teles Pires - MT,MT
+510623,Médio Norte Matogrossense - MT,MT
+510624,Teles Pires - MT,MT
+510625,Garças Araguaia - MT,MT
+510626,Vale do Peixoto - MT,MT
+510627,Vale dos Arinos - MT,MT
+510628,Garças Araguaia - MT,MT
+510629,Alto Tapajós - MT,MT
+510630,Sul Matogrossense - MT,MT
+510631,Norte Araguaia Karajá - MT,MT
+510637,Sul Matogrossense - MT,MT
+510642,Vale do Peixoto - MT,MT
+510645,Baixada Cuiabana - MT,MT
+510650,Baixada Cuiabana - MT,MT
+510665,Garças Araguaia - MT,MT
+510670,Garças Araguaia - MT,MT
+510675,Sudoeste Matogrossense - MT,MT
+510677,Araguaia Xingu - MT,MT
+510680,Vale dos Arinos - MT,MT
+510682,Oeste Matogrossense - MT,MT
+510685,Médio Norte Matogrossense - MT,MT
+510700,Sul Matogrossense - MT,MT
+510704,Sul Matogrossense - MT,MT
+510706,Médio Araguaia - MT,MT
+510710,Oeste Matogrossense - MT,MT
+510715,Oeste Matogrossense - MT,MT
+510718,Médio Araguaia - MT,MT
+510719,Garças Araguaia - MT,MT
+510720,Oeste Matogrossense - MT,MT
+510724,Teles Pires - MT,MT
+510726,Médio Norte Matogrossense - MT,MT
+510729,Sul Matogrossense - MT,MT
+510730,Centro Norte - MT,MT
+510735,Araguaia Xingu - MT,MT
+510740,Sul Matogrossense - MT,MT
+510757,Sudoeste Matogrossense - MT,MT
+510760,Sul Matogrossense - MT,MT
+510770,Centro Norte - MT,MT
+510774,Araguaia Xingu - MT,MT
+510775,Oeste Matogrossense - MT,MT
+510776,Teles Pires - MT,MT
+510777,Araguaia Xingu - MT,MT
+510779,Sul Matogrossense - MT,MT
+510780,Baixada Cuiabana - MT,MT
+510785,Norte Araguaia Karajá - MT,MT
+510787,Médio Norte Matogrossense - MT,MT
+510788,Norte Araguaia Karajá - MT,MT
+510790,Teles Pires - MT,MT
+510792,Teles Pires - MT,MT
+510794,Vale dos Arinos - MT,MT
+510795,Médio Norte Matogrossense - MT,MT
+510800,Teles Pires - MT,MT
+510805,Vale do Peixoto - MT,MT
+510810,Sul Matogrossense - MT,MT
+510820,Garças Araguaia - MT,MT
+510830,Teles Pires - MT,MT
+510835,Sudoeste Matogrossense - MT,MT
+510840,Baixada Cuiabana - MT,MT
+510850,Teles Pires - MT,MT
+510860,Araguaia Xingu - MT,MT
+510880,Norte Matogrossense - MT,MT
+510885,Médio Norte Matogrossense - MT,MT
+510890,Centro Norte - MT,MT
+510895,Alto Tapajós - MT,MT
+520005,Central - GO,GO
+520010,Pirineus - GO,GO
+520013,Sudoeste I - GO,GO
+520015,Oeste II - GO,GO
+520017,Entorno Norte - GO,GO
+520020,Sul - GO,GO
+520025,Entorno Sul - GO,GO
+520030,Pirineus - GO,GO
+520050,Sul - GO,GO
+520055,Serra da Mesa - GO,GO
+520060,Entorno Norte - GO,GO
+520080,Nordeste II - GO,GO
+520082,Serra da Mesa - GO,GO
+520085,Rio Vermelho - GO,GO
+520090,Oeste I - GO,GO
+520110,Pirineus - GO,GO
+520120,Estrada de Ferro - GO,GO
+520130,Central - GO,GO
+520140,Centro Sul - GO,GO
+520145,Sudoeste I - GO,GO
+520150,Sudoeste II - GO,GO
+520160,Central - GO,GO
+520170,Oeste I - GO,GO
+520180,Centro Sul - GO,GO
+520215,Rio Vermelho - GO,GO
+520235,Oeste I - GO,GO
+520250,Rio Vermelho - GO,GO
+520260,Oeste II - GO,GO
+520280,Central - GO,GO
+520310,Oeste I - GO,GO
+520320,São Patrício II - GO,GO
+520330,Centro Sul - GO,GO
+520340,Oeste I - GO,GO
+520350,Sul - GO,GO
+520355,Centro Sul - GO,GO
+520357,Norte - GO,GO
+520360,Central - GO,GO
+520380,Rio Vermelho - GO,GO
+520390,Sul - GO,GO
+520393,Oeste II - GO,GO
+520396,Nordeste II - GO,GO
+520400,Entorno Norte - GO,GO
+520410,Sudoeste I - GO,GO
+520420,Oeste II - GO,GO
+520425,Sul - GO,GO
+520430,Sudoeste I - GO,GO
+520440,Sudoeste II - GO,GO
+520450,Estrada de Ferro - GO,GO
+520455,Centro Sul - GO,GO
+520460,Central - GO,GO
+520465,Norte - GO,GO
+520470,Serra da Mesa - GO,GO
+520480,Estrada de Ferro - GO,GO
+520485,Pirineus - GO,GO
+520490,Nordeste I - GO,GO
+520495,São Patrício I - GO,GO
+520500,São Patrício I - GO,GO
+520505,Sudoeste I - GO,GO
+520510,Estrada de Ferro - GO,GO
+520520,Central - GO,GO
+520530,Nordeste I - GO,GO
+520540,São Patrício I - GO,GO
+520545,Centro Sul - GO,GO
+520547,Sudoeste II - GO,GO
+520549,Entorno Sul - GO,GO
+520551,Pirineus - GO,GO
+520552,Serra da Mesa - GO,GO
+520570,Oeste II - GO,GO
+520580,Pirineus - GO,GO
+520590,Estrada de Ferro - GO,GO
+520620,Entorno Sul - GO,GO
+520630,Centro Sul - GO,GO
+520640,São Patrício I - GO,GO
+520650,Centro Sul - GO,GO
+520660,Estrada de Ferro - GO,GO
+520670,Nordeste II - GO,GO
+520680,Central - GO,GO
+520690,Estrada de Ferro - GO,GO
+520710,Oeste I - GO,GO
+520725,Sudoeste II - GO,GO
+520735,Centro Sul - GO,GO
+520740,Centro Sul - GO,GO
+520750,Norte - GO,GO
+520753,Rio Vermelho - GO,GO
+520760,Oeste I - GO,GO
+520780,Oeste II - GO,GO
+520790,Entorno Norte - GO,GO
+520800,Entorno Norte - GO,GO
+520810,Norte - GO,GO
+520815,Pirineus - GO,GO
+520830,Nordeste I - GO,GO
+520840,Pirineus - GO,GO
+520850,Estrada de Ferro - GO,GO
+520860,São Patrício II - GO,GO
+520870,Central - GO,GO
+520880,Central - GO,GO
+520890,Rio Vermelho - GO,GO
+520910,Sul - GO,GO
+520915,Sul - GO,GO
+520920,Central - GO,GO
+520929,Rio Vermelho - GO,GO
+520940,Nordeste II - GO,GO
+520945,São Patrício I - GO,GO
+520960,Rio Vermelho - GO,GO
+520970,Centro Sul - GO,GO
+520980,Serra da Mesa - GO,GO
+520990,Nordeste II - GO,GO
+520993,Sul - GO,GO
+520995,Centro Sul - GO,GO
+521000,Central - GO,GO
+521010,Estrada de Ferro - GO,GO
+521015,São Patrício I - GO,GO
+521020,Oeste I - GO,GO
+521030,Oeste I - GO,GO
+521040,Rio Vermelho - GO,GO
+521056,Central - GO,GO
+521060,São Patrício II - GO,GO
+521080,Sudoeste I - GO,GO
+521090,São Patrício I - GO,GO
+521100,Rio Vermelho - GO,GO
+521120,Rio Vermelho - GO,GO
+521130,Sudoeste I - GO,GO
+521140,Central - GO,GO
+521150,Sul - GO,GO
+521160,Oeste I - GO,GO
+521170,Centro Sul - GO,GO
+521180,São Patrício II - GO,GO
+521190,Sudoeste II - GO,GO
+521200,Oeste I - GO,GO
+521205,Central - GO,GO
+521210,Sul - GO,GO
+521220,Rio Vermelho - GO,GO
+521225,Sudoeste I - GO,GO
+521230,Centro Sul - GO,GO
+521250,Entorno Sul - GO,GO
+521260,Centro Sul - GO,GO
+521270,Nordeste II - GO,GO
+521280,Serra da Mesa - GO,GO
+521290,Estrada de Ferro - GO,GO
+521295,Rio Vermelho - GO,GO
+521300,Sudoeste I - GO,GO
+521305,São Patrício II - GO,GO
+521308,Norte - GO,GO
+521310,Sudoeste II - GO,GO
+521340,Oeste I - GO,GO
+521350,Nordeste I - GO,GO
+521370,Oeste I - GO,GO
+521375,Sudoeste I - GO,GO
+521377,Norte - GO,GO
+521380,Sul - GO,GO
+521385,São Patrício I - GO,GO
+521390,Rio Vermelho - GO,GO
+521400,Rio Vermelho - GO,GO
+521405,Norte - GO,GO
+521410,Norte - GO,GO
+521440,Central - GO,GO
+521450,Central - GO,GO
+521460,Serra da Mesa - GO,GO
+521470,São Patrício I - GO,GO
+521480,Estrada de Ferro - GO,GO
+521483,Rio Vermelho - GO,GO
+521486,São Patrício I - GO,GO
+521487,Serra da Mesa - GO,GO
+521490,Nordeste II - GO,GO
+521500,Central - GO,GO
+521520,Oeste I - GO,GO
+521523,Entorno Sul - GO,GO
+521525,Norte - GO,GO
+521530,Centro Sul - GO,GO
+521540,Central - GO,GO
+521550,Estrada de Ferro - GO,GO
+521560,São Patrício II - GO,GO
+521565,Oeste I - GO,GO
+521570,Oeste II - GO,GO
+521580,Estrada de Ferro - GO,GO
+521590,Oeste II - GO,GO
+521600,Sul - GO,GO
+521630,Sudoeste I - GO,GO
+521640,Oeste II - GO,GO
+521645,Sudoeste II - GO,GO
+521680,Central - GO,GO
+521690,São Patrício I - GO,GO
+521710,Centro Sul - GO,GO
+521720,Oeste I - GO,GO
+521730,Pirineus - GO,GO
+521740,Estrada de Ferro - GO,GO
+521760,Entorno Norte - GO,GO
+521770,Centro Sul - GO,GO
+521800,Norte - GO,GO
+521805,Sudoeste I - GO,GO
+521810,Sudoeste II - GO,GO
+521830,Nordeste II - GO,GO
+521839,Centro Sul - GO,GO
+521850,Sudoeste I - GO,GO
+521860,São Patrício I - GO,GO
+521870,São Patrício I - GO,GO
+521878,Estrada de Ferro - GO,GO
+521880,Sudoeste I - GO,GO
+521890,São Patrício I - GO,GO
+521900,Oeste II - GO,GO
+521910,Central - GO,GO
+521920,Estrada de Ferro - GO,GO
+521925,Rio Vermelho - GO,GO
+521930,Sudoeste I - GO,GO
+521935,São Patrício I - GO,GO
+521940,Sudoeste II - GO,GO
+521945,São Patrício II - GO,GO
+521950,Central - GO,GO
+521960,Norte - GO,GO
+521970,São Patrício I - GO,GO
+521971,Sudoeste I - GO,GO
+521973,Central - GO,GO
+521975,Entorno Sul - GO,GO
+521980,Nordeste II - GO,GO
+521990,Central - GO,GO
+522000,Entorno Norte - GO,GO
+522005,Oeste II - GO,GO
+522010,Oeste II - GO,GO
+522015,São Patrício I - GO,GO
+522020,Norte - GO,GO
+522026,Centro Sul - GO,GO
+522028,São Patrício I - GO,GO
+522040,Sudoeste I - GO,GO
+522045,Centro Sul - GO,GO
+522050,Sudoeste II - GO,GO
+522060,Centro Sul - GO,GO
+522068,Nordeste II - GO,GO
+522070,Nordeste II - GO,GO
+522100,Central - GO,GO
+522108,Nordeste I - GO,GO
+522119,Pirineus - GO,GO
+522130,Estrada de Ferro - GO,GO
+522140,Central - GO,GO
+522145,Norte - GO,GO
+522150,Oeste II - GO,GO
+522155,Sudoeste I - GO,GO
+522157,São Patrício I - GO,GO
+522160,Serra da Mesa - GO,GO
+522170,São Patrício I - GO,GO
+522180,Estrada de Ferro - GO,GO
+522185,Entorno Sul - GO,GO
+522190,Centro Sul - GO,GO
+522200,Centro Sul - GO,GO
+522205,Centro Sul - GO,GO
+522220,Entorno Norte - GO,GO
+522230,São Patrício II - GO,GO
+530000,Distrito Federal - DF,DF
+530010,Distrito Federal - DF,DF
