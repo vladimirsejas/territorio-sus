@@ -1,67 +1,184 @@
 # territorio-sus
 
-Regulação assistencial, dimensionamento e apoio à decisão no SUS.
+**Sua região de saúde consegue atender quem mora nela?**
 
-**Sua região atende quem mora nela? Descubra com dois arquivos.**
+O territorio-sus responde essa pergunta para qualquer região do Brasil, com os
+dados públicos de internações do SUS. Você digita uma linha, e o programa baixa
+os dados, faz a conta e entrega uma planilha do Excel. Não precisa saber
+programar.
 
-## Uso rápido
+## O que é uma região de saúde
 
-Precisa do Python 3.10 ou mais novo. Na pasta do projeto, instale uma vez:
+No SUS, os municípios são agrupados em **regiões de saúde**. A ideia é que os
+vizinhos organizem juntos a rede de atendimento: nem toda cidade precisa ter
+todos os serviços, mas a região deveria resolver boa parte do que a população
+precisa.
+
+O programa mede o quanto isso acontece nas internações.
+
+## O que ele mostra
+
+Para cada região:
+
+| Pergunta | Nome usado na área |
+|---|---|
+| Quantos moradores se internaram na própria região? | atendimento na região |
+| Quantos precisaram se internar fora dela? | evasão |
+| Para onde eles foram? | destino |
+| Quanto do que a região atende vem de fora? | invasão |
+
+## Um exemplo real: região de Rio Claro (SP), 2025
+
+| Indicador | Valor |
+|---|---:|
+| Internações de moradores | 13.513 |
+| Atendidas na própria região | 9.971 (73,8%) |
+| Atendidas fora | 3.542 (26,2%) |
+| Principal destino de quem saiu | Piracicaba, 2.816 (79,5% das saídas) |
+| Atendimentos a moradores de fora | 2.001 (16,7% do que a região atende) |
+
+Em outras palavras: de cada 100 internações de moradores, cerca de 26 foram
+feitas fora da região. No Brasil, em 2025, 84,5% das internações foram feitas
+na própria região (439 regiões).
+
+## Como instalar (Windows)
+
+1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Na
+   instalação, marque a opção **Add python.exe to PATH**, se ela aparecer.
+2. Abra o **PowerShell** (menu Iniciar, digite `powershell`).
+3. Cole a linha abaixo e aperte Enter:
 
 ```
-python -m pip install .
+py -m pip install https://github.com/vladimirsejas/territorio-sus/archive/refs/heads/main.zip
 ```
 
-Depois rode o exemplo:
+No Linux ou no Mac, troque `py` por `python3` em todos os comandos.
+
+## Como usar
+
+Primeiro, crie uma pasta para os resultados e entre nela (uma linha de cada
+vez):
 
 ```
-python -m territorio_sus exemplos/internacoes.csv exemplos/regioes.csv
+mkdir C:\territorio-sus
+cd C:\territorio-sus
 ```
 
-Sai o arquivo `resultado.xlsx`, com as regiões, o destino de quem saiu, a
-contagem do que foi usado e os avisos. O primeiro arquivo precisa das colunas
-`MUNIC_RES` e `MUNIC_MOV`; o segundo, de `municipio` e `regiao`. Os dados do
-exemplo são inventados.
-
-## Baixar os dados do DataSUS
-
-Você não precisa procurar arquivo nenhum. Informe o estado e o ano:
+Depois, informe o estado e o ano:
 
 ```
-python -m territorio_sus baixar SP 2025
+py -m territorio_sus baixar SP 2025
 ```
 
 Ou o país inteiro:
 
 ```
-python -m territorio_sus baixar BR 2025
+py -m territorio_sus baixar BR 2025
 ```
 
-O programa baixa os arquivos de cada mês, soma as internações por município de
-moradia e de atendimento, grava um `internacoes_*.csv` e a planilha
-`resultado_*.xlsx`. A lista das regiões de saúde já vem no pacote. Para usar
-outra divisão, passe `--regioes meu_arquivo.csv`. Para um teste curto, use um
-mês de um estado pequeno: `python -m territorio_sus baixar AC 2025 --meses 1`.
+Quando aparecer `Planilha gravada`, o arquivo `resultado_SP_2025.xlsx` (ou
+`resultado_BR_2025.xlsx`) está na pasta. É só abrir no Excel ou em outro
+programa de planilhas.
 
-- **Um estado só:** quem se interna em outro estado não aparece.
-- **BR:** são 324 arquivos por ano e demora muito. Se a internet cair, rode o
-  mesmo comando na mesma pasta: ele continua a partir do último estado
-  concluído.
-- É preciso internet com acesso ao FTP do DataSUS. O pacote opcional
-  `datasus-dbc` deixa a leitura mais rápida.
+**Quanto demora?** Depende da sua internet e do computador. Como referência, em
+um computador pessoal, São Paulo levou poucos minutos e o Brasil inteiro, menos
+de uma hora. São Paulo é o estado com os maiores arquivos.
 
-A lista de regiões (5.572 municípios, 439 regiões) foi montada a partir da base
-territorial do DataSUS. As regiões mudam com o tempo; confira se ela vale para o
-ano analisado.
+**Quer só testar?** Este comando baixa um mês de um estado pequeno:
 
-## O que já faz
+```
+py -m territorio_sus baixar AC 2025 --meses 1
+```
 
-Você entrega as internações do SUS e um mapa de regiões de saúde. O programa
-mostra, para cada região:
+**A internet caiu durante o Brasil inteiro?** Rode a mesma linha, na mesma
+pasta. O programa continua a partir do último estado concluído.
 
-- quantos moradores foram internados dentro da própria região;
-- quantos precisaram sair dela (evasão);
-- quantos atendimentos da região são de moradores de fora (invasão).
+## Como ler a planilha
+
+Ela tem quatro abas.
+
+**Regiões** (uma linha por região)
+
+| Coluna | O que quer dizer |
+|---|---|
+| Internações de moradores | de quem mora na região, onde quer que tenha sido atendido |
+| Atendidas na própria região | moradores internados na própria região |
+| Atendidas fora | moradores internados em outra região |
+| % na própria região | quanto maior, mais a região resolve para os seus |
+| % fora (evasão) | a parte que precisou sair |
+| Atendimentos feitos na região | tudo o que os hospitais dali internaram |
+| De moradores de fora | pacientes que vieram de outras regiões |
+| % de fora (invasão) | quanto do atendimento da região é para quem vem de fora |
+
+**Para onde vão**: para cada região, as regiões que receberam os moradores que
+saíram, da maior para a menor.
+
+**Contagem**: quantas internações foram lidas, usadas e deixadas de fora, para
+você conferir.
+
+**Avisos**: problemas que mudam a leitura dos números. Leia antes de usar.
+
+## Usar os seus próprios dados
+
+Se você já tem uma tabela de internações, use dois arquivos (CSV ou Parquet):
+
+- as internações, com as colunas `MUNIC_RES` (município onde a pessoa mora) e
+  `MUNIC_MOV` (município onde foi internada), em código do IBGE;
+- as regiões, com as colunas `municipio` e `regiao`.
+
+```
+py -m territorio_sus internacoes.csv regioes.csv
+```
+
+Há um exemplo pronto, com dados inventados, na pasta [`exemplos`](exemplos).
+
+Para testar **outra divisão de regiões** nos dados do DataSUS:
+
+```
+py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
+```
+
+## Cuidados na interpretação
+
+- O programa conta **internações, não pessoas**. Quem se interna duas vezes
+  conta duas vezes. Internações muito longas geram novas AIH (o registro de
+  internação do SUS) de continuação, que também são contadas.
+- Os dados **não mostram fila de espera** nem quem ficou sem atendimento.
+- **Sair da região não quer dizer que o atendimento falhou.** Alguns serviços
+  de alta complexidade são concentrados de propósito.
+- Rodando **um estado só**, quem se internou em outro estado não aparece. Para
+  contar essas pessoas, use `BR`.
+- O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
+  estar nos arquivos do ano seguinte.
+- A lista de regiões (5.572 municípios, 439 regiões) foi montada a partir da
+  base territorial do DataSUS. As regiões mudam com o tempo; confira se ela
+  vale para o ano analisado.
+
+## Os números conferem?
+
+Os totais de 2025 foram comparados em 14/12/2026 com o TabNet do Ministério da
+Saúde (Procedimentos hospitalares do SUS, por local de internação, Brasil,
+processamento de janeiro a dezembro de 2025).
+
+| Medida | territorio-sus | TabNet |
+|---|---:|---:|
+| Brasil, AIH aprovadas | 14.648.815 | 14.648.815 |
+| São Paulo, AIH aprovadas | 2.950.445 | 2.950.445 |
+
+Os totais das 27 unidades da federação são iguais, um a um. A conferência é dos
+totais; o TabNet não traz pronto o percentual atendido na própria região.
+
+O número a comparar é a coluna **AIH aprovadas**. A coluna **Internações** do
+TabNet é menor (14.513.602 em 2025). O Ministério ainda pode atualizar os dados
+recentes, então um novo download pode dar outros valores.
+
+## De onde vêm os dados
+
+Do SIH/SUS (Sistema de Informações Hospitalares), nos arquivos públicos do
+DataSUS. Eles não trazem o nome de ninguém, e o programa guarda só a contagem
+de internações por município de moradia e de atendimento.
+
+## Uso em Python
 
 ```python
 import pandas as pd
@@ -78,43 +195,17 @@ print(resultado.resumo)
 print(resultado.avisos)
 ```
 
-## Limites dos dados
-
-- O SIH conta internações aprovadas (AIH), não pessoas. Quem se interna duas
-  vezes conta duas vezes.
-- Internações muito longas geram novas AIH de continuação (`IDENT` igual a
-  5), que também são contadas.
-- O SIH não mostra fila de espera nem quem ficou sem atendimento.
-- Se a tabela tiver só os hospitais de um estado, quem se internou em outro
-  estado não aparece.
-- Sair da região não quer dizer, sozinho, que o atendimento falhou. Alguns
-  serviços de alta complexidade são concentrados de propósito.
-
-## Conferência com o TabNet
-
-Ano de 2025, Brasil inteiro, conferido em 14/12/2026 com o TabNet do
-Ministério da Saúde (Procedimentos hospitalares do SUS, por local de
-internação, Brasil, processamento de janeiro a dezembro de 2025).
-
-| Medida | territorio-sus | TabNet |
-|---|---:|---:|
-| Brasil, AIH aprovadas | 14.648.815 | 14.648.815 |
-| São Paulo, AIH aprovadas | 2.950.445 | 2.950.445 |
-
-Os totais das 27 unidades da federação são iguais, um a um. A conferência é dos
-totais; o TabNet não traz pronto o percentual atendido na própria região.
-
-O número a comparar é a coluna **AIH aprovadas**. A coluna **Internações** do
-TabNet é menor (14.513.602 em 2025). O Ministério ainda pode atualizar os
-dados recentes, então um novo download pode dar outros valores.
-
-## Testes
-
-```
-python -m pytest
-```
-
 ## Como ajudar
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md). As mudanças de cada versão estão no
-[CHANGELOG.md](CHANGELOG.md). Licença [MIT](LICENSE).
+Encontrou um erro ou tem uma ideia? Abra uma
+[issue](https://github.com/vladimirsejas/territorio-sus/issues). Veja
+[CONTRIBUTING.md](CONTRIBUTING.md). As mudanças de cada versão estão no
+[CHANGELOG.md](CHANGELOG.md).
+
+## Autor
+
+Vladimir Queiroz Sejas, estudante de Inteligência Artificial na Fatec Rio Claro
+Prof. Álvares Gracioli.
+
+Licença [MIT](LICENSE): pode usar, copiar e modificar, mantendo o aviso de
+autoria.
