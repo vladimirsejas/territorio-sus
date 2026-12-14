@@ -23,6 +23,22 @@ contagem do que foi usado e os avisos. O primeiro arquivo precisa das colunas
 `MUNIC_RES` e `MUNIC_MOV`; o segundo, de `municipio` e `regiao`. Os dados do
 exemplo são inventados.
 
+## Baixar os dados do DataSUS
+
+Você não precisa procurar o arquivo de internações. Informe o estado e o ano:
+
+```
+python -m territorio_sus baixar SP 2025 --regioes regioes.csv
+```
+
+O programa baixa os arquivos de cada mês, soma as internações por município de
+moradia e de atendimento, grava `internacoes_SP_2025.csv` e, com `--regioes`,
+já gera a planilha. Para um teste curto, use um mês de um estado pequeno:
+`python -m territorio_sus baixar AC 2025 --meses 1`.
+
+Precisa de internet com acesso ao FTP do DataSUS. Estados grandes demoram. O
+pacote opcional `datasus-dbc` deixa a leitura mais rápida.
+
 ## O que já faz
 
 Você entrega as internações do SUS e um mapa de regiões de saúde. O programa

@@ -10,10 +10,11 @@ readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Vladimir Queiroz Sejas" }]
 requires-python = ">=3.10"
-dependencies = ["pandas>=2.0", "openpyxl>=3.1"]
+dependencies = ["numpy", "pandas>=2.0", "openpyxl>=3.1"]
 
 [project.optional-dependencies]
 parquet = ["pyarrow"]
+rapido = ["datasus-dbc"]
 
 [project.scripts]
 territorio-sus = "territorio_sus.__main__:main"

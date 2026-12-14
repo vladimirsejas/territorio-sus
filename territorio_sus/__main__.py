@@ -1,4 +1,7 @@
-"""Uso: python -m territorio_sus INTERNACOES REGIOES [-o resultado.xlsx]"""
+"""Uso:
+python -m territorio_sus INTERNACOES REGIOES [-o resultado.xlsx]
+python -m territorio_sus baixar UF ANO [--regioes REGIOES]
+"""
 
 import argparse
 import sys
@@ -6,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .datasus import baixar_internacoes
 from .regioes import avaliar_regioes
 
 NOMES = {
@@ -89,10 +93,48 @@ def gravar(resultado, saida):
                 )
 
 
+def baixar(argumentos):
+    p = argparse.ArgumentParser(
+        prog="territorio_sus baixar",
+        description="Baixa as internações de um estado e ano direto do DataSUS.",
+    )
+    p.add_argument("uf", help="sigla do estado, por exemplo SP")
+    p.add_argument("ano", type=int)
+    p.add_argument("--meses", type=int, nargs="+", help="padrão: o ano inteiro")
+    p.add_argument("--regioes", help="se informado, já gera a planilha das regiões")
+    p.add_argument("-o", "--saida", default="resultado.xlsx", help="planilha de saída")
+    a = p.parse_args(argumentos)
+
+    nome = f"internacoes_{a.uf.upper()}_{a.ano}"
+    if a.meses:
+        nome += "_meses_" + "-".join(f"{m:02d}" for m in sorted(set(a.meses)))
+    try:
+        mapa = ler(a.regioes, ["municipio", "regiao"]) if a.regioes else None
+        internacoes = baixar_internacoes(a.uf, a.ano, a.meses)
+        internacoes.to_csv(f"{nome}.csv", index=False)
+        total = int(internacoes["internacoes"].sum())
+        print(f"{total} internações somadas em {nome}.csv")
+        if mapa is not None:
+            resultado = avaliar_regioes(internacoes, mapa, coluna_contagem="internacoes")
+            gravar(resultado, a.saida)
+            print(f"Planilha gravada em {a.saida}")
+            for aviso in resultado.avisos:
+                print(f"Aviso: {aviso}")
+    except (ValueError, OSError) as erro:
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 1
+    print("Atenção: só entram hospitais do estado baixado.")
+    return 0
+
+
 def main(argumentos=None):
+    argumentos = sys.argv[1:] if argumentos is None else list(argumentos)
+    if argumentos[:1] == ["baixar"]:
+        return baixar(argumentos[1:])
     p = argparse.ArgumentParser(
         prog="territorio_sus",
         description="Mostra se cada região de saúde atende os próprios moradores.",
+        epilog="Para baixar os dados do DataSUS: python -m territorio_sus baixar -h",
     )
     p.add_argument("internacoes", help="CSV ou Parquet com MUNIC_RES e MUNIC_MOV")
     p.add_argument("regioes", help="CSV ou Parquet com municipio e regiao")
