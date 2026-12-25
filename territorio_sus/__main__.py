@@ -3,6 +3,7 @@ python -m territorio_sus INTERNACOES REGIOES [-o resultado.xlsx]
 python -m territorio_sus baixar UF ANO [ANO ...] [--regioes REGIOES]
 python -m territorio_sus baixar BR ANO
 python -m territorio_sus baixar AC 2022-2024 --doenca I60-I69 --csv
+python -m territorio_sus hospitais SP 2024
 """
 
 import argparse
@@ -13,6 +14,7 @@ import pandas as pd
 
 from .cid import ler_filtro, nome_do_filtro, selecionar
 from .datasus import UFS, baixar_brasil, baixar_internacoes
+from .hospitais import gerar
 from .regioes import avaliar_regioes, mapa_do_brasil
 
 NOMES = {
@@ -211,8 +213,30 @@ def baixar(argumentos):
     return 0
 
 
+def hospitais(argumentos):
+    p = argparse.ArgumentParser(
+        prog="territorio_sus hospitais",
+        description="Leitos, internações e tratamento do câncer por região, para a ficha "
+                    "do Mosaico SUS.",
+    )
+    p.add_argument("uf", help="sigla do estado (ex.: SP)")
+    p.add_argument("ano", type=int, help="ano fechado (ex.: 2024)")
+    p.add_argument("-o", "--saida", help="arquivo CSV de saída")
+    a = p.parse_args(argumentos)
+    try:
+        saida = gerar(a.uf, a.ano, a.saida)
+    except (ValueError, OSError) as erro:
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 1
+    print(f"Arquivo gravado em {saida}")
+    print("Atenção: internações e tratamentos contam só hospitais do próprio estado.")
+    return 0
+
+
 def main(argumentos=None):
     argumentos = sys.argv[1:] if argumentos is None else list(argumentos)
+    if argumentos[:1] == ["hospitais"]:
+        return hospitais(argumentos[1:])
     if argumentos[:1] == ["baixar"]:
         return baixar(argumentos[1:])
     p = argparse.ArgumentParser(
