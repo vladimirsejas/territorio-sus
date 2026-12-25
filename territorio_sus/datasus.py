@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .cid import ler_filtro, selecionar
 from .dbc import descompactar, ler_colunas
 
 SERVIDOR = "ftp.datasus.gov.br"
@@ -42,12 +43,16 @@ def baixar_arquivo(nome, tentativas=3, espera=5):
     raise OSError(f"Não foi possível baixar {nome} do DataSUS: {falha}")
 
 
-def baixar_internacoes(uf, ano, meses=None, avisar=print):
+def baixar_internacoes(uf, ano, meses=None, avisar=print, doencas=None):
     """Internações de um estado e ano, somadas por município de moradia e de atendimento.
 
     Devolve um DataFrame com MUNIC_RES, MUNIC_MOV e internacoes. O arquivo de
     cada mês é lido e descartado: nenhum registro individual é guardado.
     Se faltar algum mês, para com erro em vez de entregar um ano pela metade.
+
+    doencas (opcional) filtra pelo diagnóstico principal, em CID-10: por
+    exemplo ["I21"] ou ["I60-I69", "C50"]. Sem filtro, entram todas as
+    internações.
     """
     uf = uf.upper()
     if uf not in UFS:
@@ -58,13 +63,18 @@ def baixar_internacoes(uf, ano, meses=None, avisar=print):
     if any(m < 1 or m > 12 for m in meses):
         raise ValueError("Os meses vão de 1 a 12.")
 
+    faixas = None if doencas is None else ler_filtro(doencas)
+    colunas = ["MUNIC_RES", "MUNIC_MOV"] + (["DIAG_PRINC"] if faixas else [])
+
     somas = []
     for mes in meses:
         nome = nome_do_arquivo(uf, ano, mes)
         avisar(f"Baixando {nome}...")
         bruto = baixar_arquivo(nome)
         avisar(f"Lendo {nome}...")
-        linhas = ler_colunas(descompactar(bruto), ["MUNIC_RES", "MUNIC_MOV"])
+        linhas = ler_colunas(descompactar(bruto), colunas)
+        if faixas:
+            linhas = linhas.loc[selecionar(linhas["DIAG_PRINC"], faixas), ["MUNIC_RES", "MUNIC_MOV"]]
         somas.append(linhas.value_counts().rename("internacoes").reset_index())
 
     return (
@@ -74,12 +84,14 @@ def baixar_internacoes(uf, ano, meses=None, avisar=print):
     )
 
 
-def baixar_brasil(ano, meses=None, parcial=None, avisar=print):
+def baixar_brasil(ano, meses=None, parcial=None, avisar=print, doencas=None, manter_parcial=False):
     """Internações dos 26 estados e do Distrito Federal, um de cada vez.
 
     Se `parcial` for informado, cada estado concluído é guardado nesse arquivo.
     Rodando de novo depois de uma falha, o programa continua de onde parou.
-    O arquivo é apagado quando o país inteiro termina.
+    O arquivo é apagado quando o país inteiro termina, a menos que
+    manter_parcial seja verdadeiro (usado ao baixar vários anos seguidos).
+    doencas filtra como em `baixar_internacoes`.
     """
     parcial = Path(parcial) if parcial else None
     prontos = None
@@ -92,7 +104,7 @@ def baixar_brasil(ano, meses=None, parcial=None, avisar=print):
             avisar(f"Estado {numero} de {len(UFS)}: {uf} já estava baixado.")
             continue
         avisar(f"Estado {numero} de {len(UFS)}: {uf}")
-        estado = baixar_internacoes(uf, ano, meses, avisar=avisar).assign(uf=uf)
+        estado = baixar_internacoes(uf, ano, meses, avisar=avisar, doencas=doencas).assign(uf=uf)
         prontos = estado if prontos is None else pd.concat([prontos, estado])
         if parcial:
             temporario = parcial.with_name(parcial.name + ".tmp")
@@ -100,6 +112,6 @@ def baixar_brasil(ano, meses=None, parcial=None, avisar=print):
             os.replace(temporario, parcial)
 
     total = prontos.groupby(["MUNIC_RES", "MUNIC_MOV"], as_index=False)["internacoes"].sum()
-    if parcial:
+    if parcial and not manter_parcial:
         parcial.unlink()
     return total
