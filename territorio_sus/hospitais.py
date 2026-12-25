@@ -1,6 +1,6 @@
 """Leitos, internações e tratamento do câncer por região de saúde.
 
-Grava um CSV (tema;territorio;item;valor) que o Mosaico SUS lê na ficha da
+Grava um CSV (tema;territorio;item;valor;ano;fonte) que o Mosaico SUS lê na ficha da
 região. Só descrição: não há ranking de hospitais nem julgamento. Os arquivos
 são lidos um de cada vez e nenhum registro individual é guardado.
 
@@ -82,8 +82,8 @@ def linhas_de_leitos(leitos, regiao_de, territorios):
         for item, selecao in itens:
             existentes = int(parte[selecao].existentes.sum())
             sus = int(parte[selecao].sus.sum())
-            saida.append(("leitos", territorio, f"{item}: existentes (SUS)",
-                          f"{existentes} ({sus})"))
+            saida.append(("leitos", territorio, item,
+                          f"{existentes} no total, {sus} do SUS"))
     return saida
 
 
@@ -201,6 +201,24 @@ def linhas_de_cancer(nome, somas, preenchidas, total, territorios, uf):
     return saida
 
 
+def fonte_de(tema, item, ano):
+    """Fonte de uma linha do CSV. Os leitos são os de dezembro do ano."""
+    if tema == "cancer":
+        return f"SIA {ano}"
+    if tema == "leitos":
+        cnes = f"CNES (dezembro de {ano})"
+        return f"SIH {ano} e {cnes}" if item.startswith("Saídas") else cnes
+    return f"SIH {ano}"
+
+
+def tabela_de_saida(linhas, ano):
+    """DataFrame do CSV, com o ano e a fonte de cada linha."""
+    return pd.DataFrame(
+        [(tema, territorio, item, valor, ano, fonte_de(tema, item, ano))
+         for tema, territorio, item, valor in linhas],
+        columns=["tema", "territorio", "item", "valor", "ano", "fonte"])
+
+
 def gerar(uf, ano, saida=None, avisar=print):
     """Gera o CSV de hospitais de um estado e ano. Devolve o caminho gravado."""
     uf = uf.upper()
@@ -251,6 +269,5 @@ def gerar(uf, ano, saida=None, avisar=print):
             linhas += linhas_de_cancer(rotulo, somas, preenchidas, total, territorios, uf)
 
     saida = saida or f"hospitais_{uf}_{ano}.csv"
-    pd.DataFrame(linhas, columns=["tema", "territorio", "item", "valor"]).to_csv(
-        saida, sep=";", index=False, encoding="utf-8-sig")
+    tabela_de_saida(linhas, ano).to_csv(saida, sep=";", index=False, encoding="utf-8-sig")
     return saida

@@ -49,7 +49,7 @@ na própria região (439 regiões).
 py -m territorio_sus hospitais SP 2024
 ```
 
-Grava `hospitais_SP_2024.csv`, que a ficha do [Mosaico SUS](https://github.com/vladimirsejas/mosaico-sus)
+Grava `hospitais_SP_2024.csv`, com o ano e a fonte de cada linha, que a ficha do [Mosaico SUS](https://github.com/vladimirsejas/mosaico-sus)
 lê com `--dados-hospitais`. Ele responde, para cada região:
 
 | Pergunta | Fonte |

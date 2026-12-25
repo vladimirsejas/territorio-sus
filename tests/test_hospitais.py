@@ -29,8 +29,8 @@ def test_contagens_pequenas_nao_aparecem():
 
 def test_leitos_e_uti():
     v = valores(h.linhas_de_leitos(leitos(), REGIAO_DE, ["A - SP", "SP"]), "leitos", "A - SP")
-    assert v["Leitos de UTI: existentes (SUS)"] == "10 (8)"
-    assert v["Todos os leitos: existentes (SUS)"] == "22 (14)"
+    assert v["Leitos de UTI"] == "10 no total, 8 do SUS"
+    assert v["Todos os leitos"] == "22 no total, 14 do SUS"
 
 
 def test_saidas_com_e_sem_leito_na_regiao():
@@ -63,3 +63,12 @@ def test_cancer_so_com_moradia_preenchida():
     assert v["Quimioterapia: 1º destino fora"] == "B - SP: 100,0%"
     vazio = h.linhas_de_cancer("Quimioterapia", [soma], 10, 30, ["A - SP"], "SP")
     assert vazio[0][3] == "não publicado (mal preenchido)"
+
+
+def test_csv_leva_ano_e_fonte():
+    tabela = h.tabela_de_saida([("leitos", "SP", "Leitos de UTI", "1"),
+                                ("leitos", "A - SP", "Saídas que usaram UTI", "10"),
+                                ("cancer", "SP", "Radioterapia: x", "1")], 2024)
+    assert list(tabela.ano) == [2024, 2024, 2024]
+    assert list(tabela.fonte) == ["CNES (dezembro de 2024)",
+                                  "SIH 2024 e CNES (dezembro de 2024)", "SIA 2024"]
