@@ -95,6 +95,23 @@ py -m territorio_sus baixar AC 2025 --meses 1
 **A internet caiu durante o Brasil inteiro?** Rode a mesma linha, na mesma
 pasta. O programa continua a partir do último estado concluído.
 
+## Só uma doença, vários anos, CSV
+
+```
+py -m territorio_sus baixar AC 2022-2024 --doenca I60-I69 --csv
+```
+
+- `--doenca` escolhe internações pelo **diagnóstico principal**, em CID-10. Vale
+  um código (`I21`, que inclui `I219`), uma faixa (`I60-I69`) ou vários
+  (`C50 C53`). Diagnósticos secundários não entram.
+- Os anos podem ser uma faixa (`2022-2024`) ou uma lista (`2022 2024`). O
+  resultado é a soma dos anos.
+- `--csv` grava, além da planilha, um CSV das regiões e outro dos destinos
+  (números sem arredondamento).
+
+Com um filtro, as regiões podem ficar com poucas internações; leia a aba
+**Avisos**.
+
 ## Como ler a planilha
 
 Ela tem quatro abas.

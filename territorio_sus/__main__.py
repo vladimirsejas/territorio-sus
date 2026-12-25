@@ -1,7 +1,8 @@
 """Uso:
 python -m territorio_sus INTERNACOES REGIOES [-o resultado.xlsx]
-python -m territorio_sus baixar UF ANO [--regioes REGIOES]
+python -m territorio_sus baixar UF ANO [ANO ...] [--regioes REGIOES]
 python -m territorio_sus baixar BR ANO
+python -m territorio_sus baixar AC 2022-2024 --doenca I60-I69 --csv
 """
 
 import argparse
@@ -10,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .cid import ler_filtro, nome_do_filtro, selecionar
 from .datasus import UFS, baixar_brasil, baixar_internacoes
 from .regioes import avaliar_regioes, mapa_do_brasil
 
@@ -68,11 +70,11 @@ def ler(caminho, colunas):
     return tabela
 
 
-def gravar(resultado, saida):
-    contagens = pd.DataFrame(
-        [(nome, resultado.resumo[chave]) for chave, nome in CONTAGENS.items()],
-        columns=["O que foi contado", "Valor"],
-    )
+def gravar(resultado, saida, filtro=None):
+    linhas = [(nome, resultado.resumo[chave]) for chave, nome in CONTAGENS.items()]
+    if filtro:
+        linhas.append(("Filtro CID-10 (diagnóstico principal)", filtro))
+    contagens = pd.DataFrame(linhas, columns=["O que foi contado", "Valor"])
     avisos = pd.DataFrame({"Avisos": resultado.avisos or ["Nenhum aviso."]})
     abas = {
         "Regiões": resultado.regioes,
@@ -94,24 +96,74 @@ def gravar(resultado, saida):
                 )
 
 
+def gravar_csv(resultado, saida):
+    """Grava as abas de regiões e de destinos em CSV ao lado da planilha."""
+    base = Path(saida).with_suffix("")
+    arquivos = []
+    for sufixo, tabela in (("regioes", resultado.regioes), ("destinos", resultado.destinos)):
+        arquivo = base.with_name(f"{base.name}_{sufixo}.csv")
+        tabela.to_csv(arquivo, index=False, encoding="utf-8-sig")
+        arquivos.append(str(arquivo))
+    return arquivos
+
+
+def ler_anos(textos):
+    """["2022-2024"] ou ["2022", "2024"] em uma lista ordenada de anos."""
+    anos = set()
+    for texto in textos:
+        inicio, traco, fim = texto.partition("-")
+        try:
+            inicio = int(inicio)
+            fim = int(fim) if traco else inicio
+        except ValueError:
+            raise ValueError(f"Ano inválido: {texto}. Use 2025 ou 2022-2024.") from None
+        if fim < inicio:
+            raise ValueError(f"Faixa de anos invertida: {texto}.")
+        anos.update(range(inicio, fim + 1))
+    return sorted(anos)
+
+
+def nome_dos_anos(anos):
+    if len(anos) > 1 and anos == list(range(anos[0], anos[-1] + 1)):
+        return f"{anos[0]}-{anos[-1]}"
+    return "-".join(map(str, anos))
+
+
+def somar_anos(tabelas):
+    if len(tabelas) == 1:
+        return tabelas[0]
+    return (
+        pd.concat(tabelas)
+        .groupby(["MUNIC_RES", "MUNIC_MOV"], as_index=False)["internacoes"]
+        .sum()
+    )
+
+
 def baixar(argumentos):
     p = argparse.ArgumentParser(
         prog="territorio_sus baixar",
         description="Baixa as internações direto do DataSUS e gera a planilha das regiões.",
     )
     p.add_argument("uf", help="sigla do estado (ex.: SP) ou BR para o país inteiro")
-    p.add_argument("ano", type=int)
+    p.add_argument("ano", nargs="+", help="um ano (2025), vários (2022 2024) ou faixa (2022-2024)")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 no diagnóstico principal (ex.: I21 I60-I69)")
+    p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
     p.add_argument("--meses", type=int, nargs="+", help="padrão: o ano inteiro")
     p.add_argument("--regioes", help="outra lista de regiões; o padrão é a que vem no pacote")
     p.add_argument("-o", "--saida", help="planilha de saída")
     a = p.parse_args(argumentos)
 
     uf = a.uf.upper()
-    nome = f"{uf}_{a.ano}"
-    if a.meses:
-        nome += "_meses_" + "-".join(f"{m:02d}" for m in sorted(set(a.meses)))
-    saida = a.saida or f"resultado_{nome}.xlsx"
     try:
+        anos = ler_anos(a.ano)
+        faixas = ler_filtro(a.doenca) if a.doenca else None
+        sufixo = ""
+        if a.meses:
+            sufixo += "_meses_" + "-".join(f"{m:02d}" for m in sorted(set(a.meses)))
+        if faixas:
+            sufixo += "_cid_" + nome_do_filtro(faixas)
+        nome = f"{uf}_{nome_dos_anos(anos)}{sufixo}"
+        saida = a.saida or f"resultado_{nome}.xlsx"
         if uf != "BR" and uf not in UFS:
             raise ValueError(f"Estado desconhecido: {a.uf}. Use a sigla (ex.: SP) ou BR.")
         if a.regioes:
@@ -119,9 +171,18 @@ def baixar(argumentos):
         else:
             mapa = mapa_do_brasil(None if uf == "BR" else uf)
         if uf == "BR":
-            internacoes = baixar_brasil(a.ano, a.meses, parcial=f"parcial_{nome}.csv")
+            parciais = [Path(f"parcial_{uf}_{ano}{sufixo}.csv") for ano in anos]
+            internacoes = somar_anos([
+                baixar_brasil(ano, a.meses, parcial=parcial, doencas=a.doenca,
+                              manter_parcial=len(anos) > 1)
+                for ano, parcial in zip(anos, parciais)
+            ])
+            for parcial in parciais:
+                parcial.unlink(missing_ok=True)
         else:
-            internacoes = baixar_internacoes(uf, a.ano, a.meses)
+            internacoes = somar_anos(
+                [baixar_internacoes(uf, ano, a.meses, doencas=a.doenca) for ano in anos]
+            )
         internacoes.to_csv(f"internacoes_{nome}.csv", index=False)
         total = int(internacoes["internacoes"].sum())
         print(f"{total} internações somadas em internacoes_{nome}.csv")
@@ -131,12 +192,15 @@ def baixar(argumentos):
             resultado.avisos[:] = [
                 x for x in resultado.avisos if not x.startswith("Nenhum morador")
             ]
-        gravar(resultado, saida)
+        gravar(resultado, saida, faixas and nome_do_filtro(faixas))
+        arquivos_csv = gravar_csv(resultado, saida) if a.csv else []
     except (ValueError, OSError) as erro:
         print(f"Erro: {erro}", file=sys.stderr)
         return 1
 
     print(f"Planilha gravada em {saida}")
+    for arquivo in arquivos_csv:
+        print(f"CSV gravado em {arquivo}")
     geral = resultado.resumo["pct_dentro_geral"]
     if geral is not None:
         print(f"Atendidos na própria região: {geral:.1f}%")
@@ -160,23 +224,34 @@ def main(argumentos=None):
     p.add_argument("regioes", help="CSV ou Parquet com municipio e regiao")
     p.add_argument("-o", "--saida", default="resultado.xlsx", help="planilha de saída")
     p.add_argument("--coluna-contagem", help="use se as internações já vierem somadas")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="filtra pela coluna DIAG_PRINC (ex.: I21 I60-I69)")
+    p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
     a = p.parse_args(argumentos)
 
     colunas = ["MUNIC_RES", "MUNIC_MOV"]
     if a.coluna_contagem:
         colunas.append(a.coluna_contagem)
     try:
+        faixas = ler_filtro(a.doenca) if a.doenca else None
+        if faixas:
+            colunas.append("DIAG_PRINC")
+        internacoes = ler(a.internacoes, colunas)
+        if faixas:
+            internacoes = internacoes[selecionar(internacoes["DIAG_PRINC"], faixas)]
         resultado = avaliar_regioes(
-            ler(a.internacoes, colunas),
+            internacoes,
             ler(a.regioes, ["municipio", "regiao"]),
             coluna_contagem=a.coluna_contagem,
         )
-        gravar(resultado, a.saida)
+        gravar(resultado, a.saida, faixas and nome_do_filtro(faixas))
+        arquivos_csv = gravar_csv(resultado, a.saida) if a.csv else []
     except (ValueError, OSError) as erro:
         print(f"Erro: {erro}", file=sys.stderr)
         return 1
 
     print(f"Planilha gravada em {a.saida}")
+    for arquivo in arquivos_csv:
+        print(f"CSV gravado em {arquivo}")
     for aviso in resultado.avisos:
         print(f"Aviso: {aviso}")
     return 0

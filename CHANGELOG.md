@@ -1,5 +1,13 @@
 # Mudanças
 
+## 0.3.0
+
+- Filtro por doença: `--doenca` com códigos CID-10 ou faixas, aplicado ao
+  diagnóstico principal (`DIAG_PRINC`).
+- Vários anos de uma vez (`2022-2024` ou `2022 2024`), somados.
+- `--csv` grava também as regiões e os destinos em CSV.
+- Sem as opções novas, o resultado é o mesmo da 0.2.0.
+
 ## 0.2.0 (14/12/2026)
 
 - Comando `baixar`: busca as internações direto no DataSUS, por estado ou para o
