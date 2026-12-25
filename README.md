@@ -43,6 +43,27 @@ Em outras palavras: de cada 100 internações de moradores, cerca de 26 foram
 feitas fora da região. No Brasil, em 2025, 84,5% das internações foram feitas
 na própria região (439 regiões).
 
+## Para a ficha da região: leitos, internações e câncer
+
+```
+py -m territorio_sus hospitais SP 2024
+```
+
+Grava `hospitais_SP_2024.csv`, que a ficha do [Mosaico SUS](https://github.com/vladimirsejas/mosaico-sus)
+lê com `--dados-hospitais`. Ele responde, para cada região:
+
+| Pergunta | Fonte |
+|---|---|
+| Quantos leitos existem, quantos são do SUS e quantos de UTI? | CNES, dezembro do ano |
+| Quem sai da região vai aonde? Havia leito SUS desse tipo aqui? | SIH |
+| Por grupo de doença: quanto tempo ficam, quantos usam UTI, quantos morrem internados? | SIH |
+| Onde os moradores fazem quimioterapia e radioterapia? | SIA (APAC) |
+
+É só descrição. Sair da região mesmo havendo leito pode ter muitas razões, casos graves são
+transferidos, e não há ranking de hospitais. Contam só os hospitais do próprio estado; leito
+cadastrado pode não estar em uso; contagens de 1 a 4 não são mostradas. São Paulo baixa algumas
+centenas de megabytes (nada fica guardado).
+
 ## Como instalar (Windows)
 
 1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Na

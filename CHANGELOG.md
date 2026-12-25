@@ -1,5 +1,10 @@
 # Mudanças
 
+## Não publicado
+
+- Comando `hospitais UF ANO`: leitos (CNES), internações por região e grupo de doença (SIH) e
+  quimioterapia e radioterapia (SIA), num CSV que a ficha do Mosaico SUS lê.
+
 ## 0.3.0
 
 - Filtro por doença: `--doenca` com códigos CID-10 ou faixas, aplicado ao
