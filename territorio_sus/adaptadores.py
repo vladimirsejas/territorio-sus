@@ -1,5 +1,7 @@
 """Adaptadores mínimos entre resultados nacionais e contratos comuns."""
 
+from typing import Protocol, runtime_checkable
+
 import pandas as pd
 
 from .contratos import Fluxo
@@ -66,3 +68,32 @@ def adaptar_fluxos_sih(tabela, ano, territorial_version="regioes_saude.csv"):
             )
         )
     return tuple(resultado)
+
+
+
+@runtime_checkable
+class AdaptadorNacional(Protocol):
+    """Interface mínima para adaptadores nacionais de dados agregados."""
+
+    country_code: str
+    source_id: str
+    event_unit: str
+    code_system: str
+
+    def adaptar(self, tabela, **opcoes) -> tuple[Fluxo, ...]:
+        """Converte a estrutura nacional para contratos comuns."""
+        ...
+
+
+class AdaptadorSIH:
+    """Adaptador brasileiro SIH; preserva a função pública histórica."""
+
+    country_code = "BR"
+    source_id = "SIH/SUS"
+    event_unit = "AIH"
+    code_system = "IBGE"
+
+    def adaptar(self, tabela, *, ano, territorial_version="regioes_saude.csv"):
+        return adaptar_fluxos_sih(
+            tabela, ano=ano, territorial_version=territorial_version
+        )
