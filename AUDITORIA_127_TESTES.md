@@ -1,7 +1,7 @@
 # Auditoria dos 127 requisitos — estado verificável
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit mais recente com CI integralmente aprovada:** `a357cec3d4d2f18d3378d881ec1e164a2008bda4`  
+**Commit mais recente com CI integralmente aprovada:** `93c7e6bad55cc4da078877679ea5e36cc520098c`  
 **Data:** 31/12/2026
 
 ## Aviso de integridade
@@ -36,20 +36,20 @@ A execução do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com s
 
 | Ambiente | Resultado |
 |---|---:|
-| Ubuntu — Python 3.10 | 255 passed |
+| Ubuntu — Python 3.10 | 263 passed |
 | Ubuntu — Python 3.14 | 255 passed |
 | Windows — Python 3.10 | 255 passed |
 | Windows — Python 3.14 | 255 passed |
 
 Nos quatro ambientes, a pipeline também instalou o pacote, construiu o wheel, verificou a presença de `territorio_sus/dados/regioes_saude.csv` no artefato e executou `tests/smoke_installed_wheel.py`.
 
-Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52913786221
+Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52914978679
 
 ## Verificação de duplicações nos testes
 
-Foi feita varredura dos 18 arquivos Python da pasta `tests/`. Foram encontradas 178 funções de teste declaradas e nenhum nome de função duplicado entre arquivos ou dentro do mesmo arquivo. A contagem de 255 aprovações do pytest é maior porque testes parametrizados executam múltiplos casos.
+Foi feita varredura dos 18 arquivos Python da pasta `tests/`. Foram encontradas 180 funções de teste declaradas e nenhum nome de função duplicado entre arquivos ou dentro do mesmo arquivo. A contagem de 255 aprovações do pytest é maior porque testes parametrizados executam múltiplos casos.
 
-A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
+A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
 ## O que impede a aprovação integral
 
 1. **Texto-fonte dos 127 requisitos:** sem a lista original, não é possível fazer rastreabilidade individual honesta.
