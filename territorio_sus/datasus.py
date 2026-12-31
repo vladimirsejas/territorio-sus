@@ -110,6 +110,59 @@ def baixar_internacoes(uf, ano, meses=None, avisar=print, doencas=None):
     )
 
 
+def _ler_parcial_brasil(caminho):
+    """Lê e valida checkpoint antes de confiar em estados já concluídos."""
+    try:
+        dados = pd.read_csv(
+            caminho, dtype={"uf": str, "MUNIC_RES": str, "MUNIC_MOV": str}
+        )
+    except (OSError, pd.errors.ParserError, UnicodeError) as erro:
+        raise ValueError(f"Arquivo parcial do Brasil inválido: {erro}") from erro
+
+    obrigatorias = {"uf", "MUNIC_RES", "MUNIC_MOV", "internacoes"}
+    if set(dados.columns) != obrigatorias:
+        raise ValueError(
+            "Arquivo parcial do Brasil deve conter exatamente as colunas "
+            "uf, MUNIC_RES, MUNIC_MOV e internacoes."
+        )
+    if dados.empty:
+        return dados
+    if dados[["uf", "MUNIC_RES", "MUNIC_MOV"]].isna().any().any():
+        raise ValueError("Arquivo parcial do Brasil contém identificação territorial vazia.")
+
+    ufs = set(dados["uf"])
+    desconhecidas = sorted(ufs - set(UFS))
+    if desconhecidas:
+        raise ValueError(
+            "Arquivo parcial do Brasil contém UF desconhecida: "
+            + ", ".join(desconhecidas) + "."
+        )
+
+    for coluna in ("MUNIC_RES", "MUNIC_MOV"):
+        if dados[coluna].str.strip().eq("").any():
+            raise ValueError(f"Arquivo parcial do Brasil contém {coluna} vazio.")
+        dados[coluna] = dados[coluna].str.strip()
+
+    try:
+        contagens = pd.to_numeric(dados["internacoes"], errors="raise")
+    except (ValueError, TypeError) as erro:
+        raise ValueError("Arquivo parcial do Brasil contém contagem inválida.") from erro
+    if (
+        contagens.isna().any()
+        or not contagens.map(lambda valor: math.isfinite(float(valor))).all()
+        or (contagens < 0).any()
+        or (contagens % 1 != 0).any()
+    ):
+        raise ValueError(
+            "Arquivo parcial do Brasil contém contagem não inteira, negativa ou não finita."
+        )
+    dados["internacoes"] = contagens.astype("int64")
+
+    chave = ["uf", "MUNIC_RES", "MUNIC_MOV"]
+    if dados.duplicated(chave).any():
+        raise ValueError("Arquivo parcial do Brasil contém linhas territoriais duplicadas.")
+    return dados
+
 def baixar_brasil(ano, meses=None, parcial=None, avisar=print, doencas=None, manter_parcial=False):
     """Internações dos 26 estados e do Distrito Federal, um de cada vez.
 
@@ -123,7 +176,7 @@ def baixar_brasil(ano, meses=None, parcial=None, avisar=print, doencas=None, man
     parcial = Path(parcial) if parcial else None
     prontos = None
     if parcial and parcial.is_file():
-        prontos = pd.read_csv(parcial, dtype={"uf": str, "MUNIC_RES": str, "MUNIC_MOV": str})
+        prontos = _ler_parcial_brasil(parcial)
     feitos = set() if prontos is None else set(prontos.uf)
 
     for numero, uf in enumerate(UFS, start=1):
