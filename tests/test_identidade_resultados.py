@@ -243,3 +243,71 @@ def test_comparison_result_rejects_string_instead_of_reference_sequence():
             "cmp-string", "indicator-a", ("BR:1",), ("2022",),
             {"status": "COMPARAVEL"}, ("src",), (), "0.4.0", {}, (),
         )
+
+
+def test_hierarchy_rejects_duplicate_contextual_identity():
+    first = Territorio("BR", "350010", "Município", "municipio",
+                       territorial_version="2022", code_system="IBGE")
+    duplicate = Territorio("BR", "350010", "Nome divergente", "municipio",
+                           territorial_version="2022", code_system="IBGE")
+    with pytest.raises(ValueError, match="identidades territoriais duplicadas"):
+        validar_hierarquia((first, duplicate))
+
+
+def test_hierarchy_rejects_self_parent():
+    item = Territorio("BR", "350010", "Município", "municipio",
+                      parent_territory_id="350010",
+                      territorial_version="2022", code_system="IBGE")
+    with pytest.raises(ValueError, match="pai de si próprio"):
+        validar_hierarquia((item,))
+
+
+def test_hierarchy_rejects_parent_from_different_code_system():
+    parent = Territorio("BR", "35", "São Paulo", "uf",
+                        territorial_version="2022", code_system="CODIGO-A")
+    child = Territorio("BR", "350010", "Município", "municipio",
+                       parent_territory_id="35",
+                       territorial_version="2022", code_system="CODIGO-B")
+    with pytest.raises(ValueError, match="mesmo país, sistema de códigos e versão"):
+        validar_hierarquia((parent, child))
+
+
+def test_comparison_factory_rejects_duplicate_transformation_ids():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    first = Transformacao("same-id", ("source-br",), "clean", {}, "cleaned-a")
+    second = Transformacao("same-id", ("cleaned-a",), "aggregate", {}, "aggregated")
+    with pytest.raises(ValueError, match="transformation_id duplicado"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-duplicate-transform", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(first, second),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_transformation_output_colliding_with_source():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    transform = Transformacao("transform-collision", ("source-br",), "clean", {}, "source-br")
+    with pytest.raises(ValueError, match="output_id duplicado ou em conflito"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-output-collision", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(transform,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_forward_transformation_reference():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    first = Transformacao("transform-first", ("later-output",), "aggregate", {}, "first-output")
+    later = Transformacao("transform-later", ("source-br",), "clean", {}, "later-output")
+    with pytest.raises(ValueError, match="entradas ainda não registradas"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-forward-reference", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(first, later),
+            software_version="0.4.0", result={},
+        )
