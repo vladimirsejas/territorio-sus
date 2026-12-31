@@ -92,11 +92,28 @@ def test_comparison_guard_blocks_restrictions_and_incompatibilities(other):
         exigir_comparabilidade(avaliar_comparabilidade(metadata(), other))
 
 
-def test_different_countries_are_not_comparable():
+def test_different_countries_require_explicit_contextual_review():
     result = avaliar_comparabilidade(metadata(country_code="BR"),
                                      metadata(country_code="CL", source_id="DEIS-CL"))
-    assert result.status is StatusComparabilidade.NAO_COMPARAVEL
+    assert result.status is StatusComparabilidade.COM_RESTRICOES
     assert "DIFERENCA_COUNTRY_CODE" in result.reason_codes
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(result)
+
+
+def test_cross_country_comparison_can_be_authorized_with_documented_justification():
+    result = avaliar_comparabilidade(metadata(country_code="BR"),
+                                     metadata(country_code="CL", source_id="DEIS-CL"))
+    exigir_comparabilidade(
+        result, permitir_restricoes=True,
+        justificativa="Definições nacionais revisadas e equivalência operacional documentada.",
+    )
+
+
+def test_restriction_authorization_requires_justification():
+    result = avaliar_comparabilidade(metadata(), metadata(method="different documented method"))
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(result, permitir_restricoes=True)
 
 
 @pytest.mark.parametrize("field", ["inclusion_criteria", "exclusion_criteria"])
