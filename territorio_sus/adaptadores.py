@@ -122,6 +122,18 @@ def _texto_deis(linha, coluna):
     return valor or None
 
 
+def _mes_deis(linha, coluna, posicao):
+    if coluna not in linha.index or pd.isna(linha[coluna]):
+        return None
+    try:
+        valor = float(linha[coluna])
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f"{coluna} inválido na posição {posicao}.") from None
+    if not math.isfinite(valor) or not valor.is_integer() or not 1 <= valor <= 12:
+        raise ValueError(f"{coluna} inválido na posição {posicao}: esperado mês entre 1 e 12.")
+    return int(valor)
+
+
 @dataclass(frozen=True)
 class EgresoHospitalario:
     """Registro de egreso DEIS identificado pela comuna de residência.
@@ -262,11 +274,6 @@ class AdaptadorDEISEgresos:
                 health_insurance_name=_texto_deis(linha, "GLOSA_PREVISION"),
                 origin_country=_texto_deis(linha, "GLOSA_PAIS_ORIGEN"),
                 ethnicity=_texto_deis(linha, "ETNIA"),
-                discharge_month=(
-                    int(linha["MES_EGRESO"])
-                    if "MES_EGRESO" in tabela.columns and pd.notna(linha["MES_EGRESO"])
-                    and str(linha["MES_EGRESO"]).strip().isdigit()
-                    and 1 <= int(linha["MES_EGRESO"]) <= 12 else None
-                ),
+                discharge_month=_mes_deis(linha, "MES_EGRESO", posicao),
             ))
         return tuple(resultado)
