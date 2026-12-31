@@ -80,5 +80,12 @@ jobs:
           python-version: "3.12"
       - name: Instalar leitor dos dicionários oficiais
         run: python -m pip install openpyxl
-      - name: Confirmar arquivos, esquemas, codificação, separadores e licença
+      - name: Inspecionar arquivos oficiais e registrar falhas por país
         run: python scripts/inspecionar_fontes_latam.py
+      - name: Publicar resultado da inspeção de fontes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inspecao-fontes-latam
+          path: .latam-audit/inspection-report.json
+          if-no-files-found: ignore
