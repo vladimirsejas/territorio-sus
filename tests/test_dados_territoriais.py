@@ -54,13 +54,21 @@ def test_manifesto_de_proveniencia_confere_hash_e_fonte_oficial():
     base = resources.files("territorio_sus").joinpath("dados")
     csv_path = base.joinpath("regioes_saude.csv")
     manifest_path = base.joinpath("regioes_saude.proveniencia.json")
+    names_path = base.joinpath("regioes_saude_nomes.json")
     manifesto = json.loads(manifest_path.read_text(encoding="utf-8"))
     conteudo = csv_path.read_bytes()
+    linhas = list(csv.DictReader(conteudo.decode("utf-8").splitlines()))
+    codigos = {linha["municipio"] for linha in linhas}
 
     assert manifesto["publisher"].startswith("Ministério da Saúde")
     assert manifesto["resource_id"] == "3bd28e64-0a82-44d9-8de1-4894634f2b6a"
-    assert manifesto["packaged_csv"]["rows"] == 5570
-    assert manifesto["packaged_csv"]["municipalities"] == 5570
+    assert manifesto["packaged_csv"]["rows"] == 5571
+    assert manifesto["packaged_csv"]["municipalities"] == 5571
+    assert "510183" in codigos
+    assert "530000" not in codigos
+    assert manifesto["exceptions"][0]["municipio"] == "510183"
+    assert manifesto["exceptions"][0]["origem"]["branch"] == "main"
+    assert hashlib.sha256(names_path.read_bytes()).hexdigest() == manifesto["canonical_region_names"]["sha256"]
     assert manifesto["packaged_csv"]["states"] == 27
     assert manifesto["packaged_csv"]["health_regions"] == 439
     assert hashlib.sha256(conteudo).hexdigest() == manifesto["packaged_csv"]["sha256"]
