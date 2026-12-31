@@ -157,13 +157,14 @@ def main() -> None:
 
     source_archive_hash = sha256(archive_bytes)
     retrieved_at = datetime.now(timezone.utc).isoformat()
+    anterior = {}
     if MANIFESTO.exists():
         try:
             anterior = json.loads(MANIFESTO.read_text(encoding="utf-8"))
             if anterior.get("source_archive", {}).get("sha256") == source_archive_hash:
                 retrieved_at = anterior.get("retrieved_at", retrieved_at)
         except (OSError, ValueError, TypeError):
-            pass
+            anterior = {}
 
     manifesto = {
         "schema_version": 1,
@@ -216,9 +217,9 @@ def main() -> None:
             "A população IBGE 2022 e os códigos de macrorregião não são incluídos no CSV simplificado.",
         ],
     }
-    if manifesto_anterior.get("source_archive", {}).get("sha256") == source_archive_hash:
-        if "resource_last_updated" in manifesto_anterior:
-            manifesto["resource_last_updated"] = manifesto_anterior["resource_last_updated"]
+    if anterior.get("source_archive", {}).get("sha256") == source_archive_hash:
+        if "resource_last_updated" in anterior:
+            manifesto["resource_last_updated"] = anterior["resource_last_updated"]
     MANIFESTO.write_text(
         json.dumps(manifesto, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
