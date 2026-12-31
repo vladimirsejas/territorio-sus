@@ -1,0 +1,80 @@
+"""Registro explícito das capacidades efetivamente implementadas no pacote."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Capacidade:
+    identificador: str
+    pais: str
+    operacao: str
+    fontes: tuple[str, ...]
+    estado: str
+    limitacoes: tuple[str, ...]
+
+
+# Este registro descreve somente operações presentes no código atual.
+# Não representa uma promessa de cobertura integral das fontes nacionais.
+_CAPACIDADES = (
+    Capacidade(
+        identificador="fluxos_internacao_sih",
+        pais="BR",
+        operacao="Análise de fluxos, evasão e invasão por região de saúde",
+        fontes=("SIH/SUS", "regionalização de saúde distribuída no pacote"),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Conta internações/AIH, não pessoas únicas.",
+            "A análise estadual não identifica atendimento realizado em outro estado.",
+            "A regionalização distribuída não é temporalizada.",
+        ),
+    ),
+    Capacidade(
+        identificador="filtro_cid_sih",
+        pais="BR",
+        operacao="Filtro de internações pelo diagnóstico principal CID-10",
+        fontes=("SIH/SUS",),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Utiliza o diagnóstico principal; não inclui diagnósticos secundários.",
+        ),
+    ),
+    Capacidade(
+        identificador="resumo_hospitalar",
+        pais="BR",
+        operacao="Resumo regional de leitos, internações e APAC de oncologia",
+        fontes=("CNES/LT", "SIH/RD", "SIA/APAC AQ", "SIA/APAC AR"),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Execução por UF; não representa fluxos interestaduais completos.",
+            "Leitos cadastrados não comprovam disponibilidade operacional.",
+            "APAC representa autorizações mensais, não pacientes únicos.",
+            "O código suprime contagens pequenas e omite algumas estatísticas de bases pequenas.",
+        ),
+    ),
+)
+
+
+def listar_capacidades(pais=None):
+    """Retorna capacidades implementadas, opcionalmente filtradas por país."""
+    if pais is None:
+        return _CAPACIDADES
+    codigo = str(pais).strip().upper()
+    if len(codigo) != 2 or not codigo.isalpha():
+        raise ValueError("Informe o país com código ISO de duas letras, por exemplo BR.")
+    return tuple(item for item in _CAPACIDADES if item.pais == codigo)
+
+
+def formatar_capacidades(pais=None):
+    """Formata o registro para leitura no terminal."""
+    capacidades = listar_capacidades(pais)
+    if not capacidades:
+        return "Nenhuma capacidade implementada registrada para esse país."
+
+    linhas = []
+    for item in capacidades:
+        linhas.append(f"[{item.estado}] {item.identificador} ({item.pais})")
+        linhas.append(f"  Operação: {item.operacao}")
+        linhas.append(f"  Fontes: {', '.join(item.fontes)}")
+        for limitacao in item.limitacoes:
+            linhas.append(f"  Limitação: {limitacao}")
+    return "\n".join(linhas)
