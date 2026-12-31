@@ -46,3 +46,30 @@ def test_packaged_health_regions_preserve_main_names_and_explicit_exception():
     assert all(row["regiao"] == names[row["municipio"]] for row in rows)
     assert "Café - RO" in {row["regiao"] for row in rows}
     assert "São Patrício I - GO" in {row["regiao"] for row in rows}
+
+def test_sync_script_rebuilds_versioned_names_and_records_510183_exception():
+    import csv
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[1]
+    script_path = root / "scripts" / "sincronizar_regioes_saude_oficial.py"
+    spec = importlib.util.spec_from_file_location("sincronizar_regioes_saude_oficial", script_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    nomes = module.carregar_nomes_versionados()
+    csv_path = root / "territorio_sus" / "dados" / "regioes_saude.csv"
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        packaged = list(csv.DictReader(stream))
+    rows_oficiais = [
+        {"cod_municipio": row["municipio"], "sg_uf": row["uf"]}
+        for row in packaged if row["municipio"] != "510183"
+    ]
+
+    registros, excecoes = module.construir_registros(rows_oficiais, nomes)
+    assert len(registros) == 5571
+    assert len(excecoes) == 1
+    assert excecoes[0]["municipio"] == "510183"
+    assert excecoes[0]["origem"]["branch"] == "main"
+    assert all(row["regiao"] == nomes[row["municipio"]] for row in registros)
+    assert "530000" not in {row["municipio"] for row in registros}
