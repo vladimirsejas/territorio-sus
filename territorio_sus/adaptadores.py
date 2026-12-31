@@ -103,16 +103,51 @@ class AdaptadorSIH:
 
 
 
-def _codigo_deis(valor, coluna, posicao):
-    """Preserva o código DPA chileno como texto, sem inferir zeros ausentes."""
+def _codigo_deis(valor, coluna, posicao, *, comprimento=None):
+    """Preserva códigos DPA como texto; '*' representa código não informado."""
     if pd.isna(valor) or isinstance(valor, bool):
-        raise ValueError(f"{coluna} vazio ou inválido na posição {posicao}.")
+        return None
     codigo = str(valor).strip()
+    if codigo in {"", "*"}:
+        return None
     if codigo.endswith(".0") and codigo[:-2].isdigit():
         codigo = codigo[:-2]
     if not codigo.isdigit():
         raise ValueError(f"{coluna} inválido na posição {posicao}: esperado código numérico DEIS/DPA.")
+    if comprimento is not None and len(codigo) != comprimento:
+        raise ValueError(
+            f"{coluna} inválido na posição {posicao}: esperado código de {comprimento} dígitos."
+        )
     return codigo
+
+
+def _inteiro_deis(valor, coluna, posicao, *, obrigatorio=False):
+    """Lê inteiros numéricos; '*' e vazio são valores não informados."""
+    if pd.isna(valor) or isinstance(valor, bool):
+        if obrigatorio:
+            raise ValueError(f"{coluna} vazio ou inválido na posição {posicao}.")
+        return None
+    texto = str(valor).strip()
+    if texto in {"", "*"}:
+        if obrigatorio:
+            raise ValueError(f"{coluna} vazio ou inválido na posição {posicao}.")
+        return None
+    try:
+        numero = float(texto)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f"{coluna} inválido na posição {posicao}.") from None
+    if not math.isfinite(numero) or not numero.is_integer() or numero < 0:
+        raise ValueError(f"{coluna} inválido na posição {posicao}: esperado inteiro não negativo.")
+    return int(numero)
+
+
+def _coluna_ano_deis(colunas):
+    candidatas = [nome for nome in ("ANO_EGRESO", "AÑO_EGRESO") if nome in colunas]
+    if not candidatas:
+        raise ValueError("Base DEIS sem a coluna obrigatória ANO_EGRESO.")
+    if len(candidatas) > 1:
+        raise ValueError("Base DEIS contém colunas de ano ambíguas: ANO_EGRESO e AÑO_EGRESO.")
+    return candidatas[0]
 
 
 def _texto_deis(linha, coluna):
@@ -142,14 +177,19 @@ class EgresoHospitalario:
     Uma linha corresponde a um egreso hospitalario, não a uma pessoa única.
     """
     country_code: str
-    residence_commune_id: str
+    residence_commune_id: str | None
     year: int
     source: str = "DEIS/MINSAL"
     residence_region_id: str | None = None
     diagnosis_primary: str | None = None
-    diagnosis_secondary: str | None = None
+    external_cause_diagnosis: str | None = None
     sex: str | None = None
     age_years: int | None = None
+    age_group: str | None = None
+    length_of_stay_days: int | None = None
+    discharge_condition: str | None = None
+    main_surgical_intervention: str | None = None
+    main_procedure: str | None = None
     residence_commune_name: str | None = None
     residence_region_name: str | None = None
     provider_ownership: str | None = None
@@ -162,14 +202,15 @@ class EgresoHospitalario:
     def __post_init__(self):
         if self.country_code != "CL":
             raise ValueError("EgresoHospitalario DEIS exige country_code='CL'.")
-        object.__setattr__(
-            self, "residence_commune_id",
-            _codigo_deis(self.residence_commune_id, "COMUNA_RESIDENCIA", 0),
-        )
+        if self.residence_commune_id is not None:
+            object.__setattr__(
+                self, "residence_commune_id",
+                _codigo_deis(self.residence_commune_id, "COMUNA_RESIDENCIA", 0, comprimento=5),
+            )
         if self.residence_region_id is not None:
             object.__setattr__(
                 self, "residence_region_id",
-                _codigo_deis(self.residence_region_id, "REGION_RESIDENCIA", 0),
+                _codigo_deis(self.residence_region_id, "REGION_RESIDENCIA", 0, comprimento=2),
             )
         if isinstance(self.year, bool) or not isinstance(self.year, int) or not 1 <= self.year <= 9999:
             raise ValueError("year deve ser um inteiro válido.")
@@ -178,6 +219,12 @@ class EgresoHospitalario:
             or self.age_years < 0
         ):
             raise ValueError("age_years deve ser inteiro não negativo ou None.")
+        if self.length_of_stay_days is not None and (
+            isinstance(self.length_of_stay_days, bool)
+            or not isinstance(self.length_of_stay_days, int)
+            or self.length_of_stay_days < 0
+        ):
+            raise ValueError("length_of_stay_days deve ser inteiro não negativo ou None.")
         if self.discharge_month is not None and (
             isinstance(self.discharge_month, bool)
             or not isinstance(self.discharge_month, int)
@@ -187,6 +234,7 @@ class EgresoHospitalario:
         for field in (
             "residence_commune_name", "residence_region_name", "provider_ownership",
             "health_insurance_code", "health_insurance_name", "origin_country", "ethnicity",
+            "age_group", "discharge_condition", "main_surgical_intervention", "main_procedure",
         ):
             value = getattr(self, field)
             if value is not None:
@@ -204,9 +252,10 @@ class EgresoHospitalario:
 class AdaptadorDEISEgresos:
     """Adapta microdados abertos de egresos do DEIS para registros comuns.
 
-    Colunas documentadas pelo DEIS: COMUNA_RESIDENCIA, REGION_RESIDENCIA,
-    AÑO_EGRESO, DIAG1, DIAG2, SEXO e EDAD_AÑOS. A comuna de atendimento não
-    integra esse contrato; portanto, o adaptador não fabrica Fluxo.
+    Esquema DEIS 2022 verificado: COMUNA_RESIDENCIA, REGION_RESIDENCIA,
+    ANO_EGRESO, GRUPO_EDAD, DIAG1, DIAG2, DIAS_ESTADA e CONDICION_EGRESO,
+    entre outros. DIAG2 é causa externa, não segundo diagnóstico. A comuna
+    de atendimento não integra esse contrato; portanto, não fabrica Fluxo.
     """
     country_code = "CL"
     source_id = "DEIS-EGRESOS-HOSPITALARIOS"
@@ -214,16 +263,18 @@ class AdaptadorDEISEgresos:
     code_system = "DPA-CHL"
     source_url = "https://deis.minsal.cl/#datosabiertos"
     download_url_2022 = "https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip"
+    sha256_2022 = "3a7f2d211e2985b1ef85a4ca58c7cad0a7dca48098791432872f61e6b794c450"
 
     def adaptar(self, tabela, *, ano=None):
         if not isinstance(tabela, pd.DataFrame):
             raise TypeError("tabela deve ser um pandas.DataFrame.")
-        obrigatorias = {"COMUNA_RESIDENCIA", "AÑO_EGRESO"}
-        faltam = obrigatorias - set(tabela.columns)
+        obrigatoria = {"COMUNA_RESIDENCIA"}
+        faltam = obrigatoria - set(tabela.columns)
         if faltam:
             raise ValueError(
                 "Base DEIS sem as colunas obrigatórias: " + ", ".join(sorted(faltam))
             )
+        coluna_ano = _coluna_ano_deis(tabela.columns)
         if ano is not None and (
             isinstance(ano, bool) or not isinstance(ano, int) or not 1 <= ano <= 9999
         ):
@@ -231,32 +282,28 @@ class AdaptadorDEISEgresos:
 
         resultado = []
         for posicao, (_, linha) in enumerate(tabela.iterrows()):
-            comuna = _codigo_deis(linha["COMUNA_RESIDENCIA"], "COMUNA_RESIDENCIA", posicao)
-            valor_ano = linha["AÑO_EGRESO"]
-            if pd.isna(valor_ano) or isinstance(valor_ano, bool):
-                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.")
-            try:
-                ano_linha = int(valor_ano)
-            except (TypeError, ValueError, OverflowError):
-                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.") from None
-            if ano_linha != valor_ano or not 1 <= ano_linha <= 9999:
-                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.")
+            comuna = _codigo_deis(
+                linha["COMUNA_RESIDENCIA"], "COMUNA_RESIDENCIA", posicao,
+                comprimento=5,
+            )
+            ano_linha = _inteiro_deis(
+                linha[coluna_ano], coluna_ano, posicao, obrigatorio=True
+            )
+            if not 1 <= ano_linha <= 9999:
+                raise ValueError(f"{coluna_ano} inválido na posição {posicao}.")
             if ano is not None and ano_linha != ano:
                 continue
 
             idade = None
-            if "EDAD_AÑOS" in tabela.columns and pd.notna(linha["EDAD_AÑOS"]):
-                try:
-                    idade_float = float(linha["EDAD_AÑOS"])
-                except (TypeError, ValueError, OverflowError):
-                    raise ValueError(f"EDAD_AÑOS inválida na posição {posicao}.") from None
-                if not math.isfinite(idade_float) or not idade_float.is_integer() or idade_float < 0:
-                    raise ValueError(f"EDAD_AÑOS inválida na posição {posicao}.")
-                idade = int(idade_float)
+            if "EDAD_AÑOS" in tabela.columns:
+                idade = _inteiro_deis(linha["EDAD_AÑOS"], "EDAD_AÑOS", posicao)
 
             regiao = None
-            if "REGION_RESIDENCIA" in tabela.columns and pd.notna(linha["REGION_RESIDENCIA"]):
-                regiao = _codigo_deis(linha["REGION_RESIDENCIA"], "REGION_RESIDENCIA", posicao)
+            if "REGION_RESIDENCIA" in tabela.columns:
+                regiao = _codigo_deis(
+                    linha["REGION_RESIDENCIA"], "REGION_RESIDENCIA", posicao,
+                    comprimento=2,
+                )
 
             resultado.append(EgresoHospitalario(
                 country_code="CL",
@@ -264,9 +311,15 @@ class AdaptadorDEISEgresos:
                 residence_region_id=regiao,
                 year=ano_linha,
                 diagnosis_primary=_texto_deis(linha, "DIAG1"),
-                diagnosis_secondary=_texto_deis(linha, "DIAG2"),
+                external_cause_diagnosis=_texto_deis(linha, "DIAG2"),
                 sex=_texto_deis(linha, "SEXO"),
                 age_years=idade,
+                age_group=_texto_deis(linha, "GRUPO_EDAD"),
+                length_of_stay_days=_inteiro_deis(linha.get("DIAS_ESTADA"), "DIAS_ESTADA", posicao)
+                    if "DIAS_ESTADA" in tabela.columns else None,
+                discharge_condition=_texto_deis(linha, "CONDICION_EGRESO"),
+                main_surgical_intervention=_texto_deis(linha, "GLOSA_INTERV_Q_PPAL"),
+                main_procedure=_texto_deis(linha, "GLOSA_PROCED_PPAL"),
                 residence_commune_name=_texto_deis(linha, "GLOSA_COMUNA_RESIDENCIA"),
                 residence_region_name=_texto_deis(linha, "GLOSA_REGION_RESIDENCIA"),
                 provider_ownership=_texto_deis(linha, "PERTENENCIA_ESTABLECIMIENTO_SALUD"),
