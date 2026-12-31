@@ -232,3 +232,16 @@ def test_sih_aihs_and_deis_hospital_discharges_are_not_directly_comparable():
     result = avaliar_comparabilidade(sih, deis)
     assert result.status is StatusComparabilidade.NAO_COMPARAVEL
     assert "DIFERENCA_EVENT_UNIT" in result.reason_codes
+
+
+@pytest.mark.parametrize("field", ["method", "inclusion_criteria", "exclusion_criteria"])
+def test_methodological_differences_require_registered_harmonization(field):
+    result = avaliar_comparabilidade(
+        metadata(), metadata(**{field: "different documented definition"})
+    )
+    assert result.status is StatusComparabilidade.COM_RESTRICOES
+    assert "harmonizacao_metodologica" in result.required_transformations
+    with pytest.raises(ComparacaoBloqueada, match="harmonizacao_metodologica"):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True, justificativa="Revisão documentada."
+        )
