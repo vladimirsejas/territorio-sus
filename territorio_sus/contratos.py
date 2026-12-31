@@ -31,7 +31,7 @@ def _lista_textos(nome, valores):
 def _pais(valor):
     valor = _texto_obrigatorio("country_code", valor).upper()
     if not re.fullmatch(r"[A-Z]{2}", valor):
-        raise ValueError("country_code deve usar duas letras (ISO 3166-1 alpha-2).")
+        raise ValueError("country_code deve usar exatamente duas letras.")
     return valor
 
 
