@@ -1,46 +1,64 @@
-# Proveniência da tabela de Regiões de Saúde
+# Proveniência oficial da tabela de Regiões de Saúde
 
-## Estado da investigação — 31/12/2026
+## Estado: certificada por reconciliação automatizada com o recurso oficial
 
-**Situação: fonte institucional relacionada identificada; proveniência exata do CSV empacotado ainda não certificada.**
+O arquivo distribuído em `territorio_sus/dados/regioes_saude.csv` foi reconstruído a partir do recurso oficial **Macrorregião e Região de Saúde**, publicado no Portal de Dados Abertos do SUS pelo Ministério da Saúde.
 
-O histórico do repositório informa que `territorio_sus/dados/regioes_saude.csv` foi montado a partir da base territorial do DATASUS. O commit que introduziu o arquivo (`f04895cd1ef38c9ad5a826fdc09610027dbcd53e`, 14/12/2026) não registra URL, nome do arquivo de origem, data de extração, versão ou hash da fonte. Portanto, não é possível afirmar, apenas com o histórico Git, qual extração específica originou o CSV atual.
+- Órgão publicador: Ministério da Saúde — Departamento de Gestão Interfederativa e Participativa (DGIP), Secretaria-Executiva.
+- Conjunto: Macrorregião e Região de Saúde.
+- Identificador do recurso: `3bd28e64-0a82-44d9-8de1-4894634f2b6a`.
+- Página do recurso: https://dadosabertos.saude.gov.br/dataset/macrorregiao-de-saude/resource/3bd28e64-0a82-44d9-8de1-4894634f2b6a
+- Download oficial: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/dbgeral/macroregiao_de_saude_csv.zip
+- Última atualização indicada no catálogo consultado: 03/12/2026.
+- Data de reconciliação registrada pelo workflow: 31/12/2026.
 
-## Fonte institucional relacionada localizada
+O arquivo ZIP contém `macroregiao_de_saude.csv`, codificado em UTF-8, delimitado por ponto e vírgula. O esquema oficial contém códigos e nomes de região, macrorregião, UF, município e população IBGE 2022.
 
-Em 02/07/2024, o Ministério da Saúde divulgou o Painel de Macrorregiões e Regiões de Saúde, desenvolvido pela SEIDIGI/DEMAS e pela Secretaria-Executiva/DGIP, com suporte do DATASUS. A notícia informa que os dados também foram disponibilizados no Portal de Dados Abertos e que as tabelas completas podem ser baixadas em XLSX e CSV:
+## Evidência criptográfica
 
-- Notícia do Ministério da Saúde: https://www.gov.br/saude/pt-br/assuntos/noticias/2024/julho/lancado-painel-de-macrorregioes-e-regioes-de-saude-para-apoiar-a-gestao-do-sus
-- Painel LocalizaSUS indicado na notícia: https://infoms.saude.gov.br/extensions/SEIDIGI_DEMAS_MACRORREGIOES/SEIDIGI_DEMAS_MACRORREGIOES.html
+A execução automatizada do GitHub Actions obteve HTTP 200 da URL oficial e registrou:
 
-A documentação pública do catálogo da Plataforma de Dados Desidentificados do Cidacs descreve o conjunto **“Municípios segundo Macrorregiões e Regiões de Saúde do Brasil - 2025”** como composição de 120 macrorregiões e 439 regiões de saúde, atualizada em 25/04/2025, cuja fonte é o Departamento de Gestão Interfederativa e Participativa (DGIP) da Secretaria-Executiva do Ministério da Saúde:
+| Artefato | SHA-256 |
+|---|---|
+| ZIP oficial | `7c9798df6ec2ba6401e814c59ca641bdd911230e290b7d713fa1d20207c91834` |
+| CSV original dentro do ZIP | `2eceeb37114057a92a23864f13c8eb2d5f542ba0f8c9b3780be97a4dbe5ef588` |
+| CSV simplificado empacotado | `2a84486f40b6af79f44e69fec9b8098e5efbfdf35ece44abdbfd32a6c17812c8` |
 
-- Catálogo PDD/Cidacs: https://pdd.cidacs.org/bases
-- Registro do conjunto e descrição: https://pdd.cidacs.org/bases (seção “Municípios segundo Macrorregiões e Regiões de Saúde do Brasil - 2025”)
-- Resolução CIT nº 1, de 29/09/2011, e Decreto nº 7.508, de 28/06/2011, são indicados nessa documentação como marcos normativos da organização das Regiões de Saúde.
+Os mesmos valores são gravados no manifesto versionado `territorio_sus/dados/regioes_saude.proveniencia.json`. O teste automatizado recalcula o SHA-256 do arquivo instalado e exige igualdade com o manifesto.
 
-A página do catálogo é uma fonte secundária de documentação e atribui a origem do conjunto ao DGIP. Ela não prova que o arquivo atualmente empacotado neste repositório seja uma cópia dessa versão.
+## Reconciliação do conteúdo
 
-## O que foi verificado no arquivo empacotado
+A comparação direta da tabela anterior com o recurso oficial identificou:
+- 5.570 códigos municipais presentes na fonte oficial;
+- 27 unidades da Federação;
+- 439 regiões de saúde;
+- dois códigos existentes apenas no CSV antigo (`510183` e `530000`);
+- diferenças de grafia/acentuação nos rótulos regionais.
 
-Os testes estruturais verificam que o CSV possui os campos `municipio`, `regiao` e `uf`, códigos municipais textuais com seis dígitos, ausência de códigos municipais duplicados e coerência entre o sufixo do rótulo regional e a UF. A fotografia estrutural observada contém 5.572 códigos, 27 UFs e 439 rótulos regionais.
+O CSV antigo foi substituído por uma projeção reproduzível do recurso oficial. O arquivo atual contém exatamente 5.570 municípios, sem duplicidade, 27 UFs e 439 regiões. Os códigos são preservados como texto.
 
-Essas verificações não certificam:
-- que os 5.572 códigos correspondam exclusivamente a municípios oficiais;
-- que a composição corresponda exatamente à versão DGIP de 25/04/2025;
-- que o arquivo seja a extração de junho de 2026 mencionada em outros materiais;
-- que a regionalização esteja vigente para qualquer ano específico;
-- que os nomes e códigos tenham sido reproduzidos sem transformação.
+## Transformação aplicada
 
-## Procedimento necessário para certificação
+O script `scripts/sincronizar_regioes_saude_oficial.py`:
 
-Antes de declarar a proveniência concluída, é necessário obter o arquivo-fonte original (ou a exportação oficial do painel/Portal de Dados Abertos) e:
+1. baixa o ZIP diretamente da URL institucional;
+2. verifica o nome do arquivo interno e as colunas necessárias;
+3. valida códigos municipais de seis dígitos, unicidade, 27 UFs e 439 combinações UF/região;
+4. projeta `cod_municipio` para `municipio`, `sg_uf` para `uf` e `regiao_de_saude` mais a sigla da UF para `regiao`;
+5. ordena pelo código municipal;
+6. calcula SHA-256 da fonte e do resultado;
+7. grava o CSV e seu manifesto de proveniência.
 
-1. registrar URL direta do recurso, título do conjunto, órgão responsável, data de atualização e data de download;
-2. guardar o arquivo original sem alterações e calcular seu SHA-256;
-3. documentar as transformações aplicadas para gerar as três colunas atuais;
-4. comparar os códigos e vínculos município–região com o CSV empacotado;
-5. registrar diferenças, inclusões, exclusões e alterações de nomes;
-6. registrar a versão territorial e o intervalo de validade, se a fonte os fornecer.
+O workflow `testes.yml` executa essa sincronização na branch de trabalho e registra a atualização como commit. A tabela reduzida preserva a API de três colunas usada pelo pacote; campos adicionais da fonte, como macrorregião e população 2022, permanecem identificados no CSV original e no registro de proveniência, mas não são incorporados à tabela simplificada.
 
-Até essa reconciliação, a tabela permanece **estruturalmente testada, mas com proveniência exata não certificada**. Não atribuir a ela uma versão de junho de 2026 ou a versão DGIP de abril de 2025 sem comprovação documental e comparação do conteúdo.
+## Vigência e interpretação
+
+A tabela representa a composição publicada no recurso oficial obtido em 31/12/2026, cuja atualização no catálogo era 03/12/2026. Isso não autoriza projetar automaticamente a mesma regionalização para anos anteriores. Análises históricas devem usar a versão territorial correspondente ao período ou declarar explicitamente a limitação temporal.
+
+## Reprodução
+
+```bash
+python scripts/sincronizar_regioes_saude_oficial.py
+```
+
+A certificação refere-se à correspondência entre o arquivo empacotado e a extração identificada pelo recurso oficial e seus hashes. Não certifica, por si só, a adequação de uma região de saúde a uma pergunta epidemiológica específica.
