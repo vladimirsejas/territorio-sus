@@ -69,3 +69,12 @@ A revisão dos próprios testes encontrou duas lacunas de qualidade na suíte:
 - A hierarquia territorial e a cadeia de proveniência tinham regras implementadas sem cobertura específica para identidade duplicada, auto-parentesco, sistema de códigos incompatível, ID de transformação duplicado, colisão de saída com fonte e referência futura fora de ordem. Foram acrescentados testes para esses casos em `tests/test_identidade_resultados.py`.
 
 Os novos testes foram enviados em commits separados para permitir rastreio. As execuções da CI correspondentes ainda estavam enfileiradas na última consulta; portanto, a implementação dos testes está confirmada, mas seu resultado permanece **PENDENTE DE CI**. Nenhuma aprovação foi presumida.
+
+
+## Terceira revisão: validação de parâmetros DATASUS
+
+A inspeção de `tests/test_datasus.py` revelou que os caminhos normais de download eram testados, mas não havia cobertura para ano fracionário/textual/booleano nem para meses fracionários, booleanos ou fora do intervalo. A implementação anterior podia chegar a uma falha tardia de formatação ou só descobrir o problema depois de iniciar o processamento.
+
+Foi adicionada a função interna `_validar_ano_meses` em `datasus.py`, reutilizada por `baixar_internacoes` e `baixar_brasil`. Ela rejeita entradas inválidas antes de qualquer operação de rede e preserva o comportamento histórico de lista de meses vazia como seleção de todos os meses.
+
+Foram acrescentados testes de regressão para anos inválidos, meses inválidos e validação antecipada no fluxo nacional. Esses testes estão em CI e não devem ser marcados como aprovados até a conclusão dos quatro ambientes.
