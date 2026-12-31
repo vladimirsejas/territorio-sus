@@ -113,3 +113,47 @@ def test_deis_adapter_rejects_non_dataframe_input():
         pass
     else:
         raise AssertionError("Entrada que não é DataFrame deveria ser rejeitada.")
+
+
+
+def test_deis_adapter_preserves_extended_official_columns():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101"],
+        "GLOSA_COMUNA_RESIDENCIA": ["Santiago"],
+        "REGION_RESIDENCIA": ["13"],
+        "GLOSA_REGION_RESIDENCIA": ["Metropolitana de Santiago"],
+        "AÑO_EGRESO": [2022],
+        "MES_EGRESO": [7],
+        "DIAG1": ["I10"],
+        "DIAG2": ["E11"],
+        "SEXO": ["F"],
+        "EDAD_AÑOS": [54],
+        "PERTENENCIA_ESTABLECIMIENTO_SALUD": ["Público"],
+        "PREVISION": [1],
+        "GLOSA_PREVISION": ["FONASA"],
+        "GLOSA_PAIS_ORIGEN": ["Chile"],
+        "ETNIA": ["No informa"],
+    })
+    row = AdaptadorDEISEgresos().adaptar(table)[0]
+    assert row.residence_commune_name == "Santiago"
+    assert row.residence_region_name == "Metropolitana de Santiago"
+    assert row.provider_ownership == "Público"
+    assert row.health_insurance_code == "1"
+    assert row.health_insurance_name == "FONASA"
+    assert row.origin_country == "Chile"
+    assert row.ethnicity == "No informa"
+    assert row.discharge_month == 7
+
+
+def test_deis_adapter_rejects_invalid_discharge_month():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101"],
+        "AÑO_EGRESO": [2022],
+        "MES_EGRESO": [13],
+    })
+    try:
+        AdaptadorDEISEgresos().adaptar(table)
+    except ValueError as error:
+        assert "MES_EGRESO" in str(error)
+    else:
+        raise AssertionError("Mês inválido deveria ser rejeitado.")
