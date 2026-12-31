@@ -208,3 +208,38 @@ def test_comparison_factory_rejects_duplicate_source_ids():
             periods=("2022",), fontes=(source, duplicate),
             software_version="0.4.0", result={},
         )
+
+
+def test_comparison_result_nested_data_is_immutable_and_json_safe():
+    comparability = {"status": "COMPARAVEL", "details": {"checked": ["unit", "period"]}}
+    values = {"difference": 0.0, "diagnostics": {"n": 10}}
+    result = ResultadoComparacao(
+        "cmp-immutable", ("a", "b"), ("BR:1",), ("2022",),
+        comparability, ("src",), (), "0.4.0", values, (),
+    )
+    values["diagnostics"]["n"] = 99
+    assert '"n": 10' in result.to_json()
+    with pytest.raises(TypeError):
+        result.result["new"] = "value"
+    with pytest.raises(TypeError):
+        result.result["diagnostics"]["n"] = 20
+    exported = result.to_dict()
+    exported["diagnostics"] = "external mutation"
+    assert result.result["diagnostics"]["n"] == 10
+
+
+def test_comparison_result_rejects_non_finite_numbers():
+    with pytest.raises(ValueError, match="NaN ou infinito"):
+        ResultadoComparacao(
+            "cmp-nan", ("a", "b"), ("BR:1",), ("2022",),
+            {"status": "COMPARAVEL"}, ("src",), (), "0.4.0",
+            {"value": float("nan")}, (),
+        )
+
+
+def test_comparison_result_rejects_string_instead_of_reference_sequence():
+    with pytest.raises(ValueError, match="sequência de textos"):
+        ResultadoComparacao(
+            "cmp-string", "indicator-a", ("BR:1",), ("2022",),
+            {"status": "COMPARAVEL"}, ("src",), (), "0.4.0", {}, (),
+        )
