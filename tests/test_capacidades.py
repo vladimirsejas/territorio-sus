@@ -23,4 +23,4 @@ def test_comando_capacidades_no_ponto_central(capsys):
 
 def test_comando_capacidades_pais_invalido(capsys):
     assert main(["capacidades", "--pais", "BRA"]) == 1
-    assert "código ISO" in capsys.readouterr().err
+    assert "código de duas letras" in capsys.readouterr().err
