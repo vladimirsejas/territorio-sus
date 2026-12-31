@@ -113,3 +113,34 @@ def test_partial_download_write_permission_error_is_not_silenced(tmp_path, monke
         datasus.baixar_brasil(
             2025, [1], parcial=tmp_path / "parcial.csv", avisar=lambda _: None
         )
+
+
+@pytest.mark.parametrize("ano", [True, 2025.5, "2025", 2007])
+def test_download_rejeita_ano_invalido_antes_da_rede(monkeypatch, ano):
+    monkeypatch.setattr(
+        datasus, "baixar_arquivo",
+        lambda *_: (_ for _ in ()).throw(AssertionError("rede não deveria ser chamada")),
+    )
+    with pytest.raises(ValueError, match="ano"):
+        datasus.baixar_internacoes("SP", ano, [1], avisar=lambda _: None)
+
+
+@pytest.mark.parametrize("meses", [[0], [13], [-1], [1.5], [True], ["1"]])
+def test_download_rejeita_mes_invalido_antes_da_rede(monkeypatch, meses):
+    monkeypatch.setattr(
+        datasus, "baixar_arquivo",
+        lambda *_: (_ for _ in ()).throw(AssertionError("rede não deveria ser chamada")),
+    )
+    with pytest.raises(ValueError, match="meses"):
+        datasus.baixar_internacoes("SP", 2025, meses, avisar=lambda _: None)
+
+
+def test_download_brasil_valida_periodo_antes_de_iniciar_estados(monkeypatch):
+    monkeypatch.setattr(
+        datasus, "baixar_internacoes",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(
+            AssertionError("nenhum estado deveria ser processado")
+        ),
+    )
+    with pytest.raises(ValueError, match="meses"):
+        datasus.baixar_brasil(2025, [1, 13], avisar=lambda _: None)
