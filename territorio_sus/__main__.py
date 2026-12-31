@@ -55,7 +55,7 @@ CONTAGENS = {
     "pct_dentro_geral": "% geral atendido na própria região",
     "residencia_exterior": "Moradores no exterior (código 88)",
     "residencia_fora_do_dpa": "Residência com código fora da tabela oficial",
-    "residencia_sem_estado": "Residência sem estado mexicano (fora de 01-32)",
+    "residencia_sem_estado": "Residência fora dos 32 estados mexicanos",
     "hospital_fora_do_catalogo": "Hospital sem estado no catálogo CLUES",
     "residencia_outros_codigos": "Residência com código não classificado",
     "residencia_entidad_37": "Residência nos Estados Unidos (código 37)",
@@ -405,7 +405,6 @@ def analisar_mexico(tabela, catalogo):
             tabela[sem_estado].assign(c=residencia[sem_estado].fillna("vazio"))
             .groupby("c")["internacoes"].sum()
         )
-        detalhe = ", ".join(f"{c}: {int(n)}" for c, n in codigos.items())
         rotulos = {
             codigo: ENTIDADES_RESIDENCIA_ESPECIAIS[codigo]
             for codigo in codigos.index if codigo in ENTIDADES_RESIDENCIA_ESPECIAIS
