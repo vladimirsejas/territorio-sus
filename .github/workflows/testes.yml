@@ -54,3 +54,14 @@ jobs:
             git commit -m "Atualiza tabela territorial a partir da fonte oficial do MS"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+
+  inspecao-deis-2022:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/territorial-correspondence-foundation'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspecionar arquivo DEIS 2022 publicado no catálogo oficial
+        run: python scripts/inspecionar_deis_egresos.py
