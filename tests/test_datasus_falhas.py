@@ -144,3 +144,41 @@ def test_download_brasil_valida_periodo_antes_de_iniciar_estados(monkeypatch):
     )
     with pytest.raises(ValueError, match="meses"):
         datasus.baixar_brasil(2025, [1, 13], avisar=lambda _: None)
+
+
+@pytest.mark.parametrize("ano", [True, 2025.5, "2025", 2007])
+def test_download_brasil_rejeita_ano_invalido_antes_de_ler_parcial_ou_processar_uf(
+    monkeypatch, tmp_path, ano
+):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("nenhum estado deve ser processado")
+
+    monkeypatch.setattr(datasus, "baixar_internacoes", forbidden)
+    parcial = tmp_path / "parcial.csv"
+    parcial.write_text("conteudo que não deve ser lido", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="ano"):
+        datasus.baixar_brasil(
+            ano, [1], parcial=parcial, avisar=lambda _: None
+        )
+    assert parcial.read_text(encoding="utf-8") == "conteudo que não deve ser lido"
+
+
+def test_download_brasil_accepts_none_and_empty_months_as_all_months(monkeypatch):
+    chamadas = []
+
+    def fake(uf, ano, meses, **kwargs):
+        chamadas.append((uf, ano, tuple(meses)))
+        return __import__("pandas").DataFrame({
+            "MUNIC_RES": ["350010"], "MUNIC_MOV": ["350010"], "internacoes": [1]
+        })
+
+    monkeypatch.setattr(datasus, "baixar_internacoes", fake)
+    datasus.baixar_brasil(2025, None, avisar=lambda _: None)
+    assert len(chamadas) == len(datasus.UFS)
+    assert all(meses == tuple(range(1, 13)) for _, _, meses in chamadas)
+
+    chamadas.clear()
+    datasus.baixar_brasil(2025, [], avisar=lambda _: None)
+    assert len(chamadas) == len(datasus.UFS)
+    assert all(meses == tuple(range(1, 13)) for _, _, meses in chamadas)
