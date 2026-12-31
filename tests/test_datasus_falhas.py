@@ -182,3 +182,64 @@ def test_download_brasil_accepts_none_and_empty_months_as_all_months(monkeypatch
     datasus.baixar_brasil(2025, [], avisar=lambda _: None)
     assert len(chamadas) == len(datasus.UFS)
     assert all(meses == tuple(range(1, 13)) for _, _, meses in chamadas)
+
+@pytest.mark.parametrize(
+    "conteudo, mensagem",
+    [
+        ("uf,MUNIC_RES,MUNIC_MOV\nAC,120001,120001\n", "exatamente as colunas"),
+        ("uf,MUNIC_RES,MUNIC_MOV,internacoes\nXX,120001,120001,2\n", "UF desconhecida"),
+        ("uf,MUNIC_RES,MUNIC_MOV,internacoes\nAC,,120001,2\n", "vazia"),
+        ("uf,MUNIC_RES,MUNIC_MOV,internacoes\nAC,120001,120001,-1\n", "contagem"),
+        ("uf,MUNIC_RES,MUNIC_MOV,internacoes\nAC,120001,120001,1.5\n", "contagem"),
+        ("uf,MUNIC_RES,MUNIC_MOV,internacoes\nAC,120001,120001,NaN\n", "contagem"),
+        (
+            "uf,MUNIC_RES,MUNIC_MOV,internacoes\nAC,120001,120001,2\n"
+            "AC,120001,120001,3\n",
+            "duplicadas",
+        ),
+    ],
+)
+def test_baixar_brasil_rejeita_checkpoint_invalido_antes_de_pular_uf(
+    tmp_path, monkeypatch, conteudo, mensagem
+):
+    parcial = tmp_path / "parcial.csv"
+    parcial.write_text(conteudo, encoding="utf-8")
+    monkeypatch.setattr(
+        datasus, "baixar_internacoes",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(
+            AssertionError("não deve iniciar downloads com checkpoint inválido")
+        ),
+    )
+    with pytest.raises(ValueError, match=mensagem):
+        datasus.baixar_brasil(2025, [1], parcial=parcial, avisar=lambda _: None)
+
+
+def test_baixar_brasil_resume_uses_only_validated_completed_states(
+    tmp_path, monkeypatch
+):
+    import pandas as pd
+
+    parcial = tmp_path / "parcial.csv"
+    pd.DataFrame({
+        "uf": ["AC"],
+        "MUNIC_RES": ["120001"],
+        "MUNIC_MOV": ["120001"],
+        "internacoes": [7],
+    }).to_csv(parcial, index=False)
+    chamadas = []
+
+    def fake(uf, ano, meses, **kwargs):
+        chamadas.append(uf)
+        return pd.DataFrame({
+            "MUNIC_RES": ["350010"],
+            "MUNIC_MOV": ["350010"],
+            "internacoes": [1],
+        })
+
+    monkeypatch.setattr(datasus, "baixar_internacoes", fake)
+    resultado = datasus.baixar_brasil(
+        2025, [1], parcial=parcial, avisar=lambda _: None, manter_parcial=True
+    )
+    assert "AC" not in chamadas
+    assert len(chamadas) == len(datasus.UFS) - 1
+    assert resultado["internacoes"].sum() == 7 + len(datasus.UFS) - 1
