@@ -4,6 +4,9 @@ from typing import Protocol, runtime_checkable
 
 import pandas as pd
 
+from dataclasses import dataclass
+import math
+
 from .contratos import Fluxo
 
 
@@ -80,7 +83,7 @@ class AdaptadorNacional(Protocol):
     event_unit: str
     code_system: str
 
-    def adaptar(self, tabela, **opcoes) -> tuple[Fluxo, ...]:
+    def adaptar(self, tabela, **opcoes) -> tuple:
         """Converte a estrutura nacional para contratos comuns."""
         ...
 
@@ -97,3 +100,138 @@ class AdaptadorSIH:
         return adaptar_fluxos_sih(
             tabela, ano=ano, territorial_version=territorial_version
         )
+
+
+
+def _codigo_deis(valor, coluna, posicao):
+    """Preserva o código DPA chileno como texto, sem inferir zeros ausentes."""
+    if pd.isna(valor) or isinstance(valor, bool):
+        raise ValueError(f"{coluna} vazio ou inválido na posição {posicao}.")
+    codigo = str(valor).strip()
+    if codigo.endswith(".0") and codigo[:-2].isdigit():
+        codigo = codigo[:-2]
+    if not codigo.isdigit():
+        raise ValueError(f"{coluna} inválido na posição {posicao}: esperado código numérico DEIS/DPA.")
+    return codigo
+
+
+def _texto_deis(linha, coluna):
+    if coluna not in linha.index or pd.isna(linha[coluna]):
+        return None
+    valor = str(linha[coluna]).strip()
+    return valor or None
+
+
+@dataclass(frozen=True)
+class EgresoHospitalario:
+    """Registro de egreso DEIS identificado pela comuna de residência.
+
+    Não contém comuna de atendimento: não representa um fluxo origem-destino.
+    Uma linha corresponde a um egreso hospitalario, não a uma pessoa única.
+    """
+    country_code: str
+    residence_commune_id: str
+    year: int
+    source: str = "DEIS/MINSAL"
+    residence_region_id: str | None = None
+    diagnosis_primary: str | None = None
+    diagnosis_secondary: str | None = None
+    sex: str | None = None
+    age_years: int | None = None
+
+    def __post_init__(self):
+        if self.country_code != "CL":
+            raise ValueError("EgresoHospitalario DEIS exige country_code='CL'.")
+        object.__setattr__(
+            self, "residence_commune_id",
+            _codigo_deis(self.residence_commune_id, "COMUNA_RESIDENCIA", 0),
+        )
+        if self.residence_region_id is not None:
+            object.__setattr__(
+                self, "residence_region_id",
+                _codigo_deis(self.residence_region_id, "REGION_RESIDENCIA", 0),
+            )
+        if isinstance(self.year, bool) or not isinstance(self.year, int) or not 1 <= self.year <= 9999:
+            raise ValueError("year deve ser um inteiro válido.")
+        if self.age_years is not None and (
+            isinstance(self.age_years, bool) or not isinstance(self.age_years, int)
+            or self.age_years < 0
+        ):
+            raise ValueError("age_years deve ser inteiro não negativo ou None.")
+
+    @property
+    def event_unit(self):
+        return "egreso_hospitalario"
+
+    @property
+    def territory_code_system(self):
+        return "DPA-CHL"
+
+
+class AdaptadorDEISEgresos:
+    """Adapta microdados abertos de egresos do DEIS para registros comuns.
+
+    Colunas documentadas pelo DEIS: COMUNA_RESIDENCIA, REGION_RESIDENCIA,
+    AÑO_EGRESO, DIAG1, DIAG2, SEXO e EDAD_AÑOS. A comuna de atendimento não
+    integra esse contrato; portanto, o adaptador não fabrica Fluxo.
+    """
+    country_code = "CL"
+    source_id = "DEIS-EGRESOS-HOSPITALARIOS"
+    event_unit = "egreso_hospitalario"
+    code_system = "DPA-CHL"
+    source_url = "https://deis.minsal.cl/#datosabiertos"
+
+    def adaptar(self, tabela, *, ano=None):
+        if not isinstance(tabela, pd.DataFrame):
+            raise TypeError("tabela deve ser um pandas.DataFrame.")
+        obrigatorias = {"COMUNA_RESIDENCIA", "AÑO_EGRESO"}
+        faltam = obrigatorias - set(tabela.columns)
+        if faltam:
+            raise ValueError(
+                "Base DEIS sem as colunas obrigatórias: " + ", ".join(sorted(faltam))
+            )
+        if ano is not None and (
+            isinstance(ano, bool) or not isinstance(ano, int) or not 1 <= ano <= 9999
+        ):
+            raise ValueError("ano deve ser um inteiro válido ou None.")
+
+        resultado = []
+        for posicao, (_, linha) in enumerate(tabela.iterrows()):
+            comuna = _codigo_deis(linha["COMUNA_RESIDENCIA"], "COMUNA_RESIDENCIA", posicao)
+            valor_ano = linha["AÑO_EGRESO"]
+            if pd.isna(valor_ano) or isinstance(valor_ano, bool):
+                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.")
+            try:
+                ano_linha = int(valor_ano)
+            except (TypeError, ValueError, OverflowError):
+                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.") from None
+            if ano_linha != valor_ano or not 1 <= ano_linha <= 9999:
+                raise ValueError(f"AÑO_EGRESO inválido na posição {posicao}.")
+            if ano is not None and ano_linha != ano:
+                continue
+
+            idade = None
+            if "EDAD_AÑOS" in tabela.columns and pd.notna(linha["EDAD_AÑOS"]):
+                try:
+                    idade_float = float(linha["EDAD_AÑOS"])
+                except (TypeError, ValueError, OverflowError):
+                    raise ValueError(f"EDAD_AÑOS inválida na posição {posicao}.") from None
+                if not math.isfinite(idade_float) or not idade_float.is_integer() or idade_float < 0:
+                    raise ValueError(f"EDAD_AÑOS inválida na posição {posicao}.")
+                idade = int(idade_float)
+
+            regiao = None
+            if "REGION_RESIDENCIA" in tabela.columns and pd.notna(linha["REGION_RESIDENCIA"]):
+                regiao = _codigo_deis(linha["REGION_RESIDENCIA"], "REGION_RESIDENCIA", posicao)
+
+            resultado.append(EgresoHospitalario(
+                country_code="CL",
+                residence_commune_id=comuna,
+                residence_region_id=regiao,
+                year=ano_linha,
+                diagnosis_primary=_texto_deis(linha, "DIAG1"),
+                diagnosis_secondary=_texto_deis(linha, "DIAG2"),
+                sex=_texto_deis(linha, "SEXO"),
+                age_years=idade,
+            ))
+        return tuple(resultado)
