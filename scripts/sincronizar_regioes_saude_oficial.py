@@ -31,17 +31,6 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def rotulo_regiao(nome: str, uf: str) -> str:
-    """Apresentação legível; a grafia oficial permanece registrada no manifesto."""
-    rotulo = nome.strip().lower().title()
-    conectivos = {"E", "De", "Da", "Do", "Das", "Dos"}
-    partes = rotulo.split()
-    for indice in range(1, len(partes)):
-        if partes[indice] in conectivos:
-            partes[indice] = partes[indice].lower()
-    return " ".join(partes) + f" - {uf}"
-
-
 def carregar_nomes_versionados() -> dict[str, str]:
     documento = json.loads(NOMES_VERSIONADOS.read_text(encoding="utf-8"))
     if documento.get("schema_version") != 1:
@@ -58,6 +47,8 @@ def carregar_nomes_versionados() -> dict[str, str]:
 
 def construir_registros(rows, nomes):
     codigos = [row["cod_municipio"].strip() for row in rows]
+    if "530000" in codigos:
+        raise ValueError("Código 530000 não pode ser incorporado à tabela territorial.")
     if any(not re.fullmatch(r"\d{6}", code) for code in codigos):
         raise ValueError("A fonte oficial contém código municipal fora do padrão de seis dígitos.")
     if len(codigos) != len(set(codigos)):
@@ -65,6 +56,13 @@ def construir_registros(rows, nomes):
     desconhecidos = sorted(set(codigos) - set(nomes))
     if desconhecidos:
         raise ValueError("Municípios sem nome regional versionado: " + ", ".join(desconhecidos))
+    esperados_sem_complemento = set(nomes) - {MUNICIPIO_COMPLEMENTAR}
+    if set(codigos) not in (esperados_sem_complemento, set(nomes)):
+        faltantes = sorted(set(nomes) - set(codigos))
+        raise ValueError(
+            "Composição municipal oficial divergente do arquivo versionado; ausentes: "
+            + ", ".join(faltantes)
+        )
     registros = [{"municipio": code, "regiao": nomes[code], "uf": row["sg_uf"].strip()}
                  for code, row in zip(codigos, rows)]
     presentes = set(codigos)
