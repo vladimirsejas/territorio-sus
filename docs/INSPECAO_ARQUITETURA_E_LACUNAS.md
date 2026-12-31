@@ -1,14 +1,14 @@
 # Inspeção da arquitetura e lacunas — Território-SUS
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit validado:** `50479bfd883e49316da253b500d89670ff9b3c6e`  
+**Commit validado:** `bb9acaf1cc4abe51bf84d20561d1a003e5cc7b3f`  
 **Inspeção:** 31/12/2026
 
 ## Resultado da inspeção
 
 A arquitetura já contém os módulos centrais de análise SIH/SUS, contratos territoriais, adaptadores, proveniência, metadados epidemiológicos, comparabilidade e resultados auditáveis. Não foi identificada justificativa para criar módulos paralelos com as mesmas responsabilidades.
 
-A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **291 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
+A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **292 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
 
 ## Inventário funcional
 
@@ -59,9 +59,9 @@ A lista canônica original com a redação dos 127 requisitos não está dispon�
 
 ## Evidência de CI e verificação de duplicações
 
-A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv`, executou o smoke test do wheel e concluiu `python -m pytest -q` com **291 testes aprovados**.
+A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv`, executou o smoke test do wheel e concluiu `python -m pytest -q` com **292 testes aprovados**.
 
-Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917635522
+Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917991928
 
 A varredura dos 18 arquivos Python da pasta `tests/` encontrou 180 funções de teste declaradas e nenhum nome duplicado. Os 255 casos executados incluem expansões de testes parametrizados. A verificação de nomes não é apresentada como prova absoluta de ausência de redundância semântica; os casos acrescentados foram comparados com os testes preexistentes e não foi identificada duplicação exata que justificasse remover cobertura.
 
