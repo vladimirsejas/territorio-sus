@@ -150,18 +150,18 @@ def _coluna_ano_deis(colunas):
     return candidatas[0]
 
 
-def _texto_deis(linha, coluna):
-    if coluna not in linha.index or pd.isna(linha[coluna]):
+def _texto_deis(valor):
+    if pd.isna(valor):
         return None
-    valor = str(linha[coluna]).strip()
-    return valor or None
+    texto = str(valor).strip()
+    return texto or None
 
 
-def _mes_deis(linha, coluna, posicao):
-    if coluna not in linha.index or pd.isna(linha[coluna]):
+def _mes_deis(valor, coluna, posicao):
+    if pd.isna(valor) or str(valor).strip() in {"", "*"}:
         return None
     try:
-        valor = float(linha[coluna])
+        valor = float(valor)
     except (TypeError, ValueError, OverflowError):
         raise ValueError(f"{coluna} inválido na posição {posicao}.") from None
     if not math.isfinite(valor) or not valor.is_integer() or not 1 <= valor <= 12:
@@ -284,50 +284,58 @@ class AdaptadorDEISEgresos:
             raise ValueError("ano deve ser um inteiro válido ou None.")
 
         resultado = []
-        for posicao, (_, linha) in enumerate(tabela.iterrows()):
-            comuna = _codigo_deis(
-                linha["COMUNA_RESIDENCIA"], "COMUNA_RESIDENCIA", posicao,
-                comprimento=5,
-            )
-            ano_linha = _inteiro_deis(linha[coluna_ano], coluna_ano, posicao)
+        indices = {nome: indice for indice, nome in enumerate(tabela.columns)}
+
+        def obter(linha, coluna):
+            indice = indices.get(coluna)
+            return None if indice is None else linha[indice]
+
+        for posicao, linha in enumerate(tabela.itertuples(index=False, name=None)):
+            ano_linha = _inteiro_deis(obter(linha, coluna_ano), coluna_ano, posicao)
             if ano_linha is not None and not 1 <= ano_linha <= 9999:
                 raise ValueError(f"{coluna_ano} inválido na posição {posicao}.")
             if ano is not None and ano_linha != ano:
                 continue
 
-            idade = None
-            if "EDAD_AÑOS" in tabela.columns:
-                idade = _inteiro_deis(linha["EDAD_AÑOS"], "EDAD_AÑOS", posicao)
-
-            regiao = None
-            if "REGION_RESIDENCIA" in tabela.columns:
-                regiao = _codigo_deis(
-                    linha["REGION_RESIDENCIA"], "REGION_RESIDENCIA", posicao,
+            comuna = _codigo_deis(
+                obter(linha, "COMUNA_RESIDENCIA"), "COMUNA_RESIDENCIA", posicao,
+                comprimento=5,
+            )
+            idade = (
+                _inteiro_deis(obter(linha, "EDAD_AÑOS"), "EDAD_AÑOS", posicao)
+                if "EDAD_AÑOS" in indices else None
+            )
+            regiao = (
+                _codigo_deis(
+                    obter(linha, "REGION_RESIDENCIA"), "REGION_RESIDENCIA", posicao,
                     comprimento=2,
                 )
+                if "REGION_RESIDENCIA" in indices else None
+            )
 
             resultado.append(EgresoHospitalario(
                 country_code="CL",
                 residence_commune_id=comuna,
                 residence_region_id=regiao,
                 year=ano_linha,
-                diagnosis_primary=_texto_deis(linha, "DIAG1"),
-                external_cause_diagnosis=_texto_deis(linha, "DIAG2"),
-                sex=_texto_deis(linha, "SEXO"),
+                diagnosis_primary=_texto_deis(obter(linha, "DIAG1")),
+                external_cause_diagnosis=_texto_deis(obter(linha, "DIAG2")),
+                sex=_texto_deis(obter(linha, "SEXO")),
                 age_years=idade,
-                age_group=_texto_deis(linha, "GRUPO_EDAD"),
-                length_of_stay_days=_inteiro_deis(linha.get("DIAS_ESTADA"), "DIAS_ESTADA", posicao)
-                    if "DIAS_ESTADA" in tabela.columns else None,
-                discharge_condition=_texto_deis(linha, "CONDICION_EGRESO"),
-                main_surgical_intervention=_texto_deis(linha, "GLOSA_INTERV_Q_PPAL"),
-                main_procedure=_texto_deis(linha, "GLOSA_PROCED_PPAL"),
-                residence_commune_name=_texto_deis(linha, "GLOSA_COMUNA_RESIDENCIA"),
-                residence_region_name=_texto_deis(linha, "GLOSA_REGION_RESIDENCIA"),
-                provider_ownership=_texto_deis(linha, "PERTENENCIA_ESTABLECIMIENTO_SALUD"),
-                health_insurance_code=_texto_deis(linha, "PREVISION"),
-                health_insurance_name=_texto_deis(linha, "GLOSA_PREVISION"),
-                origin_country=_texto_deis(linha, "GLOSA_PAIS_ORIGEN"),
-                ethnicity=_texto_deis(linha, "ETNIA"),
-                discharge_month=_mes_deis(linha, "MES_EGRESO", posicao),
+                age_group=_texto_deis(obter(linha, "GRUPO_EDAD")),
+                length_of_stay_days=_inteiro_deis(
+                    obter(linha, "DIAS_ESTADA"), "DIAS_ESTADA", posicao
+                ) if "DIAS_ESTADA" in indices else None,
+                discharge_condition=_texto_deis(obter(linha, "CONDICION_EGRESO")),
+                main_surgical_intervention=_texto_deis(obter(linha, "GLOSA_INTERV_Q_PPAL")),
+                main_procedure=_texto_deis(obter(linha, "GLOSA_PROCED_PPAL")),
+                residence_commune_name=_texto_deis(obter(linha, "GLOSA_COMUNA_RESIDENCIA")),
+                residence_region_name=_texto_deis(obter(linha, "GLOSA_REGION_RESIDENCIA")),
+                provider_ownership=_texto_deis(obter(linha, "PERTENENCIA_ESTABLECIMIENTO_SALUD")),
+                health_insurance_code=_texto_deis(obter(linha, "PREVISION")),
+                health_insurance_name=_texto_deis(obter(linha, "GLOSA_PREVISION")),
+                origin_country=_texto_deis(obter(linha, "GLOSA_PAIS_ORIGEN")),
+                ethnicity=_texto_deis(obter(linha, "ETNIA")),
+                discharge_month=_mes_deis(obter(linha, "MES_EGRESO"), "MES_EGRESO", posicao),
             ))
         return tuple(resultado)
