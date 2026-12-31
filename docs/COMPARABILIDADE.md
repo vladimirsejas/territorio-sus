@@ -41,12 +41,17 @@ Fontes oficiais consultadas:
 
 A base pública por comuna de residência não identifica necessariamente a comuna de atendimento. Por isso, o adaptador **não** implementa `Fluxo` e não inventa uma comuna de serviço. A unidade permanece `egreso_hospitalario`, nunca AIH. A comparação direta com AIH/SIH é bloqueada pela diferença de unidade de evento.
 
-A versão DEIS 2022 é listada no catálogo público como `EGRESOS_2022.zip`. O adaptador é um leitor de esquema documentado e não faz download automático nem presume que todos os anos tenham colunas idênticas. A conferência do esquema anual continua obrigatória.
+A versão DEIS 2022 é listada no catálogo público como `EGRESOS_2022.zip` (https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip). O adaptador é um leitor de esquema documentado e não faz download automático nem presume que todos os anos tenham colunas idênticas. A conferência do esquema anual continua obrigatória.
 
 ## Identidade territorial
 
 A chave contextual de um território é país + sistema de codificação + código original + versão territorial. O código é mantido como texto, preservando zeros à esquerda. O contrato não cria hierarquias, equivalências históricas ou datas administrativas que não tenham sido fornecidas pela fonte.
 
-## Adaptadores concretos\n\n- Brasil: `AdaptadorSIH` transforma tabelas agregadas SIH em `Fluxo`, com unidade AIH.\n- Chile: `AdaptadorDEISEgresos` transforma registros DEIS em `EgresoHospitalario`, com comuna de residência e unidade egreso hospitalario.\n\n## Interface de adaptadores
+## Adaptadores concretos
 
-A interface mínima `AdaptadorNacional` define país, fonte, unidade do evento, sistema de códigos e o método de conversão para `Fluxo`. `AdaptadorSIH` implementa essa interface sem remover nem alterar a função histórica `adaptar_fluxos_sih`. Nenhum adaptador chileno é declarado: a interface é um contrato, não uma afirmação de cobertura nacional.
+- Brasil: `AdaptadorSIH` transforma tabelas agregadas SIH em `Fluxo`, com unidade AIH.
+- Chile: `AdaptadorDEISEgresos` transforma registros DEIS em `EgresoHospitalario`, com comuna de residência e unidade egreso hospitalario.
+
+## Interface de adaptadores
+
+A interface mínima `AdaptadorNacional` define país, fonte, unidade do evento, sistema de códigos e o método de conversão para uma sequência de registros nacionais. `AdaptadorSIH` retorna `Fluxo`; `AdaptadorDEISEgresos` retorna `EgresoHospitalario`. A interface não força unidades ou estruturas nacionais distintas a caberem em um fluxo origem-destino artificial.
