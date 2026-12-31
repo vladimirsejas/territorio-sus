@@ -132,3 +132,26 @@ def test_comparabilidade_trata_dimensao_string_como_um_item():
         "COMPARABLE", "Definições e cobertura equivalentes.", "território"
     )
     assert avaliacao.dimensions_checked == ("território",)
+
+
+
+def test_adaptador_normaliza_codigos_municipais_numericos():
+    tabela = pd.DataFrame(
+        {
+            "MUNIC_RES": [350010.0, 3500205.0],
+            "MUNIC_MOV": [350030.0, 3500405.0],
+            "internacoes": [2, 3],
+        }
+    )
+    fluxos = adaptar_fluxos_sih(tabela, 2025)
+    assert [fluxo.residence_territory_id for fluxo in fluxos] == ["350010", "350020"]
+    assert [fluxo.service_territory_id for fluxo in fluxos] == ["350030", "350040"]
+
+
+@pytest.mark.parametrize("codigo", ["abc", "123", "35001000", None])
+def test_adaptador_rejeita_codigo_municipal_invalido(codigo):
+    tabela = pd.DataFrame(
+        {"MUNIC_RES": [codigo], "MUNIC_MOV": ["350030"], "internacoes": [1]}
+    )
+    with pytest.raises(ValueError, match="MUNIC_RES"):
+        adaptar_fluxos_sih(tabela, 2025)
