@@ -56,9 +56,11 @@ A lista canônica original com a redação dos 127 requisitos não está dispon�
 
 ## Evidência de CI — atualização de 31/12/2026
 
-A CI do commit mais recente desta revisão, `20fcd05a40e61596ad12f4e70972af73c86e8805`, concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Em todos os quatro jobs passaram a instalação do projeto, construção do wheel, verificação da inclusão de `dados/regioes_saude.csv`, smoke test do wheel e execução de `python -m pytest -q`.
+A CI do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv`, executou o smoke test do wheel e concluiu `python -m pytest -q` com 255 testes aprovados.
 
-As execuções dos commits `0f2d221`, `3c844ae`, `1a69d9`, `5efd1e`, `a242a02` e `055f2b3` também foram consultadas e concluíram com sucesso nos quatro ambientes. A evidência refere-se à CI do GitHub Actions; não representa execução local nesta auditoria.
+Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52913786221
+
+A varredura dos 18 arquivos de teste identificou 178 funções de teste declaradas, sem nomes duplicados. Os 255 casos executados incluem expansões de testes parametrizados. A ausência de nomes repetidos não é apresentada como prova absoluta de ausência de redundância semântica.
 
 ## Quarta revisão: qualidade adicional dos contratos e dos testes
 
@@ -68,7 +70,7 @@ Foram acrescentados testes para entradas não textuais, campos vazios, códigos 
 
 No DATASUS, foram acrescentados testes para garantir que `baixar_brasil` rejeita anos inválidos antes de ler um arquivo parcial ou iniciar o processamento dos estados. Também foi testada a semântica histórica de `meses=None` e lista vazia: ambas representam os doze meses.
 
-**Atenção:** esses testes e a validação de metadados só poderão ser declarados aprovados depois da CI dos commits correspondentes a esta quarta revisão.
+**Resultado:** os testes e a validação de metadados foram aprovados na CI do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4`, com 255 testes aprovados nos quatro ambientes.
 
 ## Pendências de encerramento
 
@@ -79,4 +81,4 @@ No DATASUS, foram acrescentados testes para garantir que `baixar_brasil` rejeita
 5. **Validação com dados reais:** a CI testa comportamento de software. A reconciliação atual com extrações oficiais reais exige consulta reproduzível, período, parâmetros e data de obtenção.
 6. **Adaptadores internacionais:** não implementar adaptadores sem arquivo público concreto, esquema, identificadores territoriais, licença e condições de uso verificáveis.
 
-A fundação técnica pode ser considerada candidata a congelamento após a CI desta quarta revisão. Isso não equivale a certificar a proveniência do CSV, recuperar os 127 requisitos ou aprovar metodologias epidemiológicas ainda não definidas.
+A fundação técnica pode ser considerada candidata a congelamento após a CI integralmente aprovada desta quarta revisão. Isso não equivale a certificar a proveniência do CSV, recuperar os 127 requisitos ou aprovar metodologias epidemiológicas ainda não definidas.
