@@ -1,14 +1,14 @@
 # Inspeção da arquitetura e lacunas — Território-SUS
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit validado:** `bb9acaf1cc4abe51bf84d20561d1a003e5cc7b3f`  
+**Commit validado:** `eab137fdd154045c403bfeafe329c1a7ecaa52db` (run 274)  
 **Inspeção:** 31/12/2026
 
 ## Resultado da inspeção
 
 A arquitetura já contém os módulos centrais de análise SIH/SUS, contratos territoriais, adaptadores, proveniência, metadados epidemiológicos, comparabilidade e resultados auditáveis. Não foi identificada justificativa para criar módulos paralelos com as mesmas responsabilidades.
 
-A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **292 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
+A CI do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` concluiu com **297 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV e manifesto territorial, smoke test do wheel e auditoria da fonte oficial.
 
 ## Inventário funcional
 
@@ -63,7 +63,7 @@ O motor de comparabilidade agora explicita transformações obrigatórias para d
 2. **Redistribuição e interpolação:** definir por variável a direção, unidade, denominador, base dos pesos, tratamento de totais e critérios de validação. Não existe regra universal segura para aplicar a qualquer indicador.
 3. **Comparabilidade epidemiológica:** aprovar protocolos por indicador, incluindo numerador, denominador, população, período, unidade do evento, classificação e padronização.
 4. **Outros adaptadores internacionais:** Chile DEIS está implementado para egresos por comuna de residência; ampliar países exige a mesma validação de fonte, esquema, identificadores territoriais, licença e semântica do evento.
-5. **Validação com dados reais:** os testes unitários e a CI demonstram comportamento de software; reconciliação com TabNet/arquivos oficiais é uma validação de dados separada e deve registrar período, consulta e data.
+5. **Validação com dados reais:** DEIS 2022 foi validado contra o ZIP oficial: 1.597.118 linhas percorridas e 2.000 registros reais adaptados em amostra estratificada. A reconciliação do SIH com TabNet e a validação de outros anos/países continuam separadas.
 
 ## Limite desta auditoria
 
@@ -71,11 +71,11 @@ A lista canônica original com a redação dos 127 requisitos não está dispon�
 
 ## Evidência de CI e verificação de duplicações
 
-A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv`, executou o smoke test do wheel e concluiu `python -m pytest -q` com **292 testes aprovados**.
+A CI do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv` e do manifesto, executou o smoke test do wheel e concluiu `python -m pytest -q` com **297 testes aprovados**.
 
-Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917991928
+Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52922176292
 
-A varredura dos 18 arquivos Python da pasta `tests/` encontrou 180 funções de teste declaradas e nenhum nome duplicado. Os 255 casos executados incluem expansões de testes parametrizados. A verificação de nomes não é apresentada como prova absoluta de ausência de redundância semântica; os casos acrescentados foram comparados com os testes preexistentes e não foi identificada duplicação exata que justificasse remover cobertura.
+A varredura anterior dos 18 arquivos Python encontrou 180 funções e nenhum nome duplicado. Nesta revisão foram adicionadas cinco funções DEIS para cenários novos, totalizando 185 funções; a suíte executa 297 casos por causa de parametrizações. A verificação de nomes não prova ausência absoluta de redundância semântica, mas os cinco novos cenários cobrem comportamentos antes não testados.
 
 ## Limites ainda abertos
 
