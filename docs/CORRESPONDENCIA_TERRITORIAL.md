@@ -23,6 +23,20 @@ O contrato não exige que os pesos somem 1, pois essa regra depende da semântic
 
 Um peso baseado em população não deve ser aplicado automaticamente a óbitos, internações, área ou domicílios. O campo `weight_basis` documenta a base declarada, mas não comprova sua adequação científica.
 
+## Prova estrutural com a tabela de regiões de saúde
+
+O exemplo executável `exemplos/correspondencia_regioes_saude.py` utiliza o arquivo `territorio_sus/dados/regioes_saude.csv` já distribuído no pacote. Ele constrói uma relação de agregação de municípios para regiões de saúde, valida os vínculos contra registros `Territorio` e verifica a ida e volta do registro JSON.
+
+Na tabela atualmente empacotada, o teste espera 5.572 códigos municipais, 439 regiões distintas e 5.572 vínculos. Isso demonstra que os contratos conseguem representar e validar a relação de agregação em escala nacional, usando os dados que o pacote já contém.
+
+**Limite importante:** essa prova é estrutural. O arquivo não traz, por si só, metadados suficientes para certificar a fonte documental, a vigência oficial, a versão da malha municipal ou a metodologia de regionalização. Os identificadores de sistema e versão usados no exemplo são rótulos internos da demonstração, não declarações de padrões oficiais. A prova também não redistribui indicadores nem demonstra comparabilidade epidemiológica. Antes de uso científico, a origem e a vigência da tabela devem ser confirmadas em documentação oficial.
+
+Execute:
+
+```bash
+python exemplos/correspondencia_regioes_saude.py
+```
+
 ## Proveniência e limites
 
 Toda correspondência exige identificador, método e fonte. `evidence` pode registrar documento, publicação ou referência técnica que sustenta o mapeamento.
@@ -35,4 +49,4 @@ O contrato apenas registra a relação. Ele não:
 - declara comparabilidade epidemiológica;
 - substitui avaliação da qualidade e da cobertura das fontes.
 
-A validação cruzada dos códigos e do contexto de origem/destino contra registros `Territorio` já está implementada. A próxima etapa será construir um registro versionado de correspondências, com carregamento e consulta reproduzíveis, mantendo a correspondência territorial separada da avaliação epidemiológica.
+A validação cruzada dos códigos e do contexto de origem/destino contra registros `Territorio` está implementada. O próximo passo após esta prova é confirmar a fonte e a vigência da tabela e aplicar a correspondência a um indicador real, com método de agregação apropriado à variável.
