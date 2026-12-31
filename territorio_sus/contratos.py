@@ -17,10 +17,21 @@ def _texto_obrigatorio(nome, valor):
     return valor.strip()
 
 
+def _lista_textos(nome, valores):
+    """Normaliza uma string ou uma sequência de textos sem dividir strings em caracteres."""
+    if isinstance(valores, str):
+        valores = (valores,)
+    try:
+        resultado = tuple(_texto_obrigatorio(nome, item) for item in valores)
+    except TypeError:
+        raise ValueError(f"{nome} deve ser um texto ou uma sequência de textos.") from None
+    return resultado
+
+
 def _pais(valor):
     valor = _texto_obrigatorio("country_code", valor).upper()
     if not re.fullmatch(r"[A-Z]{2}", valor):
-        raise ValueError("country_code deve usar o código ISO 3166-1 alpha-2.")
+        raise ValueError("country_code deve usar duas letras (ISO 3166-1 alpha-2).")
     return valor
 
 
@@ -34,7 +45,7 @@ def _periodo(valor):
 def _data_iso(nome, valor):
     if valor is None:
         return None
-    if not isinstance(valor, str):
+    if not isinstance(valor, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", valor):
         raise ValueError(f"{nome} deve estar no formato AAAA-MM-DD.")
     try:
         date.fromisoformat(valor)
@@ -136,7 +147,7 @@ class Indicador:
                 self, "territorial_version",
                 _texto_obrigatorio("territorial_version", self.territorial_version),
             )
-        object.__setattr__(self, "limitations", tuple(self.limitations))
+        object.__setattr__(self, "limitations", _lista_textos("limitations", self.limitations))
 
 
 @dataclass(frozen=True)
@@ -160,4 +171,7 @@ class AvaliacaoComparabilidade:
         object.__setattr__(
             self, "justification", _texto_obrigatorio("justification", self.justification)
         )
-        object.__setattr__(self, "dimensions_checked", tuple(self.dimensions_checked))
+        object.__setattr__(
+            self, "dimensions_checked",
+            _lista_textos("dimensions_checked", self.dimensions_checked),
+        )
