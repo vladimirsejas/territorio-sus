@@ -43,13 +43,13 @@ A execução histórica do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` con
 
 Nos quatro ambientes, a pipeline instalou o pacote, construiu o wheel, verificou a inclusão do CSV territorial e do manifesto de proveniência, executou o smoke test do wheel e rodou a suíte completa.
 
-A mesma execução histórica baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). A validação DEIS do estado corrigido ainda não foi executada nesta revisão.
+A mesma execução histórica baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). Na revisão atual, a inspeção DEIS 2022 e a adaptação da amostra de 2.000 registros também concluíram com sucesso no workflow CI nº 312.
 
 Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52922176292
 
 ## Verificação de duplicações nos testes
 
-A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem estática resultante é de 195 funções e 311 casos de teste esperados (297 anteriores + 14 novos casos). A nova suíte ainda precisa ser executada para confirmar o total coletado e o resultado; não atribuir PASSOU a esta revisão antes da execução.
+A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem atual é de 195 funções declaradas e **311 casos coletados e aprovados**. A execução do workflow CI nº 312 (commit `d964a04b1a00339383ffc885682d71fc3fef8fba`) confirmou `311 passed` em Ubuntu Python 3.10, Ubuntu Python 3.14, Windows Python 3.10 e Windows Python 3.14.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
 ## Proveniência territorial e comparabilidade nesta revisão
