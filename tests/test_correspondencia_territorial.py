@@ -317,3 +317,28 @@ def test_operacoes_numericas_rejeitam_valores_invalidos(valor):
     )
     with pytest.raises(ValueError):
         agregar_valores({"A": valor}, item)
+
+
+@pytest.mark.parametrize("operation", ["agregar", "redistribuir", "equivalencia"])
+def test_numeric_correspondence_rejects_origin_values_without_links(operation):
+    from territorio_sus import agregar_valores, redistribuir_valores, aplicar_correspondencia
+
+    if operation == "agregar":
+        item = correspondence(
+            relationship=TipoRelacaoTerritorial.AGREGACAO,
+            links=(VinculoTerritorial("A", "X"),),
+        )
+        executar = lambda: agregar_valores({"A": 10, "B": 20}, item)
+    elif operation == "redistribuir":
+        item = correspondence(
+            relationship=TipoRelacaoTerritorial.DESAGREGACAO,
+            method="explicit_weights", weight_basis="documented",
+            links=(VinculoTerritorial("A", "X", 1.0),),
+        )
+        executar = lambda: redistribuir_valores({"A": 10, "B": 20}, item)
+    else:
+        item = correspondence(links=(VinculoTerritorial("A", "X"),))
+        executar = lambda: aplicar_correspondencia({"A": 10, "B": 20}, item)
+
+    with pytest.raises(ValueError, match="sem vínculo territorial"):
+        executar()
