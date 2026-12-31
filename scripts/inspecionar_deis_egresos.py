@@ -10,6 +10,8 @@ import io
 import zipfile
 from urllib.request import Request, urlopen
 
+from openpyxl import load_workbook
+
 URL = "https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip"
 
 
@@ -56,6 +58,20 @@ def main() -> None:
         print("MEMBERS:")
         for item in members:
             print(f"  {item.filename} ({item.file_size} bytes)")
+        dicionarios = [
+            item for item in members if item.filename.lower().endswith(".xlsx")
+        ]
+        for item in dicionarios:
+            workbook = load_workbook(io.BytesIO(archive.read(item)), read_only=True, data_only=True)
+            print(f"DICIONARIO: {item.filename}; sheets={workbook.sheetnames!r}")
+            for sheet in workbook.worksheets:
+                print(f"  SHEET {sheet.title!r}; dimensions={sheet.max_row}x{sheet.max_column}")
+                for row in sheet.iter_rows(min_row=1, max_row=min(sheet.max_row, 8), values_only=True):
+                    values = tuple(value for value in row if value is not None)
+                    if values:
+                        print("   ", repr(values))
+            workbook.close()
+
         tabulares = [
             item for item in members
             if item.filename.lower().endswith((".csv", ".txt"))
