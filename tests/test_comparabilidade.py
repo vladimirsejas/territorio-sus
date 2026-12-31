@@ -97,3 +97,10 @@ def test_different_countries_are_not_comparable():
                                      metadata(country_code="CL", source_id="DEIS-CL"))
     assert result.status is StatusComparabilidade.NAO_COMPARAVEL
     assert "DIFERENCA_COUNTRY_CODE" in result.reason_codes
+
+
+@pytest.mark.parametrize("field", ["inclusion_criteria", "exclusion_criteria"])
+def test_different_eligibility_criteria_require_restrictions(field):
+    result = avaliar_comparabilidade(metadata(), metadata(**{field: "different criteria"}))
+    assert result.status is StatusComparabilidade.COM_RESTRICOES
+    assert "DIFERENCA_" + field.upper() in result.reason_codes
