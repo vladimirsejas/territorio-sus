@@ -7,6 +7,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+from collections import Counter
 import zipfile
 from urllib.request import Request, urlopen
 
@@ -51,6 +52,7 @@ def inspecionar_csv(nome: str, conteudo: bytes) -> None:
     )
     positions = {field: header.index(field) for field in fields if field in header}
     domains = {field: set() for field in positions}
+    frequencies = {field: Counter() for field in positions}
     missing = {field: 0 for field in positions}
     for row in reader:
         rows += 1
@@ -58,8 +60,10 @@ def inspecionar_csv(nome: str, conteudo: bytes) -> None:
             value = row[index].strip() if index < len(row) else ""
             if not value:
                 missing[field] += 1
-            elif len(domains[field]) < 100:
-                domains[field].add(value)
+            else:
+                frequencies[field][value] += 1
+                if len(domains[field]) < 100:
+                    domains[field].add(value)
     print(f"CSV: {nome}")
     print(f"  encoding={encoding!r} delimiter={delimiter!r} rows={rows}")
     print("  columns=" + repr(header))
@@ -67,6 +71,7 @@ def inspecionar_csv(nome: str, conteudo: bytes) -> None:
         if field in domains:
             values = sorted(domains[field])
             print(f"  domain {field}: n={len(values)} missing={missing[field]} values={values!r}")
+            print(f"  frequencies {field}: {frequencies[field].most_common(20)!r}")
 
 
 def main() -> None:
