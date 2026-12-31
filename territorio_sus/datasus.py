@@ -19,6 +19,26 @@ UFS = (
 ).split()
 
 
+def _validar_ano_meses(ano, meses):
+    """Valida ano e meses antes de iniciar qualquer operação de rede."""
+    if isinstance(ano, bool) or not isinstance(ano, int) or ano < 2008:
+        raise ValueError("ano deve ser um inteiro maior ou igual a 2008.")
+    if meses is None:
+        return list(range(1, 13))
+    try:
+        valores = list(meses)
+    except TypeError:
+        raise ValueError("meses deve ser uma sequência de inteiros de 1 a 12.") from None
+    if not valores:
+        return list(range(1, 13))
+    if any(
+        isinstance(mes, bool) or not isinstance(mes, int) or mes < 1 or mes > 12
+        for mes in valores
+    ):
+        raise ValueError("meses deve conter somente inteiros de 1 a 12.")
+    return sorted(set(valores))
+
+
 def nome_do_arquivo(uf, ano, mes):
     return f"RD{uf}{ano % 100:02d}{mes:02d}.dbc"
 
@@ -67,11 +87,7 @@ def baixar_internacoes(uf, ano, meses=None, avisar=print, doencas=None):
     uf = uf.upper()
     if uf not in UFS:
         raise ValueError(f"Estado desconhecido: {uf}. Use a sigla, por exemplo SP.")
-    if ano < 2008:
-        raise ValueError("Só há suporte para os arquivos a partir de 2008.")
-    meses = sorted(set(meses or range(1, 13)))
-    if any(m < 1 or m > 12 for m in meses):
-        raise ValueError("Os meses vão de 1 a 12.")
+    meses = _validar_ano_meses(ano, meses)
 
     faixas = None if doencas is None else ler_filtro(doencas)
     colunas = ["MUNIC_RES", "MUNIC_MOV"] + (["DIAG_PRINC"] if faixas else [])
@@ -103,6 +119,7 @@ def baixar_brasil(ano, meses=None, parcial=None, avisar=print, doencas=None, man
     manter_parcial seja verdadeiro (usado ao baixar vários anos seguidos).
     doencas filtra como em `baixar_internacoes`.
     """
+    meses = _validar_ano_meses(ano, meses)
     parcial = Path(parcial) if parcial else None
     prontos = None
     if parcial and parcial.is_file():
