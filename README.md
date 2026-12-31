@@ -64,6 +64,27 @@ transferidos, e não há ranking de hospitais. Contam só os hospitais do própr
 cadastrado pode não estar em uso; contagens de 1 a 4 não são mostradas. São Paulo baixa algumas
 centenas de megabytes (nada fica guardado).
 
+## Consultar capacidades implementadas
+
+O registro de capacidades informa quais operações estão efetivamente disponíveis
+no pacote. Ele não apresenta países planejados como se já fossem suportados.
+
+```
+py -m territorio_sus capacidades
+py -m territorio_sus capacidades --pais BR
+```
+
+A primeira fundação de contratos comuns também está disponível para uso em
+Python: `Territorio`, `Fluxo`, `Indicador` e
+`AvaliacaoComparabilidade`. Esses contratos preservam identificadores
+territoriais como texto e registram país, período, unidade do evento e
+proveniência. Eles não significam que já existam fontes internacionais
+integradas.
+
+A função `adaptar_fluxos_sih` converte tabelas agregadas do SIH/SUS para o
+contrato comum de fluxo. A unidade registrada é AIH; portanto, não se deve
+interpretar a contagem como pessoas únicas.
+
 ## Como instalar (Windows)
 
 1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Na
