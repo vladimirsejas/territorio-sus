@@ -236,6 +236,16 @@ def _validar_valores(valores, nome):
     return resultado
 
 
+def _validar_origens_cobertas(valores, correspondencia):
+    """Impede descarte silencioso de valores sem vínculo territorial."""
+    vinculadas = {link.source_territory_id for link in correspondencia.links}
+    sem_vinculo = sorted(set(valores) - vinculadas)
+    if sem_vinculo:
+        raise ValueError(
+            "Valores de origem sem vínculo territorial: " + ", ".join(sem_vinculo) + "."
+        )
+
+
 def agregar_valores(valores_origem, correspondencia):
     """Soma valores de unidades de origem em cada unidade de destino.
 
@@ -248,6 +258,7 @@ def agregar_valores(valores_origem, correspondencia):
     if correspondencia.relationship is not TipoRelacaoTerritorial.AGREGACAO:
         raise ValueError("agregar_valores exige relação AGREGACAO.")
     valores = _validar_valores(valores_origem, "valores_origem")
+    _validar_origens_cobertas(valores, correspondencia)
     resultado = {}
     fontes_vistas = set()
     for link in correspondencia.links:
@@ -287,6 +298,7 @@ def redistribuir_valores(valores_origem, correspondencia, *, tolerancia=1e-9):
         raise ValueError("tolerancia deve ser finita e maior ou igual a zero.")
 
     valores = _validar_valores(valores_origem, "valores_origem")
+    _validar_origens_cobertas(valores, correspondencia)
     pesos_por_origem = {}
     for link in correspondencia.links:
         if link.weight is None:
@@ -326,6 +338,7 @@ def aplicar_correspondencia(valores_origem, correspondencia):
         return redistribuir_valores(valores_origem, correspondencia)
     if correspondencia.relationship is TipoRelacaoTerritorial.EQUIVALENCIA:
         valores = _validar_valores(valores_origem, "valores_origem")
+        _validar_origens_cobertas(valores, correspondencia)
         resultado = {}
         for link in correspondencia.links:
             if link.source_territory_id not in valores:
