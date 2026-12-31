@@ -105,9 +105,15 @@ def test_different_countries_require_explicit_contextual_review():
 def test_cross_country_comparison_can_be_authorized_with_documented_justification():
     result = avaliar_comparabilidade(metadata(country_code="BR"),
                                      metadata(country_code="CL", source_id="DEIS-CL"))
+    with pytest.raises(ComparacaoBloqueada, match="revisao_contexto_nacional"):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True,
+            justificativa="Definições nacionais revisadas e equivalência operacional documentada.",
+        )
     exigir_comparabilidade(
         result, permitir_restricoes=True,
         justificativa="Definições nacionais revisadas e equivalência operacional documentada.",
+        transformacoes_aplicadas=("revisao_contexto_nacional",),
     )
 
 
