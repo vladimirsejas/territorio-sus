@@ -103,6 +103,7 @@ def baixar_fonte() -> bytes:
 
 
 def main() -> None:
+    nomes = carregar_nomes_versionados()
     archive_bytes = baixar_fonte()
     with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
         arquivos = [name for name in archive.namelist() if name.lower().endswith(".csv")]
@@ -144,18 +145,13 @@ def main() -> None:
     if any(not row["regiao_de_saude"].strip() for row in rows):
         raise ValueError("A fonte oficial contém região sem nome.")
 
+    registros, excecoes = construir_registros(rows, nomes)
     output = io.StringIO(newline="")
     writer = csv.DictWriter(
         output, fieldnames=("municipio", "regiao", "uf"), lineterminator="\n"
     )
     writer.writeheader()
-    for row in sorted(rows, key=lambda item: item["cod_municipio"].strip()):
-        uf = row["sg_uf"].strip()
-        writer.writerow({
-            "municipio": row["cod_municipio"].strip(),
-            "regiao": rotulo_regiao(row["regiao_de_saude"], uf),
-            "uf": uf,
-        })
+    writer.writerows(registros)
     output_bytes = output.getvalue().encode("utf-8")
     CSV_DESTINO.write_bytes(output_bytes)
 
@@ -177,7 +173,6 @@ def main() -> None:
         "resource_id": RESOURCE_ID,
         "resource_url": RESOURCE_URL,
         "download_url": URL,
-        "resource_last_updated": ATUALIZACAO_RECURSO,
         "retrieved_at": retrieved_at,
         "source_archive": {
             "filename": "macroregiao_de_saude_csv.zip",
@@ -194,35 +189,49 @@ def main() -> None:
         "packaged_csv": {
             "filename": "regioes_saude.csv",
             "sha256": sha256(output_bytes),
-            "rows": len(rows),
-            "municipalities": len(codigos),
-            "states": len(ufs),
-            "health_regions": len(regioes),
+            "rows": len(registros),
+            "municipalities": len(registros),
+            "states": len({item["uf"] for item in registros}),
+            "health_regions": len({item["regiao"] for item in registros}),
             "columns": ["municipio", "regiao", "uf"],
         },
+        "canonical_region_names": {
+            "filename": NOMES_VERSIONADOS.name,
+            "sha256": sha256(NOMES_VERSIONADOS.read_bytes()),
+            "source": json.loads(NOMES_VERSIONADOS.read_text(encoding="utf-8"))["source"],
+        },
+        "exceptions": excecoes,
         "transformation": {
-            "municipio": "cod_municipio",
-            "uf": "sg_uf",
-            "regiao": "regiao_de_saude + ' - ' + sg_uf; apresentação em title case com conectivos minúsculos",
+            "municipio": "cod_municipio; complemento explícito 510183 quando ausente na fonte",
+            "uf": "sg_uf; MT para o complemento 510183",
+            "regiao": "nome canônico versionado por código municipal, recuperado da tabela main",
             "sort": "ordem crescente de cod_municipio",
         },
         "limitations": [
-            "A tabela representa a composição publicada no recurso oficial na data de download.",
-            "Não atribuir vigência histórica fora do que a fonte oficial documenta.",
+            "A extração oficial é a fonte primária dos municípios e da composição das regiões.",
+            "Os nomes das regiões são preservados da tabela versionada da branch main.",
+            "510183 (Boa Esperança do Norte, MT) é complemento explícito proveniente da tabela main, não da fonte do Ministério da Saúde.",
+            "530000 não é incluído.",
+            "Não atribuir vigência histórica fora do que as fontes documentam.",
             "A população IBGE 2022 e os códigos de macrorregião não são incluídos no CSV simplificado.",
         ],
     }
+    if manifesto_anterior.get("source_archive", {}).get("sha256") == source_archive_hash:
+        if "resource_last_updated" in manifesto_anterior:
+            manifesto["resource_last_updated"] = manifesto_anterior["resource_last_updated"]
     MANIFESTO.write_text(
         json.dumps(manifesto, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     print(
-        f"FONTE OFICIAL VALIDADA: {len(codigos)} municípios, "
-        f"{len(ufs)} UFs, {len(regioes)} regiões."
+        f"FONTE VALIDADA: {len(registros)} municípios, "
+        f"{len({item['uf'] for item in registros})} UFs, "
+        f"{len({item['regiao'] for item in registros})} regiões."
     )
     print("SHA256 ZIP:", manifesto["source_archive"]["sha256"])
     print("SHA256 CSV FONTE:", manifesto["source_csv"]["sha256"])
     print("SHA256 CSV EMPACOTADO:", manifesto["packaged_csv"]["sha256"])
+    print("EXCEÇÕES:", len(excecoes))
     print("ARQUIVOS GERADOS:", CSV_DESTINO, MANIFESTO)
 
 
