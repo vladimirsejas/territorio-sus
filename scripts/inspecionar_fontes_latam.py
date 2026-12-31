@@ -66,8 +66,10 @@ def equador():
     if not metadata.get("success"): raise RuntimeError("CKAN Ecuador package_show falhou.")
     package=metadata["result"]
     license_id=package.get("license_id")
-    if not license_id or "attribution" not in str(license_id).lower():
-        raise RuntimeError(f"Licença de atribuição não confirmada: {license_id!r}")
+    license_title=package.get("license_title")
+    license_text=f"{license_id or ''} {license_title or ''}".lower()
+    if not license_id or not ("cc-by" in license_text or "attribution" in license_text):
+        raise RuntimeError(f"Licença de atribuição não confirmada: {license_id!r} / {license_title!r}")
     resources=package.get("resources",[])
     csv_r=next((r for r in resources if r.get("format","").upper()=="CSV" and "Egresos_Hospitalarios_2024" in r.get("name","")),None)
     dict_r=next((r for r in resources if r.get("format","").upper() in {"ODS","XLSX"} and "DD_2024" in r.get("name","")),None)
