@@ -24,6 +24,7 @@ def test_real_health_region_table_builds_and_validates_correspondence():
 
 def test_packaged_health_regions_preserve_main_names_and_explicit_exception():
     import csv
+    import hashlib
     import json
 
     root = Path(__file__).resolve().parents[1]
@@ -31,7 +32,12 @@ def test_packaged_health_regions_preserve_main_names_and_explicit_exception():
     names_path = root / "territorio_sus" / "dados" / "regioes_saude_nomes.json"
     with csv_path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    names = json.loads(names_path.read_text(encoding="utf-8"))["regions_by_municipality"]
+    names_document = json.loads(names_path.read_text(encoding="utf-8"))
+    names = names_document["regions_by_municipality"]
+    manifest = json.loads(
+        (root / "territorio_sus" / "dados" / "regioes_saude.proveniencia.json").read_text(encoding="utf-8")
+    )
+    assert hashlib.sha256(names_path.read_bytes()).hexdigest() == manifest["canonical_region_names"]["sha256"]
     by_code = {row["municipio"]: row for row in rows}
 
     assert len(rows) == 5571
