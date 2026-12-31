@@ -82,13 +82,14 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
         )
         required = []
         for field in fields:
-            if field == "COUNTRY_CODE":
+            normalized = field.lower()
+            if normalized == "country_code":
                 required.append("revisao_contexto_nacional")
-            elif field == "TERRITORIAL_VERSION":
+            elif normalized == "territorial_version":
                 required.append("harmonizacao_territorial")
-            elif field == "AGE_STANDARDIZATION":
+            elif normalized == "age_standardization":
                 required.append("padronizacao_etaria")
-            elif field == "RATE_TYPE":
+            elif normalized == "rate_type":
                 required.append("harmonizacao_tipo_taxa")
         return Avaliacao(
             StatusComparabilidade.COM_RESTRICOES, reasons,
