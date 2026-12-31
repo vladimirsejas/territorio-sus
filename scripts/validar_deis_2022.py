@@ -150,9 +150,7 @@ def main() -> None:
         raise AssertionError("Sistema territorial incorreto.")
     valores_diag2 = amostra["DIAG2"].tolist()
     if any(
-        registro.external_cause_diagnosis != (
-            valor.strip() if valor.strip() not in {"", "*"} else None
-        )
+        registro.external_cause_diagnosis != _texto_deis(valor)
         for registro, valor in zip(registros, valores_diag2)
     ):
         raise AssertionError("DIAG2 não foi preservado sem alteração no campo de causa externa.")
