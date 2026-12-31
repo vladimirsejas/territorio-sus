@@ -9,6 +9,7 @@ jobs:
   pytest:
     runs-on: ${{ matrix.sistema }}
     strategy:
+      fail-fast: false
       matrix:
         sistema: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.14"]
