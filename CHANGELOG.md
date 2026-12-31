@@ -2,6 +2,12 @@
 
 ## Não publicado
 
+- Tabela territorial reconciliada com 5.571 municípios: complemento explícito de Boa Esperança do Norte (510183, MT) proveniente da tabela da branch main; código 530000 excluído; nomes regionais recuperados sem alteração de acentos e numerais romanos a partir de arquivo versionado.
+- Motor de correspondência numérica rejeita valores de origem sem vínculo em agregação, redistribuição e equivalência.
+- Resultados de comparação validam períodos e referências dos indicadores contra os metadados/avaliação; harmonização territorial exige consumir fonte de indicador comparado.
+- Diferenças em método e critérios de inclusão/exclusão exigem transformação metodológica registrada; sentinela textual `*` do DEIS é normalizada para `None`.
+- Workflow identifica corretamente a amostra de 2.000 registros DEIS e mantém a inspeção DEIS ativa em pushes na main.
+
 - Contratos iniciais de correspondência territorial entre versões, com validação contra registros territoriais e testes de equivalência, agregação, desagregação e pesos declarados.
 - Registro imutável de correspondências com IDs únicos, consulta exata e serialização JSON determinística com versão de esquema explícita.
 
