@@ -234,3 +234,32 @@ def test_deis_adapter_year_filter_excludes_records_without_observed_year():
     assert len(rows) == 1
     assert rows[0].year == 2022
 
+
+def test_deis_adapter_converts_textual_asterisk_sentinels_to_none():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101"],
+        "ANO_EGRESO": ["2022"],
+        "DIAG1": ["*"],
+        "DIAG2": ["*"],
+        "SEXO": ["*"],
+        "GRUPO_EDAD": ["*"],
+        "GLOSA_COMUNA_RESIDENCIA": ["*"],
+        "GLOSA_REGION_RESIDENCIA": ["*"],
+        "PERTENENCIA_ESTABLECIMIENTO_SALUD": ["*"],
+        "PREVISION": ["*"],
+        "GLOSA_PREVISION": ["*"],
+        "GLOSA_PAIS_ORIGEN": ["*"],
+        "ETNIA": ["*"],
+        "CONDICION_EGRESO": ["*"],
+        "GLOSA_INTERV_Q_PPAL": ["*"],
+        "GLOSA_PROCED_PPAL": ["*"],
+    })
+    row = AdaptadorDEISEgresos().adaptar(table)[0]
+    for field in (
+        "diagnosis_primary", "external_cause_diagnosis", "sex", "age_group",
+        "residence_commune_name", "residence_region_name", "provider_ownership",
+        "health_insurance_code", "health_insurance_name", "origin_country",
+        "ethnicity", "discharge_condition", "main_surgical_intervention",
+        "main_procedure",
+    ):
+        assert getattr(row, field) is None
