@@ -90,6 +90,31 @@ class Territorio:
             raise ValueError("valid_from não pode ser posterior a valid_to.")
 
 
+def validar_hierarquia(territorios):
+    """Valida referências parent dentro do mesmo país e versão, sem inferir geografia."""
+    itens = tuple(territorios)
+    indice = {item.identity_key: item for item in itens}
+    if len(indice) != len(itens):
+        raise ValueError("Há identidades territoriais duplicadas.")
+    por_codigo = {}
+    for item in itens:
+        chave = (item.country_code, item.code_system, item.territory_id, item.territorial_version)
+        por_codigo[chave] = item
+    for item in itens:
+        if item.parent_territory_id is None:
+            continue
+        parent_key = (item.country_code, item.code_system, item.parent_territory_id,
+                      item.territorial_version)
+        if parent_key not in por_codigo:
+            raise ValueError(
+                f"Território pai {item.parent_territory_id!r} não encontrado "
+                "no mesmo país, sistema de códigos e versão."
+            )
+        if item.parent_territory_id == item.territory_id:
+            raise ValueError("Um território não pode ser pai de si próprio.")
+    return itens
+
+
 @dataclass(frozen=True)
 class Fluxo:
     """Contagem de eventos entre territórios, sem presumir pessoas únicas."""
