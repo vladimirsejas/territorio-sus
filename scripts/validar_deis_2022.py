@@ -136,8 +136,12 @@ def main() -> None:
         raise AssertionError("Unidade do evento incorreta.")
     if any(registro.territory_code_system != "DPA-CHL" for registro in registros):
         raise AssertionError("Sistema territorial incorreto.")
-    if not all(registro.external_cause_diagnosis is not None for registro in conhecidos):
-        raise AssertionError("DIAG2 não foi preservado como causa externa.")
+    valores_diag2 = amostra["DIAG2"].tolist()
+    if any(
+        registro.external_cause_diagnosis != (valor.strip() or None)
+        for registro, valor in zip(registros, valores_diag2)
+    ):
+        raise AssertionError("DIAG2 não foi preservado sem alteração no campo de causa externa.")
 
     print("DEIS 2022 VALIDADO COM DADOS REAIS")
     print("ZIP SHA-256:", sha256)
