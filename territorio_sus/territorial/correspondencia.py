@@ -218,3 +218,121 @@ def validar_correspondencia(correspondencia, territorios_origem, territorios_des
         raise ValueError("Referências territoriais não encontradas (" + "; ".join(partes) + ").")
 
     return correspondencia
+
+
+def _validar_valores(valores, nome):
+    if not hasattr(valores, "items"):
+        raise TypeError(f"{nome} deve ser um mapeamento de código para valor numérico.")
+    resultado = {}
+    for codigo, valor in valores.items():
+        codigo = _texto(f"{nome}: código territorial", codigo)
+        if codigo in resultado:
+            raise ValueError(f"Código territorial duplicado em {nome}: {codigo}.")
+        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+            raise ValueError(f"Valor de {codigo} deve ser numérico.")
+        if not math.isfinite(valor):
+            raise ValueError(f"Valor de {codigo} deve ser finito.")
+        resultado[codigo] = float(valor)
+    return resultado
+
+
+def agregar_valores(valores_origem, correspondencia):
+    """Soma valores de unidades de origem em cada unidade de destino.
+
+    Cada unidade de origem deve aparecer uma única vez. A função é apropriada
+    para quantidades aditivas (por exemplo, contagens), não para taxas,
+    proporções ou médias sem seus denominadores/componentes.
+    """
+    if not isinstance(correspondencia, CorrespondenciaTerritorial):
+        raise TypeError("correspondencia deve ser CorrespondenciaTerritorial.")
+    if correspondencia.relationship is not TipoRelacaoTerritorial.AGREGACAO:
+        raise ValueError("agregar_valores exige relação AGREGACAO.")
+    valores = _validar_valores(valores_origem, "valores_origem")
+    resultado = {}
+    fontes_vistas = set()
+    for link in correspondencia.links:
+        fonte = link.source_territory_id
+        if fonte in fontes_vistas:
+            raise ValueError(
+                "AGREGACAO exige no máximo um destino por unidade de origem; "
+                f"origem repetida: {fonte}."
+            )
+        fontes_vistas.add(fonte)
+        if fonte not in valores:
+            raise ValueError(f"Valor ausente para território de origem: {fonte}.")
+        if link.weight is not None:
+            raise ValueError("AGREGACAO por soma não aceita pesos.")
+        destino = link.target_territory_id
+        resultado[destino] = resultado.get(destino, 0.0) + valores[fonte]
+    return resultado
+
+
+def redistribuir_valores(valores_origem, correspondencia, *, tolerancia=1e-9):
+    """Redistribui valores por pesos explícitos, preservando cada total de origem.
+
+    Os pesos devem somar 1 para cada território de origem. A função executa
+    somente a mecânica matemática declarada; não escolhe nem valida a
+    adequação científica da base dos pesos para a variável analisada.
+    """
+    if not isinstance(correspondencia, CorrespondenciaTerritorial):
+        raise TypeError("correspondencia deve ser CorrespondenciaTerritorial.")
+    if correspondencia.relationship not in (
+        TipoRelacaoTerritorial.DESAGREGACAO,
+        TipoRelacaoTerritorial.INTERPOLACAO,
+    ):
+        raise ValueError("redistribuir_valores exige DESAGREGACAO ou INTERPOLACAO.")
+    if isinstance(tolerancia, bool) or not isinstance(tolerancia, (int, float)):
+        raise ValueError("tolerancia deve ser numérica.")
+    if not math.isfinite(tolerancia) or tolerancia < 0:
+        raise ValueError("tolerancia deve ser finita e maior ou igual a zero.")
+
+    valores = _validar_valores(valores_origem, "valores_origem")
+    pesos_por_origem = {}
+    for link in correspondencia.links:
+        if link.weight is None:
+            raise ValueError("Redistribuição exige peso explícito em todos os vínculos.")
+        pesos_por_origem.setdefault(link.source_territory_id, []).append(link)
+
+    resultado = {}
+    for fonte, links in pesos_por_origem.items():
+        if fonte not in valores:
+            raise ValueError(f"Valor ausente para território de origem: {fonte}.")
+        soma_pesos = math.fsum(link.weight for link in links)
+        if not math.isclose(soma_pesos, 1.0, rel_tol=0.0, abs_tol=tolerancia):
+            raise ValueError(
+                f"Pesos da origem {fonte} devem somar 1; soma encontrada: {soma_pesos}."
+            )
+        for link in links:
+            destino = link.target_territory_id
+            parcela = valores[fonte] * link.weight
+            resultado[destino] = resultado.get(destino, 0.0) + parcela
+    return resultado
+
+
+def aplicar_correspondencia(valores_origem, correspondencia):
+    """Aplica a operação numérica compatível com o tipo de correspondência.
+
+    Equivalência transfere valores um-para-um; agregação soma quantidades;
+    desagregação e interpolação aplicam pesos explícitos que preservam totais.
+    """
+    if not isinstance(correspondencia, CorrespondenciaTerritorial):
+        raise TypeError("correspondencia deve ser CorrespondenciaTerritorial.")
+    if correspondencia.relationship is TipoRelacaoTerritorial.AGREGACAO:
+        return agregar_valores(valores_origem, correspondencia)
+    if correspondencia.relationship in (
+        TipoRelacaoTerritorial.DESAGREGACAO,
+        TipoRelacaoTerritorial.INTERPOLACAO,
+    ):
+        return redistribuir_valores(valores_origem, correspondencia)
+    if correspondencia.relationship is TipoRelacaoTerritorial.EQUIVALENCIA:
+        valores = _validar_valores(valores_origem, "valores_origem")
+        resultado = {}
+        for link in correspondencia.links:
+            if link.source_territory_id not in valores:
+                raise ValueError(
+                    "Valor ausente para território de origem: "
+                    f"{link.source_territory_id}."
+                )
+            resultado[link.target_territory_id] = valores[link.source_territory_id]
+        return resultado
+    raise ValueError("Tipo de correspondência não suportado.")
