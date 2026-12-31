@@ -35,4 +35,4 @@ O contrato apenas registra a relação. Ele não:
 - declara comparabilidade epidemiológica;
 - substitui avaliação da qualidade e da cobertura das fontes.
 
-A próxima etapa será construir o registro e a validação cruzada das referências com objetos `Territorio`, mantendo a correspondência territorial separada da avaliação epidemiológica.
+A validação cruzada dos códigos e do contexto de origem/destino contra registros `Territorio` já está implementada. A próxima etapa será construir um registro versionado de correspondências, com carregamento e consulta reproduzíveis, mantendo a correspondência territorial separada da avaliação epidemiológica.
