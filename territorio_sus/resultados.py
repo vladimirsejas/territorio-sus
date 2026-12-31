@@ -1,11 +1,12 @@
 """Registro e integração de resultados, comparabilidade e proveniência."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
+from collections.abc import Mapping
 import json
 
 from .comparabilidade import avaliar_comparabilidade, exigir_comparabilidade
 from .metadados import MetadadosIndicador
-from .proveniencia import FonteDados, Transformacao
+from .proveniencia import FonteDados, Transformacao, _freeze_json, _thaw_json
 
 
 @dataclass(frozen=True)
@@ -23,23 +24,45 @@ class ResultadoComparacao:
 
     def __post_init__(self):
         for name in ("comparison_id", "software_version"):
-            value = getattr(self, name)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"{name} deve ser texto não vazio.")
+            object.__setattr__(self, name, _required_text(name, getattr(self, name)))
         for name in ("indicator_refs", "territory_refs", "periods", "source_refs",
                      "transformation_refs", "limitations"):
-            values = tuple(getattr(self, name))
-            if any(not isinstance(x, str) or not x.strip() for x in values):
-                raise ValueError(f"{name} deve conter apenas textos não vazios.")
+            raw = getattr(self, name)
+            if isinstance(raw, str):
+                raise ValueError(f"{name} deve ser uma sequência de textos, não uma string.")
+            try:
+                values = tuple(_required_text(name, item) for item in raw)
+            except TypeError:
+                raise ValueError(f"{name} deve ser uma sequência de textos.") from None
             object.__setattr__(self, name, values)
-        if not isinstance(self.comparability, dict) or not isinstance(self.result, dict):
-            raise ValueError("comparability e result devem ser dicionários.")
+        for name in ("comparability", "result"):
+            value = getattr(self, name)
+            if not isinstance(value, Mapping):
+                raise ValueError(f"{name} deve ser um mapeamento.")
+            object.__setattr__(self, name, _freeze_json(value, name))
 
     def to_dict(self):
-        return asdict(self)
+        return {
+            "comparison_id": self.comparison_id,
+            "indicator_refs": list(self.indicator_refs),
+            "territory_refs": list(self.territory_refs),
+            "periods": list(self.periods),
+            "comparability": _thaw_json(self.comparability),
+            "source_refs": list(self.source_refs),
+            "transformation_refs": list(self.transformation_refs),
+            "software_version": self.software_version,
+            "result": _thaw_json(self.result),
+            "limitations": list(self.limitations),
+        }
 
     def to_json(self):
-        return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, default=str)
+        return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+
+def _required_text(name, value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name} deve ser texto não vazio.")
+    return value.strip()
 
 
 def _validar_cadeia_proveniencia(fontes, transformacoes):
