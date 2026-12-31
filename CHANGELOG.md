@@ -2,6 +2,9 @@
 
 ## Não publicado
 
+- Validação de entradas dos contratos: datas estritas, períodos com ano válido e listas de textos normalizadas.
+- Adaptador SIH e análise regional agora tratam índices duplicados sem cruzar contagens entre linhas.
+- Validação explícita de colunas obrigatórias e do parâmetro mínimo da análise regional.
 - Comando `hospitais UF ANO`: leitos (CNES), internações por região e grupo de doença (SIH) e
   quimioterapia e radioterapia (SIA), num CSV que a ficha do Mosaico SUS lê.
 
