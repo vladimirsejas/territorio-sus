@@ -42,6 +42,31 @@ class ResultadoComparacao:
         return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, default=str)
 
 
+def _validar_cadeia_proveniencia(fontes, transformacoes):
+    """Garante IDs únicos e que cada transformação consuma uma saída já conhecida."""
+    source_ids = [item.source_id for item in fontes]
+    if len(source_ids) != len(set(source_ids)):
+        raise ValueError("Há source_id duplicado no registro de fontes.")
+
+    conhecidos = set(source_ids)
+    transformation_ids = set()
+    output_ids = set()
+    for transform in transformacoes:
+        if transform.transformation_id in transformation_ids:
+            raise ValueError("Há transformation_id duplicado no registro.")
+        if transform.output_id in conhecidos or transform.output_id in output_ids:
+            raise ValueError("Há output_id duplicado ou em conflito com uma fonte/saída.")
+        ausentes = set(transform.input_source_ids) - conhecidos
+        if ausentes:
+            raise ValueError(
+                "Transformação referencia entradas ainda não registradas: "
+                + ", ".join(sorted(ausentes)) + "."
+            )
+        transformation_ids.add(transform.transformation_id)
+        output_ids.add(transform.output_id)
+        conhecidos.add(transform.output_id)
+
+
 def criar_resultado_comparacao(
     *,
     comparison_id: str,
@@ -60,8 +85,9 @@ def criar_resultado_comparacao(
 ) -> ResultadoComparacao:
     """Avalia, autoriza e registra uma comparação com sua trilha de proveniência.
 
-    Fontes declaradas nos metadados devem estar presentes no registro recebido.
-    Restrições só são aceitas com autorização explícita e justificativa textual.
+    Metadados essenciais ausentes bloqueiam a comparação antes da validação das
+    fontes. As transformações devem formar uma cadeia ordenada e rastreável:
+    cada entrada aponta para uma fonte ou saída de transformação anterior.
     """
     if not isinstance(metadados_a, MetadadosIndicador) or not isinstance(metadados_b, MetadadosIndicador):
         raise TypeError("metadados_a e metadados_b devem ser MetadadosIndicador.")
@@ -71,6 +97,14 @@ def criar_resultado_comparacao(
         raise TypeError("fontes deve conter apenas FonteDados.")
     if any(not isinstance(item, Transformacao) for item in transformacoes):
         raise TypeError("transformacoes deve conter apenas Transformacao.")
+
+    avaliacao = avaliar_comparabilidade(metadados_a, metadados_b)
+    exigir_comparabilidade(
+        avaliacao, permitir_restricoes=permitir_restricoes,
+        justificativa=justificativa,
+    )
+
+    _validar_cadeia_proveniencia(fontes, transformacoes)
     source_ids = {item.source_id for item in fontes}
     required_sources = {metadados_a.source_id, metadados_b.source_id}
     if not required_sources.issubset(source_ids):
@@ -81,11 +115,10 @@ def criar_resultado_comparacao(
         if source.country_code != metadata.country_code:
             raise ValueError("O país da fonte deve corresponder ao país dos metadados do indicador.")
 
-    avaliacao = avaliar_comparabilidade(metadados_a, metadados_b)
-    exigir_comparabilidade(
-        avaliacao, permitir_restricoes=permitir_restricoes,
-        justificativa=justificativa,
-    )
+    if isinstance(indicator_refs, str) or isinstance(territory_refs, str) or isinstance(periods, str):
+        raise ValueError("indicator_refs, territory_refs e periods devem ser sequências, não strings.")
+    if isinstance(limitations, str):
+        limitations = (limitations,)
     return ResultadoComparacao(
         comparison_id=comparison_id,
         indicator_refs=tuple(indicator_refs),
