@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 import pandas as pd
 
 from territorio_sus import AdaptadorDEISEgresos
+from territorio_sus.adaptadores import _texto_deis
 
 URL = "https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip"
 SHA256_ESPERADO = "3a7f2d211e2985b1ef85a4ca58c7cad0a7dca48098791432872f61e6b794c450"
