@@ -4,9 +4,22 @@ from .capacidades import Capacidade, listar_capacidades
 from .contratos import AvaliacaoComparabilidade, Fluxo, Indicador, Territorio
 from .adaptadores import adaptar_fluxos_sih
 from .regioes import Resultado, avaliar_regioes, mapa_do_brasil
+from .proveniencia import FonteDados, Transformacao, para_dict, para_json
+from .metadados import MetadadosIndicador
+from .comparabilidade import Avaliacao, StatusComparabilidade, avaliar_comparabilidade
+from .resultados import ResultadoComparacao
 
 __all__ = [
     "AvaliacaoComparabilidade",
+    "Avaliacao",
+    "FonteDados",
+    "MetadadosIndicador",
+    "ResultadoComparacao",
+    "StatusComparabilidade",
+    "Transformacao",
+    "avaliar_comparabilidade",
+    "para_dict",
+    "para_json",
     "Capacidade",
     "Fluxo",
     "Indicador",
