@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class MetadadosIndicador:
+    country_code: str | None
     concept: str | None
     numerator_definition: str | None
     denominator_definition: str | None
@@ -25,7 +26,7 @@ class MetadadosIndicador:
     territorial_version: str | None = None
 
     CAMPOS_ESSENCIAIS = (
-        "concept", "numerator_definition", "denominator_definition", "unit",
+        "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
         "event_unit", "period", "age_group", "population_coverage",
         "geographic_coverage", "classification_system", "classification_version", "source_id", "territorial_version",
     )
