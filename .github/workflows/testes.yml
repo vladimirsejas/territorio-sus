@@ -70,7 +70,7 @@ jobs:
       - name: Adaptar amostra de 2.000 registros do ZIP oficial DEIS 2022
         run: python scripts/validar_deis_2022.py
 
-  validacao-fontes-latam:
+  inspecao-fontes-latam:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
