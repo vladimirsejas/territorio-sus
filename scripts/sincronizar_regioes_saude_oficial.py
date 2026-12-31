@@ -108,6 +108,16 @@ def main() -> None:
     output_bytes = output.getvalue().encode("utf-8")
     CSV_DESTINO.write_bytes(output_bytes)
 
+    source_archive_hash = sha256(archive_bytes)
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    if MANIFESTO.exists():
+        try:
+            anterior = json.loads(MANIFESTO.read_text(encoding="utf-8"))
+            if anterior.get("source_archive", {}).get("sha256") == source_archive_hash:
+                retrieved_at = anterior.get("retrieved_at", retrieved_at)
+        except (OSError, ValueError, TypeError):
+            pass
+
     manifesto = {
         "schema_version": 1,
         "dataset": "Macrorregião e Região de Saúde",
@@ -117,10 +127,10 @@ def main() -> None:
         "resource_url": RESOURCE_URL,
         "download_url": URL,
         "resource_last_updated": ATUALIZACAO_RECURSO,
-        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "retrieved_at": retrieved_at,
         "source_archive": {
             "filename": "macroregiao_de_saude_csv.zip",
-            "sha256": sha256(archive_bytes),
+            "sha256": source_archive_hash,
         },
         "source_csv": {
             "filename": arquivos[0],
