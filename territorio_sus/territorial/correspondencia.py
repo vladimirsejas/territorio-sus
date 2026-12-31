@@ -150,17 +150,3 @@ class CorrespondenciaTerritorial:
                 raise ValueError("Equivalência exige correspondência um-para-um.")
 
         object.__setattr__(self, "links", links)
-
-    @property
-    def source_reference(self):
-        return ReferenciaTerritorial(
-            self.source_country_code, self.source_code_system,
-            "_", self.source_territorial_version,
-        )
-
-    @property
-    def target_reference(self):
-        return ReferenciaTerritorial(
-            self.target_country_code, self.target_code_system,
-            "_", self.target_territorial_version,
-        )
