@@ -129,7 +129,7 @@ class ProvenienciaCorrespondencia:
     """Vínculo explícito entre uma correspondência territorial e sua evidência.
 
     source_id referencia uma FonteDados; transformation_id referencia uma
-    Transformacao que deve consumir essa fonte (diretamente ou por cadeia).
+    Transformacao que deve consumir essa fonte diretamente.
     """
     correspondence_id: str
     source_id: str
