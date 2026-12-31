@@ -9,7 +9,7 @@
 - Cadeia ordenada de proveniência: **IMPLEMENTADO**.
 - Parâmetros de transformação e resultados com estruturas JSON profundamente imutáveis: **IMPLEMENTADO**.
 - Validação de hash SHA-256 opcional para saídas de transformação: **IMPLEMENTADO**.
-- Adaptador hospitalar internacional: **NÃO IMPLEMENTADO**.
+- Adaptador hospitalar internacional: **IMPLEMENTADO PARA CHILE/DEIS**, como leitor de registros por comuna de residência; ingestão integral do ZIP oficial ainda depende de validação do esquema anual.
 - Suporte integral à América Latina: **NÃO IMPLEMENTADO**.
 
 ## Regra de segurança científica
@@ -41,7 +41,7 @@ Fontes oficiais consultadas:
 
 A base pública por comuna de residência não identifica necessariamente a comuna de atendimento. Por isso, o adaptador **não** implementa `Fluxo` e não inventa uma comuna de serviço. A unidade permanece `egreso_hospitalario`, nunca AIH. A comparação direta com AIH/SIH é bloqueada pela diferença de unidade de evento.
 
-A versão DEIS 2022 é listada no catálogo público como `EGRESOS_2022.zip` (https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip). O adaptador é um leitor de esquema documentado e não faz download automático nem presume que todos os anos tenham colunas idênticas. A conferência do esquema anual continua obrigatória.
+A versão DEIS 2022 é listada no catálogo público como `EGRESOS_2022.zip` (https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip). O adaptador recebe um DataFrame já carregado; não faz download automático. Os testes existentes usam DataFrames sintéticos. A inspeção e validação do ZIP real de 2022 são uma etapa separada, necessária antes de declarar ingestão real validada. Não se presume que todos os anos tenham colunas idênticas.
 
 ## Identidade territorial
 
