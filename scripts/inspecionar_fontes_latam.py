@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 
 TEMP = Path(".latam-audit")
 TEMP.mkdir(exist_ok=True)
-ECUADOR_API = "https://www.datosabiertos.gob.ec/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024"
+ECUADOR_APIS = ("https://www.datosabiertos.gob.ec/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024", "https://data.amerigeoss.org/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024")
 MEXICO_DESCRIPTOR = "https://www.dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_Descriptores_Bases_de_Datos_EGRESOS_2023_2025.xlsx?v=2026.06.05"
 MEXICO_DATA = "https://www.dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_egresos_2024.zip?v=2025.05.22"
 MEXICO_CLUES = "https://gobi.salud.gob.mx/gobi/catalogos/catalogosmaestros/ESTABLECIMIENTO_SALUD_202609.xlsx?V=2026.10.27"
@@ -51,7 +51,18 @@ def inspecionar_xlsx(path,label,required):
     if missing: raise RuntimeError(f"{label}: campos ausentes no arquivo oficial: {sorted(missing)}")
 
 def equador():
-    metadata=json.loads(baixar(ECUADOR_API,TEMP/"ecuador.json").read_text(encoding="utf-8"))
+    metadata = None
+    erros = []
+    for endpoint in ECUADOR_APIS:
+        try:
+            metadata = json.loads(baixar(endpoint,TEMP/"ecuador.json").read_text(encoding="utf-8"))
+            if metadata.get("success"):
+                print("ECUADOR METADATA ENDPOINT", endpoint)
+                break
+        except Exception as exc:
+            erros.append(f"{endpoint}: {exc}")
+    if metadata is None or not metadata.get("success"):
+        raise RuntimeError("Não foi possível obter metadados do dataset INEC: " + "; ".join(erros))
     if not metadata.get("success"): raise RuntimeError("CKAN Ecuador package_show falhou.")
     package=metadata["result"]
     license_id=package.get("license_id")
@@ -91,6 +102,29 @@ def mexico():
     print("MEXICO CLUES URL",MEXICO_CLUES)
     print("MEXICO FORMAT",encoding,repr(delimiter),len(columns))
 
+def colombia():
+    endpoint = "https://www.datos.gov.co/api/views/4k9h-8qiu.json"
+    try:
+        metadata = json.loads(baixar(endpoint,TEMP/"colombia_rips_metadata.json").read_text(encoding="utf-8"))
+        columns = metadata.get("columns", [])
+        names = [column.get("fieldName") for column in columns]
+        print("COLOMBIA RIPS TITLE", metadata.get("name"))
+        print("COLOMBIA RIPS LICENSE", metadata.get("licenseId"), metadata.get("license"))
+        print("COLOMBIA RIPS FIELDS", names)
+        sample_url = "https://www.datos.gov.co/resource/4k9h-8qiu.json?$limit=1"
+        sample = json.loads(baixar(sample_url,TEMP/"colombia_rips_sample.json").read_text(encoding="utf-8"))
+        print("COLOMBIA RIPS SAMPLE FIELDS", list(sample[0]) if sample else [])
+    except Exception as exc:
+        print("COLOMBIA RIPS OPEN-DATA SCHEMA NOT CONFIRMED:", repr(exc))
+
+
 if __name__=="__main__":
-    equador()
-    mexico()
+    failures=[]
+    for country, function in (("Ecuador",equador),("Mexico",mexico),("Colombia",colombia)):
+        try:
+            function()
+        except Exception as exc:
+            failures.append(f"{country}: {exc!r}")
+            print(f"{country.upper()} INSPECTION FAILED:",repr(exc))
+    if failures:
+        raise SystemExit("\n".join(failures))
