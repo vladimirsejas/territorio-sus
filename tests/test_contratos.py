@@ -118,3 +118,17 @@ def test_adaptador_funciona_com_indices_duplicados():
     fluxos = adaptar_fluxos_sih(tabela, 2025)
     assert [fluxo.count for fluxo in fluxos] == [7, 4]
     assert [fluxo.residence_territory_id for fluxo in fluxos] == ["350010", "350020"]
+
+
+
+@pytest.mark.parametrize("periodo", ["0000", "0000-01", "2025-00", "2025-13"])
+def test_contrato_rejeita_periodo_invalido(periodo):
+    with pytest.raises(ValueError, match="period"):
+        Fluxo("BR", "a", "b", periodo, "evento", "registro", 1, "fonte")
+
+
+def test_comparabilidade_trata_dimensao_string_como_um_item():
+    avaliacao = AvaliacaoComparabilidade(
+        "COMPARABLE", "Definições e cobertura equivalentes.", "território"
+    )
+    assert avaliacao.dimensions_checked == ("território",)
