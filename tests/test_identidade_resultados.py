@@ -406,3 +406,31 @@ def test_comparison_evaluation_contains_the_two_indicator_references():
         software_version="0.4.0", result={},
     )
     assert result.comparability["indicator_refs"] == ("indicator-left", "indicator-right")
+
+def test_methodological_harmonization_requires_and_accepts_registered_transform():
+    metadata_type = __import__("territorio_sus").MetadadosIndicador
+    a = metadata_type(**_comparison_metadata())
+    b = __import__("dataclasses").replace(a, method="different documented method")
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+
+    with pytest.raises(ComparacaoBloqueada, match="harmonizacao_metodologica"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-method-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("method-a", "method-b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), software_version="0.4.0", result={},
+            permitir_restricoes=True, justificativa="Método revisado.",
+        )
+
+    transform = Transformacao(
+        "method-harmonization", ("source-br",),
+        "harmonizacao_metodologica", {}, "method-harmonized",
+    )
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-method-ok", metadados_a=a, metadados_b=b,
+        indicator_refs=("method-a", "method-b"), territory_refs=("BR:1",),
+        periods=("2022",), fontes=(source,), transformacoes=(transform,),
+        software_version="0.4.0", result={},
+        permitir_restricoes=True, justificativa="Método harmonizado e documentado.",
+    )
+    assert result.comparability["status"] == "COM_RESTRICOES"
+    assert result.transformation_refs == ("method-harmonization",)
