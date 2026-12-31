@@ -121,7 +121,13 @@ def criar_resultado_comparacao(
     if any(not isinstance(item, Transformacao) for item in transformacoes):
         raise TypeError("transformacoes deve conter apenas Transformacao.")
 
-    if isinstance(indicator_refs, str) or len(tuple(indicator_refs)) != 2:
+    if isinstance(indicator_refs, str):
+        raise ValueError("indicator_refs deve ser uma sequência, não uma string.")
+    try:
+        indicator_refs = tuple(indicator_refs)
+    except TypeError:
+        raise ValueError("indicator_refs deve ser uma sequência de dois indicadores.") from None
+    if len(indicator_refs) != 2:
         raise ValueError("indicator_refs deve conter exatamente os dois indicadores comparados.")
     indicator_refs = tuple(_required_text("indicator_refs", item) for item in indicator_refs)
     if indicator_refs[0] == indicator_refs[1]:
