@@ -5,6 +5,9 @@ from .correspondencia import (
     ReferenciaTerritorial,
     TipoRelacaoTerritorial,
     VinculoTerritorial,
+    agregar_valores,
+    aplicar_correspondencia,
+    redistribuir_valores,
     validar_correspondencia,
 )
 from .registro import RegistroCorrespondencias
@@ -15,5 +18,8 @@ __all__ = [
     "RegistroCorrespondencias",
     "TipoRelacaoTerritorial",
     "VinculoTerritorial",
+    "agregar_valores",
+    "aplicar_correspondencia",
+    "redistribuir_valores",
     "validar_correspondencia",
 ]
