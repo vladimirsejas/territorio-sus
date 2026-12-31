@@ -8,7 +8,7 @@ from .proveniencia import FonteDados, Transformacao, para_dict, para_json
 from .metadados import MetadadosIndicador
 from .comparabilidade import (Avaliacao, ComparacaoBloqueada, StatusComparabilidade, avaliar_comparabilidade, exigir_comparabilidade)
 from .resultados import ResultadoComparacao, criar_resultado_comparacao
-from .territorial import (CorrespondenciaTerritorial, ReferenciaTerritorial, TipoRelacaoTerritorial, VinculoTerritorial)
+from .territorial import (CorrespondenciaTerritorial, ReferenciaTerritorial, TipoRelacaoTerritorial, VinculoTerritorial, validar_correspondencia)
 
 __all__ = [
     "AvaliacaoComparabilidade",
@@ -16,6 +16,7 @@ __all__ = [
     "ReferenciaTerritorial",
     "TipoRelacaoTerritorial",
     "VinculoTerritorial",
+    "validar_correspondencia",
     "AdaptadorNacional",
     "AdaptadorSIH",
     "Avaliacao",
