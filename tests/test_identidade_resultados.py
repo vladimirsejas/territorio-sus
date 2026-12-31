@@ -155,10 +155,14 @@ def test_comparison_factory_records_authorized_cross_country_restriction():
 
 
 def test_comparison_factory_blocks_missing_metadata_before_source_lookup():
-    metadata = __import__("territorio_sus").MetadadosIndicador(
+    territorio_sus = __import__("territorio_sus")
+    metadata = territorio_sus.MetadadosIndicador(
         **_comparison_metadata(source=None)
     )
-    with pytest.raises(ComparacaoBloqueada, match="METADADOS_ESSENCIAIS_AUSENTES"):
+    assessment = territorio_sus.avaliar_comparabilidade(metadata, metadata)
+    assert assessment.status is territorio_sus.StatusComparabilidade.NAO_COMPARAVEL
+    assert assessment.reason_codes == ("METADADOS_ESSENCIAIS_AUSENTES",)
+    with pytest.raises(ComparacaoBloqueada, match="NAO_COMPARAVEL.*METADADOS_ESSENCIAIS_AUSENTES"):
         criar_resultado_comparacao(
             comparison_id="cmp-missing", metadados_a=metadata, metadados_b=metadata,
             indicator_refs=("a", "b"), territory_refs=("BR:1",),
