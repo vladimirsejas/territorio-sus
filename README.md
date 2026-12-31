@@ -179,7 +179,9 @@ py -m territorio_sus baixar AC 2025 --meses 1
 ```
 
 **A internet caiu durante o Brasil inteiro?** Rode a mesma linha, na mesma
-pasta. O programa continua a partir do último estado concluído.
+pasta. O programa valida o arquivo parcial e continua a partir dos estados
+concluídos. Se o checkpoint estiver corrompido ou inconsistente, ele interrompe
+a retomada em vez de pular estados silenciosamente.
 
 ## Só uma doença, vários anos, CSV
 
