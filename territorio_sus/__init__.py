@@ -10,7 +10,8 @@ from .comparabilidade import (Avaliacao, ComparacaoBloqueada, StatusComparabilid
 from .resultados import ResultadoComparacao, criar_resultado_comparacao
 from .territorial import (
     CorrespondenciaTerritorial, ReferenciaTerritorial, RegistroCorrespondencias,
-    TipoRelacaoTerritorial, VinculoTerritorial, validar_correspondencia,
+    TipoRelacaoTerritorial, VinculoTerritorial, agregar_valores,
+    aplicar_correspondencia, redistribuir_valores, validar_correspondencia,
 )
 
 __all__ = [
@@ -20,6 +21,9 @@ __all__ = [
     "RegistroCorrespondencias",
     "TipoRelacaoTerritorial",
     "VinculoTerritorial",
+    "agregar_valores",
+    "aplicar_correspondencia",
+    "redistribuir_valores",
     "validar_correspondencia",
     "AdaptadorNacional",
     "AdaptadorSIH",
