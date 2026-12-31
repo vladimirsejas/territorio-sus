@@ -257,7 +257,7 @@ py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
   contar essas pessoas, use `BR`.
 - O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
   estar nos arquivos do ano seguinte.
-- A tabela territorial empacotada contém 5.572 códigos, 27 UFs e 439 rótulos
+- A tabela territorial empacotada contém 5.570 municípios oficiais, 27 UFs e 439 regiões
   regionais. A origem exata e a vigência do arquivo ainda estão em processo de
   certificação; não presuma que ele represente qualquer ano sem conferir a fonte.
   Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
