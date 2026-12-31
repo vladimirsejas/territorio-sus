@@ -80,10 +80,21 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
             if field == "COUNTRY_CODE" else "Verificar equivalência de " + field + "."
             for field in fields
         )
+        required = []
+        for field in fields:
+            if field == "COUNTRY_CODE":
+                required.append("revisao_contexto_nacional")
+            elif field == "TERRITORIAL_VERSION":
+                required.append("harmonizacao_territorial")
+            elif field == "AGE_STANDARDIZATION":
+                required.append("padronizacao_etaria")
+            elif field == "RATE_TYPE":
+                required.append("harmonizacao_tipo_taxa")
         return Avaliacao(
             StatusComparabilidade.COM_RESTRICOES, reasons,
             "Há diferenças contextuais ou metodológicas que exigem revisão antes da comparação.",
-            evaluated, restrictions, indicator_refs=(indicador_a, indicador_b),
+            evaluated, restrictions, tuple(dict.fromkeys(required)),
+            indicator_refs=(indicador_a, indicador_b),
         )
     return Avaliacao(
         StatusComparabilidade.COMPARAVEL, ("METADADOS_COMPATIVEIS",),
@@ -100,6 +111,7 @@ def exigir_comparabilidade(
     avaliacao: Avaliacao,
     permitir_restricoes: bool = False,
     justificativa: str | None = None,
+    transformacoes_aplicadas: tuple[str, ...] = (),
 ) -> None:
     """Autoriza compatibilidade plena ou restrições explicitamente justificadas.
 
@@ -115,6 +127,15 @@ def exigir_comparabilidade(
         and isinstance(justificativa, str)
         and justificativa.strip()
     ):
+        if isinstance(transformacoes_aplicadas, str):
+            raise TypeError("transformacoes_aplicadas deve ser uma sequência de identificadores.")
+        aplicadas = set(transformacoes_aplicadas)
+        faltantes = set(avaliacao.required_transformations) - aplicadas
+        if faltantes:
+            raise ComparacaoBloqueada(
+                "Comparação bloqueada: faltam transformações exigidas: "
+                + ", ".join(sorted(faltantes)) + "."
+            )
         return
     detalhe = (
         " Para aceitar restrições, informe permitir_restricoes=True e uma justificativa."
