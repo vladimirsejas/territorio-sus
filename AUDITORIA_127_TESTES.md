@@ -1,7 +1,7 @@
 # Auditoria dos 127 requisitos — estado verificável
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Último commit com CI integralmente aprovado nesta auditoria:** `197341094c48a4cc44d60c19fdc8adf4033d3503`  
+**Commit mais recente com CI integralmente aprovada:** `a357cec3d4d2f18d3378d881ec1e164a2008bda4`  
 **Data:** 31/12/2026
 
 ## Aviso de integridade
@@ -21,7 +21,7 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 | Correspondência territorial | IMPLEMENTADA PARCIALMENTE | Registro e validação estrutural implementados; redistribuição e interpolação numérica não implementadas. |
 | Registro e serialização JSON | IMPLEMENTADOS E TESTADOS | Esquema versão 1, roundtrip, rejeição de estrutura inválida, chaves duplicadas e constantes não permitidas. |
 | Proveniência | IMPLEMENTADA E TESTADA PARCIALMENTE | Fontes e transformações registradas; hash tem formato validado, mas não é calculado/verificado contra o arquivo. |
-| Metadados epidemiológicos | IMPLEMENTADOS E TESTADOS | Contrato de campos e identificação de ausências; não certifica validade científica dos metadados. |
+| Metadados epidemiológicos | IMPLEMENTADOS E TESTADOS | Campos textuais, códigos de país, normalização e identificação de ausências; não certifica validade científica das definições. |
 | Motor de comparabilidade | IMPLEMENTADO E TESTADO | Regras determinísticas e conservadoras; avaliação científica específica permanece necessária. |
 | Resultados auditáveis | IMPLEMENTADOS E TESTADOS | Encadeamento de fontes/transformações e registro de limitações. |
 | Adaptadores internacionais | NÃO IMPLEMENTADOS | Fonte concreta, esquema, licença e identificadores territoriais reproduzíveis não foram confirmados para o adaptador DEIS/Chile. |
@@ -32,19 +32,26 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 
 ## Evidência de execução
 
-A execução do commit `197341094c48a4cc44d60c19fdc8adf4033d3503` concluiu com:
+A execução do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes:
 
 | Ambiente | Resultado |
 |---|---:|
-| Ubuntu — Python 3.10 | 220 passed |
-| Ubuntu — Python 3.14 | 220 passed |
-| Windows — Python 3.10 | 220 passed |
-| Windows — Python 3.14 | 220 passed |
+| Ubuntu — Python 3.10 | 255 passed |
+| Ubuntu — Python 3.14 | 255 passed |
+| Windows — Python 3.10 | 255 passed |
+| Windows — Python 3.14 | 255 passed |
 
-Em todos os ambientes, a pipeline também instalou o pacote, construiu o wheel, verificou a presença de `territorio_sus/dados/regioes_saude.csv` no artefato e executou `tests/smoke_installed_wheel.py`.
+Nos quatro ambientes, a pipeline também instalou o pacote, construiu o wheel, verificou a presença de `territorio_sus/dados/regioes_saude.csv` no artefato e executou `tests/smoke_installed_wheel.py`.
 
-A alteração posterior de testes para atraso de retry NaN e infinito negativo foi enviada em commit separado e sua CI deve ser consultada antes de ser considerada aprovada.
+Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52913786221
 
+## Verificação de duplicações nos testes
+
+Foi feita varredura dos 18 arquivos Python da pasta `tests/`. Foram encontradas 178 funções de teste declaradas e nenhum nome de função duplicado entre arquivos ou dentro do mesmo arquivo. A contagem de 255 aprovações do pytest é maior porque testes parametrizados executam múltiplos casos.
+
+A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
+
+AUDITORIA_127_TESTES.md continua sendo uma classificação por capacidades verificáveis. Não é uma matriz de 127 aprovações individuais, pois o texto-fonte dos requisitos não foi recuperado.
 ## O que impede a aprovação integral
 
 1. **Texto-fonte dos 127 requisitos:** sem a lista original, não é possível fazer rastreabilidade individual honesta.
