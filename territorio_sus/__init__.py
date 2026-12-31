@@ -1,5 +1,38 @@
-"""territorio-sus: indicadores para avaliar regiões de saúde com dados do SUS."""
+"""territorio-sus: análise territorial de serviços e fluxos de saúde."""
 
+from .capacidades import Capacidade, listar_capacidades
+from .contratos import AvaliacaoComparabilidade, Fluxo, Indicador, Territorio, validar_hierarquia
+from .adaptadores import AdaptadorNacional, AdaptadorSIH, adaptar_fluxos_sih
 from .regioes import Resultado, avaliar_regioes, mapa_do_brasil
+from .proveniencia import FonteDados, Transformacao, para_dict, para_json
+from .metadados import MetadadosIndicador
+from .comparabilidade import (Avaliacao, ComparacaoBloqueada, StatusComparabilidade, avaliar_comparabilidade, exigir_comparabilidade)
+from .resultados import ResultadoComparacao, criar_resultado_comparacao
 
-__all__ = ["Resultado", "avaliar_regioes", "mapa_do_brasil"]
+__all__ = [
+    "AvaliacaoComparabilidade",
+    "AdaptadorNacional",
+    "AdaptadorSIH",
+    "Avaliacao",
+    "ComparacaoBloqueada",
+    "FonteDados",
+    "MetadadosIndicador",
+    "ResultadoComparacao",
+    "criar_resultado_comparacao",
+    "StatusComparabilidade",
+    "Transformacao",
+    "avaliar_comparabilidade",
+    "exigir_comparabilidade",
+    "validar_hierarquia",
+    "para_dict",
+    "para_json",
+    "Capacidade",
+    "Fluxo",
+    "Indicador",
+    "Resultado",
+    "Territorio",
+    "adaptar_fluxos_sih",
+    "avaliar_regioes",
+    "listar_capacidades",
+    "mapa_do_brasil",
+]

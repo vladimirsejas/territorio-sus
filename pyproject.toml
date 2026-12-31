@@ -19,8 +19,8 @@ rapido = ["datasus-dbc"]
 [project.scripts]
 territorio-sus = "territorio_sus.__main__:main"
 
-[tool.setuptools]
-packages = ["territorio_sus"]
+[tool.setuptools.packages.find]
+include = ["territorio_sus*"]
 
 [tool.setuptools.package-data]
 territorio_sus = ["dados/*.csv"]

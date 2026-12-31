@@ -45,6 +45,10 @@ def _codigo(serie):
 
 
 def _ler_mapa(mapa):
+    obrigatorias = {"municipio", "regiao"}
+    faltam = obrigatorias - set(mapa.columns)
+    if faltam:
+        raise ValueError("Mapa sem as colunas: " + ", ".join(sorted(faltam)))
     tabela = pd.DataFrame(
         {"municipio": _codigo(mapa["municipio"]), "regiao": mapa["regiao"]}
     )
@@ -72,8 +76,20 @@ def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
     mapa: DataFrame com as colunas `municipio` e `regiao`.
     minimo: regiões com menos internações de moradores recebem um aviso.
     """
+    if isinstance(minimo, bool) or not isinstance(minimo, int) or minimo < 0:
+        raise ValueError("minimo deve ser um inteiro maior ou igual a zero.")
     regiao_de = _ler_mapa(mapa)
 
+    obrigatorias = {"MUNIC_RES", "MUNIC_MOV"}
+    faltam = obrigatorias - set(internacoes.columns)
+    if faltam:
+        raise ValueError("Tabela de internações sem as colunas: " + ", ".join(sorted(faltam)))
+    if coluna_contagem is not None and coluna_contagem not in internacoes.columns:
+        raise ValueError(f"Coluna de contagem ausente: {coluna_contagem}")
+
+    # A análise é posicional: índices duplicados não podem provocar alinhamento
+    # ambíguo entre residência, atendimento e contagem.
+    internacoes = internacoes.reset_index(drop=True)
     if coluna_contagem is None:
         n = pd.Series(1, index=internacoes.index)
     else:

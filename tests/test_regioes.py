@@ -89,3 +89,40 @@ def test_tabela_vazia():
     r = avaliar_regioes(tabela(), MAPA)
     assert r.resumo["total"] == 0
     assert r.resumo["pct_dentro_geral"] is None
+
+
+
+def test_indices_duplicados_nao_desalinham_residencia_atendimento_e_contagem():
+    dados = pd.DataFrame(
+        {
+            "MUNIC_RES": ["350010", "350020", "350030"],
+            "MUNIC_MOV": ["350010", "350030", "350030"],
+            "qtd": [10, 20, 30],
+        },
+        index=[4, 4, 9],
+    )
+    r = avaliar_regioes(dados, MAPA, coluna_contagem="qtd")
+    a, b = linha(r, "A"), linha(r, "B")
+    assert a.internacoes_residentes == 30
+    assert a.atendidas_dentro == 10
+    assert a.atendidas_fora == 20
+    assert b.internacoes_residentes == 30
+    assert b.atendidas_dentro == 30
+
+
+def test_colunas_obrigatorias_ausentes_geram_erro_claro():
+    with pytest.raises(ValueError, match="MUNIC_MOV"):
+        avaliar_regioes(pd.DataFrame({"MUNIC_RES": ["350010"]}), MAPA)
+
+
+
+@pytest.mark.parametrize("minimo", [-1, 1.5, True])
+def test_minimo_invalido_e_rejeitado(minimo):
+    with pytest.raises(ValueError, match="minimo"):
+        avaliar_regioes(tabela(("350010", "350010")), MAPA, minimo=minimo)
+
+
+def test_mapa_sem_colunas_obrigatorias_gera_erro_claro():
+    mapa = pd.DataFrame({"municipio": ["350010"]})
+    with pytest.raises(ValueError, match="regiao"):
+        avaliar_regioes(tabela(("350010", "350010")), mapa)
