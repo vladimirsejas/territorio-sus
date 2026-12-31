@@ -29,7 +29,7 @@ class Avaliacao:
 
 
 _CAMPOS_IGUAIS = (
-    "concept", "numerator_definition", "denominator_definition", "unit",
+    "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
     "event_unit", "period", "age_group", "population_coverage",
     "geographic_coverage", "classification_system", "classification_version",
     "territorial_version", "method", "age_standardization", "rate_type",
@@ -56,7 +56,7 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
     mismatches = [field for field in _CAMPOS_IGUAIS
                   if getattr(a, field) != getattr(b, field)]
     hard = set(mismatches) & {
-        "concept", "numerator_definition", "denominator_definition", "unit",
+        "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
         "event_unit", "period", "age_group", "population_coverage",
         "geographic_coverage", "classification_system", "classification_version",
     }
