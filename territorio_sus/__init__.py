@@ -1,7 +1,7 @@
 """territorio-sus: análise territorial de serviços e fluxos de saúde."""
 
 from .capacidades import Capacidade, listar_capacidades
-from .contratos import AvaliacaoComparabilidade, Fluxo, Indicador, Territorio
+from .contratos import AvaliacaoComparabilidade, Fluxo, Indicador, Territorio, validar_hierarquia
 from .adaptadores import adaptar_fluxos_sih
 from .regioes import Resultado, avaliar_regioes, mapa_do_brasil
 from .proveniencia import FonteDados, Transformacao, para_dict, para_json
@@ -18,6 +18,7 @@ __all__ = [
     "StatusComparabilidade",
     "Transformacao",
     "avaliar_comparabilidade",
+    "validar_hierarquia",
     "para_dict",
     "para_json",
     "Capacidade",
