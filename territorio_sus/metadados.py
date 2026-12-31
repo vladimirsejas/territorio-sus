@@ -27,7 +27,7 @@ class MetadadosIndicador:
     CAMPOS_ESSENCIAIS = (
         "concept", "numerator_definition", "denominator_definition", "unit",
         "event_unit", "period", "age_group", "population_coverage",
-        "geographic_coverage", "classification_system", "source_id",
+        "geographic_coverage", "classification_system", "classification_version", "source_id", "territorial_version",
     )
 
     def ausentes(self):
