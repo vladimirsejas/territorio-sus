@@ -258,10 +258,12 @@ py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
   contar essas pessoas, use `BR`.
 - O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
   estar nos arquivos do ano seguinte.
-- A tabela territorial empacotada contém 5.570 municípios oficiais, 27 UFs e 439 regiões.
-  Ela foi reconstruída a partir do recurso oficial do Ministério da Saúde e
-  reconciliada por hash. Representa a composição da extração identificada no
-  manifesto, não uma série histórica. Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
+- A tabela territorial empacotada contém 5.571 municípios, 27 UFs e 439 regiões.
+  A extração oficial do Ministério da Saúde fornece 5.570 municípios; Boa
+  Esperança do Norte (510183, MT) é mantido como complemento explícito da tabela
+  versionada da branch main. Os nomes regionais também são recuperados dessa
+  tabela versionada para preservar acentos e grafia. O código 530000 não é
+  incluído. Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
 
 ## Os números conferem?
 
