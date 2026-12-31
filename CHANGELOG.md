@@ -12,7 +12,9 @@
 - Metadados epidemiológicos explícitos e motor determinístico conservador de comparabilidade.
 - Identidade territorial contextual por país, sistema de códigos e versão; validação de referências hierárquicas fornecidas.
 - Registro serializável de resultados de comparação.
-- Descoberta documentada da fonte oficial DEIS/Chile; adaptador chileno permanece não implementado por falta de validação de esquema e condições de acesso reproduzíveis.
+- Adaptador DEIS/Chile implementado para egresos por comuna de residência; esquema do arquivo oficial de 2022 verificado no ZIP e dicionário publicados. CI percorre 1.597.118 linhas e adapta amostra real de 2.000 registros; outros anos e países continuam sem validação.
+- `DIAG2` do DEIS preservado como causa externa; `GRUPO_EDAD` mantido como faixa categórica; ano e região não informados não são imputados.
+- Tabela de regiões de saúde reconstruída a partir do recurso oficial do Ministério da Saúde, com manifesto SHA-256 e sincronização automatizada.
 - Empacotamento setuptools por descoberta de pacotes e verificação do CSV territorial no wheel pela CI.
 
 - Validação de entradas dos contratos: datas estritas, períodos com ano válido e listas de textos normalizadas.
