@@ -179,7 +179,7 @@ def test_deis_adapter_accepts_official_ascii_year_column_and_preserves_unknown_t
     assert row.year == 2022
     assert row.residence_commune_id is None
     assert row.residence_region_id is None
-    assert row.age_group == "*"
+    assert row.age_group is None
     assert row.discharge_month is None
 
 
