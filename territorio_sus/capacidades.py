@@ -60,7 +60,8 @@ _CAPACIDADES = (
         limitacoes=(
             "A base pública documentada identifica a comuna de residência, não a comuna de atendimento; não produz fluxo origem-destino.",
             "A unidade é egreso hospitalario, não AIH nem pessoa única.",
-            "O esquema deve ser conferido por ano; a adaptação implementada cobre os campos documentados na Norma Técnica 241.",
+            "O esquema público de 2022 foi conferido contra o ZIP e seu dicionário oficiais; outras versões anuais exigem inspeção própria.",
+            "O marcador '*' não é convertido em código territorial ou ano inventado; valores tipados indisponíveis permanecem None.",
         ),
     ),
 )
