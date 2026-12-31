@@ -110,6 +110,7 @@ def exigir_comparabilidade(
         return
     if (
         avaliacao.status is StatusComparabilidade.COM_RESTRICOES
+        and "METADADOS_ESSENCIAIS_AUSENTES" not in avaliacao.reason_codes
         and permitir_restricoes
         and isinstance(justificativa, str)
         and justificativa.strip()
