@@ -26,7 +26,7 @@ A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` conclui
 | Correspondência territorial | `territorial/correspondencia.py` e `territorial/registro.py` | Contratos, validação estrutural e serialização implementados; testes ampliados | Não redistribui valores nem calcula interpolação. Não implementar sem definir semântica e método de cada variável. |
 | CSV de regiões | `dados/regioes_saude.csv` | Empacotado; integridade estrutural testada | A documentação disponível não identifica suficientemente ato, origem, vigência e versão oficial do arquivo. |
 
-## O que foi preservado
+## Implementação numérica nesta revisão\n\nA lacuna de execução numérica foi parcialmente fechada sem criar módulo paralelo. O módulo existente `territorio_sus/territorial/correspondencia.py` agora contém `agregar_valores`, `redistribuir_valores` e `aplicar_correspondencia`. Agregação soma quantidades aditivas; desagregação/interpolação aplicam pesos explícitos por origem cuja soma deve ser 1, preservando totais. A API pública exporta as três funções. Testes específicos cobrem sucesso, entradas ausentes/inválidas, pesos não normalizados e acumulação em destinos.\n\nA implementação é um mecanismo matemático conservador, não um método científico universal: não estima pesos e não trata taxas, proporções ou médias sem numeradores/denominadores. Adaptadores internacionais concretos continuam pendentes de fonte oficial, esquema, licença e identificadores verificáveis.\n\n## O que foi preservado
 
 - API pública histórica de análise de regiões, SIH, CID e resumo hospitalar.
 - Contratos comuns `Territorio`, `Fluxo`, `Indicador` e avaliação de comparabilidade.
