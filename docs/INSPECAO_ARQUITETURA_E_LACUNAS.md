@@ -41,6 +41,7 @@ A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` conclui
 - Integridade estrutural do CSV distribuído, sem confundir integridade com proveniência oficial.
 - Testes de falhas de download SIH: retry transitório, arquivo remoto ausente, esgotamento de tentativas, parâmetros inválidos e falha de gravação.
 - Validação de ano e meses antes de qualquer operação de rede ou leitura do parcial nacional.
+- Validação estrutural e semântica do checkpoint nacional antes de retomar downloads: esquema, UFs, identificadores territoriais, contagens inteiras finitas e ausência de chaves territoriais duplicadas.
 - Validação dos metadados epidemiológicos: tipos textuais, valores vazios, códigos de país e normalização.
 - Testes de hierarquia territorial e cadeia de proveniência, incluindo IDs duplicados e referências futuras.
 
@@ -71,6 +72,7 @@ A varredura dos 18 arquivos Python da pasta `tests/` encontrou 178 funções de 
 - Redistribuição e interpolação numérica dependem de método definido por variável.
 - Comparabilidade exige protocolos científicos específicos por indicador.
 - Reconciliação com extrações oficiais reais é uma validação de dados separada da CI.
+- O checkpoint nacional agora é validado antes de ser usado para pular UFs. Arquivos com colunas inesperadas, UF desconhecida, identificação territorial vazia, contagens inválidas ou linhas duplicadas são rejeitados; não são tratados como estados concluídos.
 - Adaptadores internacionais dependem de fonte, esquema, identificadores, licença e condições de uso verificáveis.
 
 A CI aprovada demonstra que os testes e verificações automatizadas passam nos quatro ambientes. Não certifica a origem da tabela, não substitui validação epidemiológica e não resolve as pendências metodológicas.
