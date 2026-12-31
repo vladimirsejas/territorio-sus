@@ -121,3 +121,13 @@ def test_different_eligibility_criteria_require_restrictions(field):
     result = avaliar_comparabilidade(metadata(), metadata(**{field: "different criteria"}))
     assert result.status is StatusComparabilidade.COM_RESTRICOES
     assert "DIFERENCA_" + field.upper() in result.reason_codes
+
+
+
+def test_missing_essential_metadata_cannot_be_authorized_as_restriction():
+    result = avaliar_comparabilidade(metadata(source_id=None), metadata())
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True,
+            justificativa="Não há justificativa que substitua metadados essenciais.",
+        )
