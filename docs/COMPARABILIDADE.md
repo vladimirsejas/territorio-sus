@@ -12,7 +12,7 @@
 
 ## Regra de segurança científica
 
-A normalização de estruturas não demonstra equivalência epidemiológica. O motor compara definições explícitas e nunca usa similaridade textual para declarar equivalência. Metadados essenciais ausentes produzem `COM_RESTRICOES`, nunca `COMPARAVEL`, e não podem ser liberados por justificativa.
+A normalização de estruturas não demonstra equivalência epidemiológica. O motor compara definições explícitas e nunca usa similaridade textual para declarar equivalência. Metadados essenciais ausentes produzem `NAO_COMPARAVEL` e não podem ser liberados por justificativa.
 
 Diferenças de conceito, numerador, denominador, unidade, unidade de evento, período, faixa etária, cobertura, sistema ou versão de classificação são impeditivas. Diferenças em método, critérios de inclusão/exclusão, padronização etária, tipo de taxa ou versão territorial geram restrição para revisão. País diferente, isoladamente, também gera `COM_RESTRICOES`, nunca `NAO_COMPARAVEL`: a diferença exige revisão documentada das definições nacionais, fontes, cobertura e regras de produção.
 
