@@ -50,8 +50,6 @@ Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/ac
 Foi feita varredura dos 18 arquivos Python da pasta `tests/`. Foram encontradas 178 funções de teste declaradas e nenhum nome de função duplicado entre arquivos ou dentro do mesmo arquivo. A contagem de 255 aprovações do pytest é maior porque testes parametrizados executam múltiplos casos.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
-
-AUDITORIA_127_TESTES.md continua sendo uma classificação por capacidades verificáveis. Não é uma matriz de 127 aprovações individuais, pois o texto-fonte dos requisitos não foi recuperado.
 ## O que impede a aprovação integral
 
 1. **Texto-fonte dos 127 requisitos:** sem a lista original, não é possível fazer rastreabilidade individual honesta.
