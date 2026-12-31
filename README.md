@@ -204,7 +204,7 @@ Moradores no exterior (código 88) e residências fora da tabela oficial são co
 O cálculo compara a **entidade de residência habitual** do paciente com a entidade federativa do hospital. A residência vem de `entidad`; a localização do hospital é obtida ligando `clues` ao catálogo CLUES da DGIS. A unidade contada é o egreso hospitalario (episódio), não uma pessoa única.
 
 1. Baixe a base SAEH compilada pelo INSP em https://riisp.insp.mx/nada/index.php/catalog/18 (arquivo ZIP; não precisa extrair).
-2. Baixe o catálogo oficial CLUES na [página da DGIS](https://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html). A página disponibiliza o arquivo **Establecimientos de Salud (XLSX)**. Exporte/Salve como CSV e disponibilize as colunas `clues`, `clave_entidad` e `nombre_entidad` com esses nomes. O catálogo é aberto a todo o setor saúde e a DGIS informa que não há restrições para uso das variáveis CLUES.
+2. Baixe o catálogo oficial CLUES na [página da DGIS](https://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html). A página disponibiliza o arquivo **Establecimientos de Salud (XLSX)**; o [arquivo de setembro de 2026](https://gobi.salud.gob.mx/gobi/catalogos/catalogosmaestros/ESTABLECIMIENTO_SALUD_202609.xlsx?V=2026.10.27) é o download direto consultado nesta revisão. Prefira sempre o link da página da DGIS para obter a edição mais recente. Exporte/Salve como CSV e disponibilize as colunas `clues`, `clave_entidad` e `nombre_entidad` com esses nomes. O catálogo é aberto a todo o setor saúde e a DGIS informa que não há restrições para uso das variáveis CLUES.
 3. Execute:
 
 ```
