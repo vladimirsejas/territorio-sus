@@ -1,14 +1,14 @@
 # Inspeção da arquitetura e lacunas — Território-SUS
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit de referência:** `511df7a613456f3ebace5d7f1121bb1f0dbf1fdd`  
+**Commit de referência com CI integralmente aprovada:** `a357cec3d4d2f18d3378d881ec1e164a2008bda4`  
 **Inspeção:** 31/12/2026
 
 ## Resultado da inspeção
 
 A arquitetura já contém os módulos centrais de análise SIH/SUS, contratos territoriais, adaptadores, proveniência, metadados epidemiológicos, comparabilidade e resultados auditáveis. Não foi identificada justificativa para criar módulos paralelos com as mesmas responsabilidades.
 
-A CI do commit anterior `197341094c48a4cc44d60c19fdc8adf4033d3503` concluiu com 220 testes aprovados em cada uma das quatro combinações: Ubuntu/Windows e Python 3.10/3.14. A alteração seguinte amplia os casos de atraso inválido do retry e aguarda sua própria CI.
+A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **255 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
 
 ## Inventário funcional
 
