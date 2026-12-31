@@ -85,7 +85,7 @@ class FonteDados:
         for name in ("version", "period", "geographic_coverage", "population_coverage", "url", "license"):
             object.__setattr__(self, name, _optional(name, getattr(self, name)))
         if self.retrieval_date is not None:
-            if not isinstance(self.retrieval_date, str) or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", self.retrieval_date):
+            if not isinstance(self.retrieval_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", self.retrieval_date):
                 raise ValueError("retrieval_date deve usar AAAA-MM-DD.")
             try:
                 date.fromisoformat(self.retrieval_date)
