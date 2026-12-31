@@ -1,6 +1,7 @@
 """Baixa as internações (SIH/SUS, arquivos RD) direto do FTP do DataSUS."""
 
 import ftplib
+import math
 import os
 import time
 from pathlib import Path
@@ -26,7 +27,12 @@ def baixar_arquivo(nome, tentativas=3, espera=5):
     """Baixa um arquivo do SIH e devolve os bytes. Tenta de novo se a rede falhar."""
     if isinstance(tentativas, bool) or not isinstance(tentativas, int) or tentativas < 1:
         raise ValueError("tentativas deve ser um inteiro maior que zero.")
-    if isinstance(espera, bool) or not isinstance(espera, (int, float)) or espera < 0:
+    if (
+        isinstance(espera, bool)
+        or not isinstance(espera, (int, float))
+        or not math.isfinite(espera)
+        or espera < 0
+    ):
         raise ValueError("espera deve ser um número maior ou igual a zero.")
     caminho = f"{PASTA}/{nome}"
     for tentativa in range(1, tentativas + 1):
