@@ -83,12 +83,18 @@ integradas.
 
 A função `adaptar_fluxos_sih` converte tabelas agregadas do SIH/SUS para o
 contrato comum de fluxo. A unidade registrada é AIH; portanto, não se deve
-interpretar a contagem como pessoas únicas.
+interpretar a contagem como pessoas únicas. A interface `AdaptadorNacional`
+define o contrato mínimo para adaptadores de diferentes países, e
+`AdaptadorSIH` implementa esse contrato sem substituir a função histórica.
 
 Os contratos `FonteDados` e `Transformacao` registram proveniência;
 `MetadadosIndicador` descreve definições epidemiológicas; e
 `avaliar_comparabilidade` aplica regras explícitas e conservadoras.
-`ResultadoComparacao` permite serializar a trilha de auditoria. Consulte
+`ResultadoComparacao` permite serializar a trilha de auditoria.
+`criar_resultado_comparacao` conecta avaliação, fontes e transformações,
+validando se as fontes citadas pelos indicadores foram registradas. Diferenças
+de país exigem revisão e autorização explícita com justificativa; diferenças
+essenciais continuam bloqueadas. Consulte
 [`docs/COMPARABILIDADE.md`](docs/COMPARABILIDADE.md) para estados, limites e
 situação da investigação da fonte chilena. A presença desses contratos não
 significa que o Chile já tenha um adaptador funcional.
