@@ -99,6 +99,36 @@ essenciais continuam bloqueadas. Consulte
 situação da investigação da fonte chilena. A presença desses contratos não
 significa que o Chile já tenha um adaptador funcional.
 
+### Registrar uma transformação reproduzível
+
+Os contratos de proveniência podem ser usados sem executar uma análise internacional. Registre a fonte, os parâmetros da transformação e, quando disponível, o SHA-256 do arquivo produzido:
+
+```python
+from territorio_sus import FonteDados, Transformacao, para_json
+
+fonte = FonteDados(
+    source_id="sih-2025",
+    country_code="BR",
+    institution="Ministério da Saúde",
+    dataset="SIH/SUS",
+    period="2025",
+    retrieval_date="2026-12-31",
+)
+
+transformacao = Transformacao(
+    transformation_id="agregacao-municipal-2025",
+    input_source_ids=("sih-2025",),
+    operation="aggregate",
+    parameters={"group_by": ["MUNIC_RES", "MUNIC_MOV"], "year": 2025},
+    output_id="fluxos-sih-2025",
+    software_version="0.3.0",
+)
+
+print(para_json(transformacao))
+```
+
+Os parâmetros são congelados depois da criação do objeto e validados para serialização JSON. Se o hash de saída for informado, deve ser SHA-256 hexadecimal. O contrato registra o hash, mas não calcula nem verifica o arquivo por conta própria. Veja os limites e regras em [Contratos de proveniência e comparabilidade](docs/COMPARABILIDADE.md).
+
 ## Como instalar (Windows)
 
 1. Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. Na
@@ -280,7 +310,7 @@ Encontrou um erro ou tem uma ideia? Abra uma
 ## Como citar
 
 Queiroz Sejas, V. (2026). *territorio-sus: atendimento, evasão e invasão nas
-regiões de saúde do SUS* (versão 0.2.0). Zenodo.
+regiões de saúde do SUS* (versão 0.3.0). Zenodo.
 https://doi.org/10.5281/zenodo.25176788
 
 ## Autor
