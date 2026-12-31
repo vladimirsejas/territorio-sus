@@ -59,3 +59,13 @@ A lista canônica original com a redação dos 127 requisitos não está dispon�
 - Commit `197341094c48a4cc44d60c19fdc8adf4033d3503`: 220 testes aprovados em Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14.
 - A CI também instalou o projeto, construiu o wheel, verificou a inclusão do CSV e executou o smoke test do wheel.
 - A alteração posterior de cobertura para NaN e infinito negativo está em validação separada; não deve ser declarada aprovada antes da conclusão da CI correspondente.
+
+
+## Segunda revisão dos testes existentes
+
+A revisão dos próprios testes encontrou duas lacunas de qualidade na suíte:
+
+- O segundo teste de `tests/test_dados_territoriais.py` comparava o tamanho de um conjunto com o tamanho do mesmo conjunto reconstruído. A asserção era tautológica e não detectava defeito. Foi substituída por verificações de coerência entre rótulo de região e UF, unicidade de associação região/UF e contagens do snapshot distribuído (27 UFs e 439 rótulos regionais). Essas contagens descrevem o arquivo empacotado, não certificam sua origem oficial.
+- A hierarquia territorial e a cadeia de proveniência tinham regras implementadas sem cobertura específica para identidade duplicada, auto-parentesco, sistema de códigos incompatível, ID de transformação duplicado, colisão de saída com fonte e referência futura fora de ordem. Foram acrescentados testes para esses casos em `tests/test_identidade_resultados.py`.
+
+Os novos testes foram enviados em commits separados para permitir rastreio. As execuções da CI correspondentes ainda estavam enfileiradas na última consulta; portanto, a implementação dos testes está confirmada, mas seu resultado permanece **PENDENTE DE CI**. Nenhuma aprovação foi presumida.
