@@ -219,3 +219,101 @@ def test_interpolation_accepts_multiple_weighted_links_without_claiming_validity
         links=(VinculoTerritorial("A", "X", 0.25), VinculoTerritorial("A", "Y", 0.75)),
     )
     assert len(item.links) == 2
+
+
+
+def test_agregacao_soma_quantidades_por_territorio_destino():
+    from territorio_sus import agregar_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.AGREGACAO,
+        links=(VinculoTerritorial("A", "X"), VinculoTerritorial("B", "X"),
+               VinculoTerritorial("C", "Y")),
+    )
+    assert agregar_valores({"A": 10, "B": 15, "C": 7}, item) == {"X": 25.0, "Y": 7.0}
+
+
+def test_agregacao_rejeita_origem_com_mais_de_um_destino():
+    from territorio_sus import agregar_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.AGREGACAO,
+        links=(VinculoTerritorial("A", "X"), VinculoTerritorial("A", "Y")),
+    )
+    with pytest.raises(ValueError, match="no máximo um destino"):
+        agregar_valores({"A": 10}, item)
+
+
+def test_agregacao_rejeita_valor_de_origem_ausente():
+    from territorio_sus import agregar_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.AGREGACAO,
+        links=(VinculoTerritorial("A", "X"),),
+    )
+    with pytest.raises(ValueError, match="Valor ausente"):
+        agregar_valores({}, item)
+
+
+def test_redistribuicao_ponderada_preserva_total_da_origem():
+    from territorio_sus import redistribuir_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.DESAGREGACAO,
+        method="explicit_conservative_weights",
+        weight_basis="documented_example",
+        links=(VinculoTerritorial("A", "X", 0.25),
+               VinculoTerritorial("A", "Y", 0.75)),
+    )
+    result = redistribuir_valores({"A": 100}, item)
+    assert result == {"X": 25.0, "Y": 75.0}
+    assert sum(result.values()) == pytest.approx(100.0)
+
+
+def test_redistribuicao_rejeita_pesos_que_nao_somam_um():
+    from territorio_sus import redistribuir_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.INTERPOLACAO,
+        method="explicit_weights",
+        weight_basis="documented_example",
+        links=(VinculoTerritorial("A", "X", 0.2),
+               VinculoTerritorial("A", "Y", 0.5)),
+    )
+    with pytest.raises(ValueError, match="devem somar 1"):
+        redistribuir_valores({"A": 100}, item)
+
+
+def test_redistribuicao_de_varias_origens_acumula_no_destino():
+    from territorio_sus import redistribuir_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.INTERPOLACAO,
+        method="explicit_weights",
+        weight_basis="documented_example",
+        links=(VinculoTerritorial("A", "X", 0.5),
+               VinculoTerritorial("A", "Y", 0.5),
+               VinculoTerritorial("B", "X", 1.0)),
+    )
+    assert redistribuir_valores({"A": 100, "B": 20}, item) == {
+        "X": 70.0, "Y": 50.0
+    }
+
+
+def test_aplicar_correspondencia_transfere_equivalencia():
+    from territorio_sus import aplicar_correspondencia
+
+    item = correspondence()
+    assert aplicar_correspondencia({"3500105": 42}, item) == {"3500105": 42.0}
+
+
+@pytest.mark.parametrize("valor", [float("nan"), float("inf"), True, "10"])
+def test_operacoes_numericas_rejeitam_valores_invalidos(valor):
+    from territorio_sus import agregar_valores
+
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.AGREGACAO,
+        links=(VinculoTerritorial("A", "X"),),
+    )
+    with pytest.raises(ValueError):
+        agregar_valores({"A": valor}, item)
