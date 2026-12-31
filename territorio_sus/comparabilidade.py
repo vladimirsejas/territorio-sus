@@ -89,6 +89,8 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
                 required.append("harmonizacao_territorial")
             elif normalized == "age_standardization":
                 required.append("padronizacao_etaria")
+            elif normalized in {"method", "inclusion_criteria", "exclusion_criteria"}:
+                required.append("harmonizacao_metodologica")
             elif normalized == "rate_type":
                 required.append("harmonizacao_tipo_taxa")
         return Avaliacao(
