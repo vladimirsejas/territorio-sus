@@ -518,16 +518,17 @@ def _somar_saeh(caminho, codificacao, anos, faixas, tamanho_bloco, progresso):
 
 
 def ler_egresos_saeh(caminhos, anos=None, faixas=None, tamanho_bloco=500_000, progresso=None):
-    """Soma egressos do SAEH (México) por ano, estado de residência e hospital (CLUES).
+    """Agrega egresos SAEH por ano-base, residência habitual e estabelecimento.
 
-    caminhos: o ZIP publicado pelo INSP ou CSVs com as mesmas colunas.
-    anos: valores de `anio_base` desejados; None usa todos.
-    faixas: saída de `cid.ler_filtro`, aplicada a `afecprin`.
-    progresso: função chamada com o número de linhas já lidas em cada arquivo.
-    O arquivo é lido em blocos, sem extrair o ZIP.
+    `entidad` é a entidade federativa de residência habitual (não a do hospital);
+    `clues` identifica o estabelecimento e é ligada ao estado pelo catálogo
+    DGIS; `anio_base` é o ano da base; `afecprin` é a reseleção da afección
+    principal em CIE-10. A unidade contada é o egreso hospitalario.
     """
     if isinstance(caminhos, (str, Path)):
         caminhos = [caminhos]
+    if isinstance(tamanho_bloco, bool) or not isinstance(tamanho_bloco, int) or tamanho_bloco < 1:
+        raise ValueError("tamanho_bloco deve ser um inteiro maior que zero.")
     anos = None if anos is None else {str(a) for a in anos}
     partes = []
     for caminho in map(Path, caminhos):
