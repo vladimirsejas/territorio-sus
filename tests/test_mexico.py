@@ -54,7 +54,7 @@ def test_fluxos_e_contagens_a_parte(arquivos):
     um = r.regioes.set_index("regiao").loc["ESTADO 01 - MX"]
     assert um.internacoes_residentes == 3
     assert um.atendidas_dentro == 2
-    assert um.de_fora == 1  # só o morador do estado 09; 99 e 88 não entram
+    assert um.de_fora == 1  # só o morador do estado 09; códigos especiais não são estados
     assert r.resumo["total"] == 11
     assert r.resumo["usados"] == 4
     assert r.resumo["residencia_sem_estado"] == 6
@@ -69,7 +69,7 @@ def test_fluxos_e_contagens_a_parte(arquivos):
 
 def test_filtro_de_doenca_e_todos_os_anos(arquivos):
     base, _ = arquivos
-    assert ler_egresos_saeh(base).internacoes.sum() == 8
+    assert ler_egresos_saeh(base).internacoes.sum() == 12
     # afecprin é a reseleção da afección principal, não DIAG_INI.
     assert ler_egresos_saeh(base, faixas=[("I21", "I21")]).internacoes.sum() == 3
 
