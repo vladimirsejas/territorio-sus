@@ -5,13 +5,16 @@ from territorio_sus.__main__ import main
 def test_registro_descreve_somente_brasil_implementado():
     capacidades = listar_capacidades()
     assert capacidades
-    assert {item.pais for item in capacidades} == {"BR"}
+    assert {item.pais for item in capacidades} == {"BR", "CL"}
     assert all(item.estado == "IMPLEMENTED" for item in capacidades)
 
 
-def test_pais_sem_adaptador_nao_aparece_como_implementado():
-    assert listar_capacidades("CL") == ()
-    assert "Nenhuma capacidade implementada" in formatar_capacidades("CL")
+def test_capacidade_chilena_descreve_egresos_sem_inventar_fluxo():
+    capacidades = listar_capacidades("CL")
+    assert len(capacidades) == 1
+    assert capacidades[0].identificador == "egresos_hospitalares_deis"
+    assert "não a comuna de atendimento" in " ".join(capacidades[0].limitacoes)
+    assert "egreso hospitalario" in " ".join(capacidades[0].limitacoes)
 
 
 def test_comando_capacidades_no_ponto_central(capsys):
