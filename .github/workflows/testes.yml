@@ -64,4 +64,27 @@ jobs:
           local = Path("territorio_sus/dados/regioes_saude.csv").read_bytes()
           print("SHA256 CSV EMPACOTADO:", hashlib.sha256(local).hexdigest())
           print("BYTES CSV EMPACOTADO:", len(local))
+          official_rows = list(csv.DictReader(io.StringIO(text), delimiter=";"))
+          local_rows = list(csv.DictReader(io.StringIO(local.decode("utf-8-sig"))))
+          official = {
+              row["cod_municipio"]: (
+                  row["regiao_de_saude"].strip().casefold() + " - " + row["sg_uf"].strip().casefold(),
+                  row["sg_uf"].strip().casefold(),
+              )
+              for row in official_rows
+          }
+          packaged = {
+              row["municipio"]: (row["regiao"].strip().casefold(), row["uf"].strip().casefold())
+              for row in local_rows
+          }
+          print("CODIGOS OFICIAIS:", len(official), "CODIGOS EMPACOTADOS:", len(packaged))
+          print("SOMENTE OFICIAL:", sorted(set(official) - set(packaged))[:30])
+          print("SOMENTE EMPACOTADO:", sorted(set(packaged) - set(official))[:30])
+          mismatches = [
+              (code, official[code], packaged[code])
+              for code in sorted(set(official) & set(packaged))
+              if official[code] != packaged[code]
+          ]
+          print("VINCULOS DIFERENTES:", len(mismatches))
+          print("AMOSTRA DIFERENCAS:", mismatches[:30])
           PY
