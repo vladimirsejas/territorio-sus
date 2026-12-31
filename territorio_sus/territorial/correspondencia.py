@@ -150,3 +150,71 @@ class CorrespondenciaTerritorial:
                 raise ValueError("Equivalência exige correspondência um-para-um.")
 
         object.__setattr__(self, "links", links)
+
+
+
+def validar_correspondencia(correspondencia, territorios_origem, territorios_destino):
+    """Valida os vínculos contra registros Territorio de origem e destino.
+
+    A função verifica existência e contexto dos códigos, mas não avalia
+    a qualidade científica dos pesos nem executa redistribuição de dados.
+    """
+    from ..contratos import Territorio
+
+    if not isinstance(correspondencia, CorrespondenciaTerritorial):
+        raise TypeError("correspondencia deve ser CorrespondenciaTerritorial.")
+
+    origem = tuple(territorios_origem)
+    destino = tuple(territorios_destino)
+    if any(not isinstance(item, Territorio) for item in origem + destino):
+        raise TypeError("Os registros devem conter apenas objetos Territorio.")
+
+    def indexar(itens, lado):
+        indice = {}
+        for item in itens:
+            chave = item.territory_id
+            if chave in indice:
+                raise ValueError(f"Código territorial duplicado no registro de {lado}: {chave}.")
+            indice[chave] = item
+        return indice
+
+    origem_por_codigo = indexar(origem, "origem")
+    destino_por_codigo = indexar(destino, "destino")
+
+    def validar_contexto(itens, country, system, version, lado):
+        for item in itens:
+            if item.country_code != country:
+                raise ValueError(f"País incompatível no registro territorial de {lado}.")
+            if item.code_system != system:
+                raise ValueError(f"Sistema de códigos incompatível no registro territorial de {lado}.")
+            if item.territorial_version != version:
+                raise ValueError(f"Versão territorial incompatível no registro de {lado}.")
+
+    validar_contexto(
+        origem, correspondencia.source_country_code,
+        correspondencia.source_code_system,
+        correspondencia.source_territorial_version, "origem",
+    )
+    validar_contexto(
+        destino, correspondencia.target_country_code,
+        correspondencia.target_code_system,
+        correspondencia.target_territorial_version, "destino",
+    )
+
+    ausentes_origem = sorted({
+        link.source_territory_id for link in correspondencia.links
+        if link.source_territory_id not in origem_por_codigo
+    })
+    ausentes_destino = sorted({
+        link.target_territory_id for link in correspondencia.links
+        if link.target_territory_id not in destino_por_codigo
+    })
+    if ausentes_origem or ausentes_destino:
+        partes = []
+        if ausentes_origem:
+            partes.append("origem: " + ", ".join(ausentes_origem))
+        if ausentes_destino:
+            partes.append("destino: " + ", ".join(ausentes_destino))
+        raise ValueError("Referências territoriais não encontradas (" + "; ".join(partes) + ").")
+
+    return correspondencia
