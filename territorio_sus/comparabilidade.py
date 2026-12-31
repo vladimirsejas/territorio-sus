@@ -80,3 +80,19 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
         "Os metadados essenciais e metodológicos informados coincidem.",
         evaluated, indicator_refs=(indicador_a, indicador_b),
     )
+
+
+class ComparacaoBloqueada(ValueError):
+    """Indica que a avaliação não autoriza executar a comparação."""
+
+
+def exigir_comparabilidade(avaliacao: Avaliacao) -> None:
+    """Bloqueia a operação quando a avaliação não é plenamente comparável."""
+    if not isinstance(avaliacao, Avaliacao):
+        raise TypeError("avaliacao deve ser Avaliacao.")
+    if avaliacao.status is not StatusComparabilidade.COMPARAVEL:
+        raise ComparacaoBloqueada(
+            "Comparação bloqueada: status "
+            + avaliacao.status.value
+            + ". Resolva as diferenças e reavalie os metadados."
+        )
