@@ -48,3 +48,6 @@
 
 - Atendimento dentro da região, evasão, invasão e destino de quem sai.
 - Planilha com contagem do que foi usado e avisos sobre os limites dos dados.
+
+- Pesquisa de fontes oficiais de egresos hospitalarios na América Latina documentada em `docs/COBERTURA_LATINOAMERICANA.md`. Brasil permanece como único adaptador validado para fluxo residência × local de internação nesta revisão; Equador e México aguardam confirmação automatizada dos arquivos oficiais reais (codificação, separador, esquema e licença). Colômbia e demais países pesquisados foram recusados quando os dados abertos disponíveis são agregados ou não expõem as duas geografias.
+- CI passou a inspecionar metadados e arquivos oficiais candidatos do Equador e México; a inspeção registra falhas de acesso sem transformar arquivos não validados.
