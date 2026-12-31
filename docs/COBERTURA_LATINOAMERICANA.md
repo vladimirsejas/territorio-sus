@@ -12,7 +12,7 @@ O período deve ser escolhido pelo usuário. Nenhum adaptador deve impor um inte
 |---|---|---|
 | Brasil | Implementado | SIH/SUS: `MUNIC_RES` (residência) e `MUNIC_MOV` (local de internação/movimentação), com semântica distinta preservada. |
 | Equador | Implementado | INEC, Registro Estadístico de Egresos Hospitalarios 2025: `prov_res`/`cant_res` (residência) e `prov_ubi`/`cant_ubi` (hospital), CSV separado por vírgula, códigos DPA 2025, licença CC-BY-4.0. Residência no exterior usa `88`/`8800`. Validado fora da CI com o arquivo oficial baixado manualmente (ver abaixo). |
-| México | Não integrado nesta revisão | A DGIS publica a página de bases de egresos e o catálogo CLUES. O download oficial do descriptor/arquivo não pôde ser inspecionado na CI devido ao certificado TLS legado do host (chave abaixo do nível de segurança padrão). Não foi possível confirmar no arquivo oficial o esquema efetivo, a codificação, o separador nem a licença específica do conjunto de egresos. O conjunto 2024 localizado no portal datos.gob.mx é do ISSSTE e não substitui a fonte DGIS solicitada. Não foi usado como substituto. |
+| México | Implementado (nível estadual, só Secretaría de Salud) | SAEH Secretaría de Salud 2008–2024, compilado pelo INSP: `entidad` (residência) e `clues` (hospital, ligado ao estado pelo catálogo CLUES da DGIS). |
 | Chile | Não integrado | O DEIS 2022 já tem adaptador, mas a base aberta validada registra comuna de residência e não fornece localidade do estabelecimento onde ocorreu a internação. Não há vínculo oficial no arquivo usado que permita derivar a comuna de atendimento. Logo, o adaptador DEIS não pode produzir uma matriz residência × atendimento; ele permanece útil para análise por residência. |
 
 ## Pesquisa de outros países
@@ -50,13 +50,17 @@ A CI não consegue baixar o arquivo do INEC (o portal recusa acesso automatizado
 
 O percentual não mede acesso individual nem qualidade: é a distribuição dos episódios entre residência e hospital. Anos diferentes de 2025 ainda não foram conferidos.
 
-## Requisitos pendentes para o México
+## México
 
-Arquivo setorial conferido em 31/12/2026 (`egresos_sectorial_2024.csv`, de repodatos.atdt.gob.mx, SHA-256 `14e026f0782ecfbd51b798abbbd1f7e8dad9be028ab0e90bb65e782895ffeb0e`, 5.877.494 registros): não há coluna de residência. A coluna `cedocve` coincide com o estado do hospital no catálogo CLUES em todos os 5.662.191 registros comparáveis; portanto este arquivo **não** permite calcular fluxos.
+Arquivo setorial conferido em 31/12/2026 (`egresos_sectorial_2024.csv`, de repodatos.atdt.gob.mx, SHA-256 `14e026f0782ecfbd51b798abbbd1f7e8dad9be028ab0e90bb65e782895ffeb0e`, 5.877.494 registros): não há coluna de residência. A coluna `cedocve` coincide com o estado do hospital no catálogo CLUES em todos os 5.662.191 registros comparáveis; portanto este arquivo **não** permite calcular fluxos e não é usado.
 
-A versão só da Secretaría de Salud, compilada pelo INSP (https://riisp.insp.mx/nada/index.php/catalog/18), documenta `ENTIDAD` e `MUNIC` como residência habitual e `CLUES` como hospital. Falta obter e conferir o arquivo.
+A base usada é a da Secretaría de Salud compilada pelo INSP (https://riisp.insp.mx/nada/index.php/catalog/18). Conferido em 31/12/2026 no arquivo `Base_Saeh_Egresos_2008_2024.zip`:
 
-A implementação só deve começar depois de obter, do domínio oficial ou de um espelho verificável, o arquivo e o dicionário, e de confirmar codificação, separador, variáveis de residência e atendimento, códigos especiais e licença. O usuário escolhe os anos, sem janela fixa.
+- 44.844.719 linhas, 53 colunas, nenhuma linha com número de colunas diferente; anos 2008–2024 (`anio_base`);
+- `entidad` sempre preenchida; além dos estados 01–32 aparecem os códigos 37, 38, 39, 77, 88 e 99, que o programa conta à parte sem interpretar;
+- `clues` sempre preenchida.
+
+O fluxo completo (ligação com o catálogo e percentuais) foi testado só em uma amostra de 5.000 linhas; **ainda falta a execução com o arquivo inteiro**. No catálogo `catclues_2010_2025.csv` há linhas "sin dato" e linhas com colunas deslocadas, que são ignoradas: na amostra, 1,5% dos egressos ficaram sem estado do hospital.
 
 ## Limitações de interpretação
 

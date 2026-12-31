@@ -467,3 +467,113 @@ class AdaptadorINECEgresos:
                 territorial_version=territorial_version,
             ))
         return tuple(resultado)
+
+
+_COLUNAS_SAEH = ("anio_base", "entidad", "clues")
+
+
+@contextmanager
+def _abrir_saeh(caminho):
+    """Abre o CSV de egresos da Secretaría de Salud, solto ou dentro do ZIP do INSP."""
+    if caminho.suffix.lower() != ".zip":
+        with caminho.open("rb") as arquivo:
+            yield arquivo
+        return
+    with zipfile.ZipFile(caminho) as pacote:
+        membros = [n for n in pacote.namelist() if n.lower().endswith(".csv")]
+        if len(membros) != 1:
+            raise ValueError(
+                f"{caminho.name}: esperado um CSV no ZIP, encontrados {len(membros)}."
+            )
+        with pacote.open(membros[0]) as arquivo:
+            yield arquivo
+
+
+def _somar_saeh(caminho, codificacao, anos, faixas, tamanho_bloco, progresso):
+    colunas = list(_COLUNAS_SAEH) + (["afecprin"] if faixas else [])
+    with _abrir_saeh(caminho) as binario:
+        cabecalho = binario.readline().decode(codificacao)
+        nomes = [n.strip().strip('"').lower() for n in cabecalho.rstrip("\r\n").split(",")]
+        faltam = [c for c in colunas if c not in nomes]
+        if faltam:
+            raise ValueError(f"{caminho.name}: faltam as colunas {', '.join(faltam)}.")
+        texto = io.TextIOWrapper(binario, encoding=codificacao, newline="")
+        partes, lidas = [], 0
+        for bloco in pd.read_csv(
+            texto, sep=",", header=None, names=nomes, usecols=colunas,
+            dtype=str, keep_default_na=False, chunksize=tamanho_bloco,
+        ):
+            lidas += len(bloco)
+            if progresso:
+                progresso(lidas)
+            if anos is not None:
+                bloco = bloco[bloco.anio_base.str.strip().isin(anos)]
+            if faixas:
+                bloco = bloco[selecionar(bloco.afecprin, faixas)]
+            partes.append(
+                bloco.groupby(list(_COLUNAS_SAEH), as_index=False).size()
+            )
+        texto.detach()
+    return partes
+
+
+def ler_egresos_saeh(caminhos, anos=None, faixas=None, tamanho_bloco=500_000, progresso=None):
+    """Soma egressos do SAEH (México) por ano, estado de residência e hospital (CLUES).
+
+    caminhos: o ZIP publicado pelo INSP ou CSVs com as mesmas colunas.
+    anos: valores de `anio_base` desejados; None usa todos.
+    faixas: saída de `cid.ler_filtro`, aplicada a `afecprin`.
+    progresso: função chamada com o número de linhas já lidas em cada arquivo.
+    O arquivo é lido em blocos, sem extrair o ZIP.
+    """
+    if isinstance(caminhos, (str, Path)):
+        caminhos = [caminhos]
+    anos = None if anos is None else {str(a) for a in anos}
+    partes = []
+    for caminho in map(Path, caminhos):
+        if not caminho.is_file():
+            raise ValueError(f"Arquivo não encontrado: {caminho}")
+        try:
+            partes += _somar_saeh(caminho, "utf-8-sig", anos, faixas, tamanho_bloco, progresso)
+        except UnicodeDecodeError:
+            partes += _somar_saeh(caminho, "latin-1", anos, faixas, tamanho_bloco, progresso)
+    if not partes or not sum(len(p) for p in partes):
+        raise ValueError("Nenhum egresso encontrado para os arquivos e filtros informados.")
+    soma = pd.concat(partes).groupby(list(_COLUNAS_SAEH), as_index=False)["size"].sum()
+    return soma.rename(columns={"size": "internacoes"})
+
+
+def ler_catalogo_clues(caminho):
+    """Lê o catálogo CLUES (DGIS): estado de cada estabelecimento e nome dos estados.
+
+    Só entram linhas com chave CLUES de 11 caracteres e estado de 01 a 32. O
+    arquivo publicado tem linhas "sin dato" e linhas com colunas deslocadas;
+    o estado desses hospitais não é deduzido.
+    """
+    caminho = Path(caminho)
+    if not caminho.is_file():
+        raise ValueError(f"Catálogo CLUES não encontrado: {caminho}")
+    colunas = ["clues", "clave_entidad", "nombre_entidad"]
+    for codificacao in ("utf-8-sig", "latin-1"):
+        try:
+            tabela = pd.read_csv(caminho, dtype=str, keep_default_na=False, encoding=codificacao)
+            break
+        except UnicodeDecodeError:
+            continue
+    tabela.columns = tabela.columns.str.strip().str.lower()
+    faltam = [c for c in colunas if c not in tabela.columns]
+    if faltam:
+        raise ValueError(f"{caminho.name}: faltam as colunas {', '.join(faltam)}.")
+    tabela = tabela[colunas].apply(lambda s: s.str.strip())
+    tabela["clues"] = tabela.clues.str.upper()
+    validas = tabela.clues.str.fullmatch(r"[A-Z0-9]{11}") & tabela.clave_entidad.isin(
+        [f"{n:02d}" for n in range(1, 33)]
+    )
+    tabela = tabela[validas]
+    tabela = tabela.drop_duplicates(["clues", "clave_entidad"])
+    repetidas = tabela.clues[tabela.clues.duplicated()]
+    if len(repetidas):
+        raise ValueError(
+            f"{caminho.name}: {repetidas.nunique()} CLUES aparecem em mais de um estado."
+        )
+    return tabela.reset_index(drop=True)

@@ -5,6 +5,7 @@ python -m territorio_sus baixar BR ANO
 python -m territorio_sus baixar AC 2022-2024 --doenca I60-I69 --csv
 python -m territorio_sus hospitais SP 2024
 python -m territorio_sus equador datos_abiertos_ECEH_2025.zip
+python -m territorio_sus mexico Base_Saeh_Egresos_2008_2024.zip --catalogo catclues_2010_2025.csv
 """
 
 import argparse
@@ -14,12 +15,19 @@ from pathlib import Path
 
 import pandas as pd
 
-from .adaptadores import ler_egresos_inec
+from .adaptadores import ler_catalogo_clues, ler_egresos_inec, ler_egresos_saeh
 from .cid import ler_filtro, nome_do_filtro, selecionar
 from .capacidades import formatar_capacidades
 from .datasus import UFS, baixar_brasil, baixar_internacoes
 from .hospitais import gerar
-from .regioes import avaliar_regioes, codigo_canton, mapa_do_brasil, mapa_do_equador
+from .regioes import (
+    avaliar_regioes,
+    codigo_canton,
+    codigo_entidad,
+    mapa_do_brasil,
+    mapa_do_equador,
+    mapa_do_mexico,
+)
 
 NOMES = {
     "regiao": "Região",
@@ -46,6 +54,8 @@ CONTAGENS = {
     "pct_dentro_geral": "% geral atendido na própria região",
     "residencia_exterior": "Moradores no exterior (código 88)",
     "residencia_fora_do_dpa": "Residência com código fora da tabela oficial",
+    "residencia_sem_estado": "Residência sem estado mexicano (fora de 01-32)",
+    "hospital_fora_do_catalogo": "Hospital sem estado no catálogo CLUES",
 }
 
 
@@ -334,6 +344,112 @@ def equador(argumentos):
     return 0
 
 
+def analisar_mexico(tabela, catalogo):
+    """Evasão e invasão entre os estados do México.
+
+    Residência fora dos códigos 01-32 e hospital ausente do catálogo ficam fora
+    dos percentuais e são contados à parte, para não virarem "paciente de fora".
+    """
+    mapa = mapa_do_mexico(catalogo)
+    estado_do_hospital = catalogo.set_index("clues")["clave_entidad"]
+    residencia = codigo_entidad(tabela["entidad"])
+    hospital = tabela["clues"].astype("string").str.strip().str.upper().map(estado_do_hospital)
+    sem_estado = ~residencia.isin(mapa.municipio).fillna(False).astype(bool)
+    sem_hospital = ~hospital.isin(mapa.municipio).fillna(False).astype(bool)
+    usar = ~sem_estado & ~sem_hospital
+    if not tabela.internacoes[usar].sum():
+        raise ValueError("Nenhum egresso com estado de residência e hospital identificados.")
+    fluxos = pd.DataFrame({
+        "MUNIC_RES": residencia[usar],
+        "MUNIC_MOV": hospital[usar],
+        "internacoes": tabela.internacoes[usar],
+    })
+    resultado = avaliar_regioes(
+        fluxos, mapa, coluna_contagem="internacoes", normalizar_codigo=codigo_entidad
+    )
+    total = int(tabela.internacoes.sum())
+    fora_residencia = int(tabela.internacoes[sem_estado].sum())
+    fora_hospital = int(tabela.internacoes[~sem_estado & sem_hospital].sum())
+    resultado.resumo["total"] = total
+    resultado.resumo["residencia_sem_estado"] = fora_residencia
+    resultado.resumo["hospital_fora_do_catalogo"] = fora_hospital
+    resultado.avisos[:] = [
+        x for x in resultado.avisos if not x.startswith("Nenhum morador")
+    ]
+    resultado.avisos.append(
+        "Só entram hospitais da Secretaría de Salud: IMSS, ISSSTE e rede privada não estão na base."
+    )
+    if fora_residencia:
+        codigos = (
+            tabela[sem_estado].assign(c=residencia[sem_estado].fillna("vazio"))
+            .groupby("c")["internacoes"].sum()
+        )
+        detalhe = ", ".join(f"{c}: {int(n)}" for c, n in codigos.items())
+        resultado.avisos.append(
+            f"{fora_residencia} egressos sem estado mexicano de residência ficaram fora "
+            f"dos percentuais (código: quantidade — {detalhe}). Veja o dicionário do INSP."
+        )
+    if fora_hospital:
+        resultado.avisos.append(
+            f"{fora_hospital} egressos com hospital ausente ou sem estado no catálogo CLUES ficaram fora dos percentuais."
+        )
+    return resultado
+
+
+def mexico(argumentos):
+    p = argparse.ArgumentParser(
+        prog="territorio_sus mexico",
+        description="Mostra em que estado moram e são internadas as pessoas no México "
+                    "(hospitais da Secretaría de Salud).",
+        epilog="Baixe a base 'SAEH Secretaría de Salud' em "
+               "https://riisp.insp.mx/nada/index.php/catalog/18 (ZIP, sem precisar extrair) "
+               "e o catálogo CLUES da DGIS em CSV.",
+    )
+    p.add_argument("arquivos", nargs="+", help="o ZIP do INSP, ou CSVs com as mesmas colunas")
+    p.add_argument("--catalogo", required=True, help="arquivo CSV do catálogo CLUES")
+    p.add_argument("--ano", nargs="+", help="ex.: 2024, ou 2022 2024, ou 2008-2024; sem isto, usa todos")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 (ex.: I21 I60-I69)")
+    p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
+    p.add_argument("-o", "--saida", help="planilha de saída")
+    a = p.parse_args(argumentos)
+    try:
+        anos = ler_anos(a.ano) if a.ano else None
+        faixas = ler_filtro(a.doenca) if a.doenca else None
+        catalogo = ler_catalogo_clues(a.catalogo)
+        mapa_do_mexico(catalogo)  # recusa catálogo errado antes da leitura demorada
+        print("Lendo a base. O arquivo completo tem dezenas de milhões de linhas e demora.")
+        tabela = ler_egresos_saeh(
+            a.arquivos, anos=anos, faixas=faixas,
+            progresso=lambda n: print(f"  {n} linhas lidas", file=sys.stderr),
+        )
+        usados = sorted(x.strip() for x in tabela.anio_base.unique())
+        faltam = [x for x in (anos or []) if str(x) not in usados]
+        if faltam:
+            raise ValueError(
+                "Sem registros para o(s) ano(s) " + ", ".join(map(str, faltam))
+                + " com os arquivos e filtros informados."
+            )
+        nome = f"MX_{nome_dos_anos([int(x) for x in usados])}"
+        if faixas:
+            nome += "_cid_" + nome_do_filtro(faixas)
+        saida = a.saida or f"resultado_{nome}.xlsx"
+        resultado = analisar_mexico(tabela, catalogo)
+        gravar(resultado, saida, faixas and nome_do_filtro(faixas))
+        arquivos_csv = gravar_csv(resultado, saida) if a.csv else []
+    except (ValueError, OSError, zipfile.BadZipFile) as erro:
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 1
+    print(f"Planilha gravada em {saida}")
+    for arquivo in arquivos_csv:
+        print(f"CSV gravado em {arquivo}")
+    geral = resultado.resumo["pct_dentro_geral"]
+    if geral is not None:
+        print(f"Atendidos no próprio estado: {geral:.1f}%")
+    for aviso in resultado.avisos:
+        print(f"Aviso: {aviso}")
+    return 0
+
+
 def capacidades(argumentos):
     p = argparse.ArgumentParser(
         prog="territorio_sus capacidades",
@@ -357,6 +473,8 @@ def main(argumentos=None):
         return hospitais(argumentos[1:])
     if argumentos[:1] == ["equador"]:
         return equador(argumentos[1:])
+    if argumentos[:1] == ["mexico"]:
+        return mexico(argumentos[1:])
     if argumentos[:1] == ["baixar"]:
         return baixar(argumentos[1:])
     p = argparse.ArgumentParser(

@@ -199,6 +199,22 @@ Opções: `--nivel canton` (o padrão é `provincia`), `--ano 2025` (ou vários 
 
 Moradores no exterior (código 88) e residências fora da tabela oficial são contados à parte. O esquema foi conferido no arquivo de 2025; outros anos precisam ter as colunas `cant_res`, `cant_ubi` e `anio_egr`. Os dados do INEC são publicados sob licença CC-BY-4.0.
 
+## México (hospitais da Secretaría de Salud)
+
+Mostra em que estado do México a pessoa mora e em que estado foi internada.
+
+1. Abra https://riisp.insp.mx/nada/index.php/catalog/18 e baixe a base "SAEH Secretaría de Salud" (ZIP, cerca de 1,6 GB). Não precisa extrair.
+2. Tenha o catálogo de hospitais CLUES, da DGIS, em CSV (com as colunas `clues`, `clave_entidad` e `nombre_entidad`).
+3. No terminal:
+
+```
+python -m territorio_sus mexico Base_Saeh_Egresos_2008_2024.zip --catalogo catclues_2010_2025.csv --ano 2024
+```
+
+`--ano` aceita um ano, vários ou uma faixa (`2008-2024`); sem ele, usa todos. Também há `--doenca I21` (coluna `afecprin`) e `--csv`. A base inteira tem 44,8 milhões de linhas e a leitura demora alguns minutos.
+
+Só entram hospitais da Secretaría de Salud: IMSS, ISSSTE e rede privada ficam de fora, então o resultado não representa o país todo. Residência sem estado mexicano e hospitais sem estado no catálogo são contados à parte. Cite a fonte como o INSP pede na página da base.
+
 ## Só uma doença, vários anos, CSV
 
 ```
@@ -355,4 +371,4 @@ autoria.
 
 ## Cobertura latino-americana
 
-O projeto mantém a distinção entre município de residência e município de internação no SIH/SUS. A pesquisa de fontes oficiais para ampliar essa análise aos demais países está documentada em [Cobertura latino-americana](docs/COBERTURA_LATINOAMERICANA.md), incluindo países não elegíveis e a validação do Equador e o que falta para o México. Não trate dados agregados por hospital ou por residência como matriz origem–destino.
+O projeto mantém a distinção entre município de residência e município de internação no SIH/SUS. A pesquisa de fontes oficiais para ampliar essa análise aos demais países está documentada em [Cobertura latino-americana](docs/COBERTURA_LATINOAMERICANA.md), incluindo países não elegíveis e as validações do Equador e do México. Não trate dados agregados por hospital ou por residência como matriz origem–destino.

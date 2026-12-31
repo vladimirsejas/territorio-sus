@@ -213,3 +213,30 @@ def mapa_do_equador(nivel="provincia"):
             tabela.canton + " - " + tabela.provincia + " (" + tabela.municipio + ")"
         )
     return tabela[["municipio", "regiao"]]
+
+
+# Os 32 estados do México nos códigos do catálogo CLUES.
+ESTADOS_MEXICO = tuple(f"{n:02d}" for n in range(1, 33))
+
+
+def codigo_entidad(serie):
+    """Código de estado do México (2 dígitos). Inválido vira <NA>."""
+    texto = serie.astype("string").str.strip()
+    texto = texto.where(~texto.str.fullmatch(r"[0-9]").fillna(False), "0" + texto)
+    return texto.where(texto.str.fullmatch(r"[0-9]{2}"))
+
+
+def mapa_do_mexico(catalogo):
+    """Estados do México com o nome lido do catálogo CLUES informado."""
+    nomes = (
+        catalogo[catalogo.clave_entidad.isin(ESTADOS_MEXICO)]
+        .drop_duplicates("clave_entidad")
+        .sort_values("clave_entidad")
+    )
+    faltam = sorted(set(ESTADOS_MEXICO) - set(nomes.clave_entidad))
+    if faltam:
+        raise ValueError("Catálogo CLUES sem os estados: " + ", ".join(faltam) + ".")
+    return pd.DataFrame({
+        "municipio": nomes.clave_entidad.to_list(),
+        "regiao": (nomes.nombre_entidad + " - MX").to_list(),
+    })

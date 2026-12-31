@@ -5,7 +5,7 @@ from territorio_sus.__main__ import main
 def test_registro_descreve_somente_brasil_implementado():
     capacidades = listar_capacidades()
     assert capacidades
-    assert {item.pais for item in capacidades} == {"BR", "CL", "EC"}
+    assert {item.pais for item in capacidades} == {"BR", "CL", "EC", "MX"}
     assert all(item.estado == "IMPLEMENTED" for item in capacidades)
 
 
