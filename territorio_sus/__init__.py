@@ -2,7 +2,10 @@
 
 from .capacidades import Capacidade, listar_capacidades
 from .contratos import AvaliacaoComparabilidade, Fluxo, Indicador, Territorio, validar_hierarquia
-from .adaptadores import (\n    AdaptadorNacional, AdaptadorSIH, AdaptadorDEISEgresos,\n    EgresoHospitalario, adaptar_fluxos_sih,\n)
+from .adaptadores import (
+    AdaptadorNacional, AdaptadorSIH, AdaptadorDEISEgresos,
+    EgresoHospitalario, adaptar_fluxos_sih,
+)
 from .regioes import Resultado, avaliar_regioes, mapa_do_brasil
 from .proveniencia import (FonteDados, Transformacao, ProvenienciaCorrespondencia, validar_proveniencia_correspondencia, para_dict, para_json)
 from .metadados import MetadadosIndicador
@@ -26,7 +29,9 @@ __all__ = [
     "redistribuir_valores",
     "validar_correspondencia",
     "AdaptadorNacional",
-    "AdaptadorSIH",\n    "AdaptadorDEISEgresos",\n    "EgresoHospitalario",
+    "AdaptadorSIH",
+    "AdaptadorDEISEgresos",
+    "EgresoHospitalario",
     "Avaliacao",
     "ComparacaoBloqueada",
     "FonteDados",
