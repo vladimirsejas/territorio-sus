@@ -2,7 +2,7 @@
 
 ## 0.5.0 (31/12/2026)
 
-- México (SAEH, Secretaría de Salud 2008–2024): comando `mexico`, leitura do ZIP do INSP em blocos, fluxos entre estados, filtros de ano e CID-10, e residência sem estado mexicano contada à parte. Fluxo completo testado em amostra; falta a execução com o arquivo inteiro.
+- México (SAEH, Secretaría de Salud 2008–2024): comando `mexico`, leitura do ZIP do INSP em blocos, fluxos entre estados, filtros de ano e CID-10, e residência sem estado mexicano contada à parte. Cálculo conferido com as contagens do arquivo inteiro; o comando ainda não foi executado direto no ZIP completo.
 
 ## 0.4.0 (31/12/2026)
 

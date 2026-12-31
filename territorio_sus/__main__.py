@@ -311,7 +311,7 @@ def equador(argumentos):
     p.add_argument("--ano", nargs="+", help="ex.: 2025, ou 2022 2024, ou 2018-2025; sem isto, usa todos")
     p.add_argument("--nivel", choices=("provincia", "canton"), default="provincia",
                    help="escreva provincia (padrão) ou canton")
-    p.add_argument("--doenca", nargs="+", metavar="CID", help="filtra pela reseleção da afección principal (afecprin, CIE-10; ex.: I21 I60-I69)")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 (ex.: I21 I60-I69)")
     p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
     p.add_argument("-o", "--saida", help="planilha de saída")
     a = p.parse_args(argumentos)
@@ -440,7 +440,7 @@ def mexico(argumentos):
     p.add_argument("arquivos", nargs="+", help="o ZIP do INSP, ou CSVs com as mesmas colunas")
     p.add_argument("--catalogo", required=True, help="arquivo CSV do catálogo CLUES")
     p.add_argument("--ano", nargs="+", help="ex.: 2024, ou 2022 2024, ou 2008-2024; sem isto, usa todos")
-    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 (ex.: I21 I60-I69)")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="filtra pela reseleção da afección principal (afecprin, CIE-10; ex.: I21 I60-I69)")
     p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
     p.add_argument("-o", "--saida", help="planilha de saída")
     a = p.parse_args(argumentos)
