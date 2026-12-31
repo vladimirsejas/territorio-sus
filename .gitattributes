@@ -1,0 +1,6 @@
+# Preserve byte-identical data and provenance across operating systems.
+*.csv text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
