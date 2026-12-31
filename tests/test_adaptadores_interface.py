@@ -51,7 +51,7 @@ def test_deis_adapter_preserves_residence_commune_and_official_fields():
     table = pd.DataFrame({
         "COMUNA_RESIDENCIA": [13101, 13102],
         "REGION_RESIDENCIA": [13, 13],
-        "AÑO_EGRESO": [2022, 2022],
+        "ANO_EGRESO": [2022, 2022],
         "DIAG1": ["I10", "J18"],
         "DIAG2": ["", "E11"],
         "SEXO": ["M", "F"],
@@ -62,7 +62,7 @@ def test_deis_adapter_preserves_residence_commune_and_official_fields():
     assert rows[0] == EgresoHospitalario(
         country_code="CL", residence_commune_id="13101",
         residence_region_id="13", year=2022, diagnosis_primary="I10",
-        diagnosis_secondary=None, sex="M", age_years=65,
+        external_cause_diagnosis=None, sex="M", age_years=65,
     )
     assert rows[0].event_unit == "egreso_hospitalario"
     assert rows[0].territory_code_system == "DPA-CHL"
@@ -72,7 +72,7 @@ def test_deis_adapter_preserves_residence_commune_and_official_fields():
 def test_deis_adapter_filters_year_without_changing_event_unit():
     table = pd.DataFrame({
         "COMUNA_RESIDENCIA": ["13101", "13102"],
-        "AÑO_EGRESO": [2021, 2022],
+        "ANO_EGRESO": [2021, 2022],
     })
     rows = AdaptadorDEISEgresos().adaptar(table, ano=2022)
     assert len(rows) == 1
@@ -85,17 +85,17 @@ def test_deis_adapter_rejects_missing_required_columns():
     try:
         AdaptadorDEISEgresos().adaptar(table)
     except ValueError as error:
-        assert "AÑO_EGRESO" in str(error)
+        assert "ANO_EGRESO" in str(error)
     else:
         raise AssertionError("A base sem ano deveria ser rejeitada.")
 
 
 def test_deis_adapter_rejects_invalid_commune_code_and_year():
     bad_commune = pd.DataFrame({
-        "COMUNA_RESIDENCIA": ["13A01"], "AÑO_EGRESO": [2022],
+        "COMUNA_RESIDENCIA": ["13A01"], "ANO_EGRESO": [2022],
     })
     bad_year = pd.DataFrame({
-        "COMUNA_RESIDENCIA": ["13101"], "AÑO_EGRESO": [2022.5],
+        "COMUNA_RESIDENCIA": ["13101"], "ANO_EGRESO": [2022.5],
     })
     for table in (bad_commune, bad_year):
         try:
@@ -108,7 +108,7 @@ def test_deis_adapter_rejects_invalid_commune_code_and_year():
 
 def test_deis_adapter_rejects_non_dataframe_input():
     try:
-        AdaptadorDEISEgresos().adaptar([{"COMUNA_RESIDENCIA": "13101", "AÑO_EGRESO": 2022}])
+        AdaptadorDEISEgresos().adaptar([{"COMUNA_RESIDENCIA": "13101", "ANO_EGRESO": 2022}])
     except TypeError:
         pass
     else:
@@ -122,7 +122,7 @@ def test_deis_adapter_preserves_extended_official_columns():
         "GLOSA_COMUNA_RESIDENCIA": ["Santiago"],
         "REGION_RESIDENCIA": ["13"],
         "GLOSA_REGION_RESIDENCIA": ["Metropolitana de Santiago"],
-        "AÑO_EGRESO": [2022],
+        "ANO_EGRESO": [2022],
         "MES_EGRESO": [7],
         "DIAG1": ["I10"],
         "DIAG2": ["E11"],
@@ -131,8 +131,13 @@ def test_deis_adapter_preserves_extended_official_columns():
         "PERTENENCIA_ESTABLECIMIENTO_SALUD": ["Público"],
         "PREVISION": [1],
         "GLOSA_PREVISION": ["FONASA"],
-        "GLOSA_PAIS_ORIGEN": ["Chile"],
-        "ETNIA": ["No informa"],
+        "GLOSA_PAIS_ORIGEN": ["Chileno"],
+        "ETNIA": ["No se identifica con alguna etnia"],
+        "GRUPO_EDAD": ["50 a 59"],
+        "DIAS_ESTADA": [8],
+        "CONDICION_EGRESO": ["1"],
+        "GLOSA_INTERV_Q_PPAL": ["INTERVENCIÓN"],
+        "GLOSA_PROCED_PPAL": ["PROCEDIMIENTO"],
     })
     row = AdaptadorDEISEgresos().adaptar(table)[0]
     assert row.residence_commune_name == "Santiago"
@@ -140,15 +145,20 @@ def test_deis_adapter_preserves_extended_official_columns():
     assert row.provider_ownership == "Público"
     assert row.health_insurance_code == "1"
     assert row.health_insurance_name == "FONASA"
-    assert row.origin_country == "Chile"
-    assert row.ethnicity == "No informa"
-    assert row.discharge_month == 7
+    assert row.origin_country == "Chileno"
+    assert row.ethnicity == "No se identifica con alguna etnia"
+    assert row.age_group == "50 a 59"
+    assert row.length_of_stay_days == 8
+    assert row.discharge_condition == "1"
+    assert row.main_surgical_intervention == "INTERVENÇÃO"
+    assert row.main_procedure == "PROCEDIMENTO"
+    assert row.discharge_month is None
 
 
 def test_deis_adapter_rejects_invalid_discharge_month():
     table = pd.DataFrame({
         "COMUNA_RESIDENCIA": ["13101"],
-        "AÑO_EGRESO": [2022],
+        "ANO_EGRESO": [2022],
         "MES_EGRESO": [13],
     })
     try:
@@ -157,3 +167,48 @@ def test_deis_adapter_rejects_invalid_discharge_month():
         assert "MES_EGRESO" in str(error)
     else:
         raise AssertionError("Mês inválido deveria ser rejeitado.")
+
+def test_deis_adapter_accepts_official_ascii_year_column_and_preserves_unknown_territory():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["*"],
+        "REGION_RESIDENCIA": ["*"],
+        "ANO_EGRESO": ["2022"],
+        "GRUPO_EDAD": ["*"],
+    })
+    row = AdaptadorDEISEgresos().adaptar(table)[0]
+    assert row.year == 2022
+    assert row.residence_commune_id is None
+    assert row.residence_region_id is None
+    assert row.age_group == "*"
+
+
+def test_deis_adapter_rejects_ambiguous_year_columns():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101"],
+        "ANO_EGRESO": ["2022"],
+        "AÑO_EGRESO": ["2022"],
+    })
+    try:
+        AdaptadorDEISEgresos().adaptar(table)
+    except ValueError as error:
+        assert "ambíguas" in str(error)
+    else:
+        raise AssertionError("Duas colunas de ano deveriam ser rejeitadas.")
+
+
+def test_deis_adapter_rejects_wrong_dpa_code_lengths():
+    bad_commune = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["1310"], "ANO_EGRESO": ["2022"],
+    })
+    bad_region = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101"], "REGION_RESIDENCIA": ["1"],
+        "ANO_EGRESO": ["2022"],
+    })
+    for table in (bad_commune, bad_region):
+        try:
+            AdaptadorDEISEgresos().adaptar(table)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Código territorial com comprimento incorreto deveria ser rejeitado.")
+
