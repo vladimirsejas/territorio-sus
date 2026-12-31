@@ -1,6 +1,6 @@
 import pytest
 
-from territorio_sus.comparabilidade import StatusComparabilidade, avaliar_comparabilidade
+from territorio_sus.comparabilidade import (ComparacaoBloqueada, StatusComparabilidade, avaliar_comparabilidade, exigir_comparabilidade)
 from territorio_sus.metadados import MetadadosIndicador
 
 
@@ -76,3 +76,17 @@ def test_rejects_wrong_input_type():
 def test_method_difference_is_reported_as_restriction():
     result = avaliar_comparabilidade(metadata(), metadata(method="different documented method"))
     assert result.status is StatusComparabilidade.COM_RESTRICOES
+
+
+def test_comparison_guard_allows_only_fully_comparable_metadata():
+    exigir_comparabilidade(avaliar_comparabilidade(metadata(), metadata()))
+
+
+@pytest.mark.parametrize("other", [
+    metadata(denominator_definition="resident population"),
+    metadata(source_id=None),
+    metadata(method="different documented method"),
+])
+def test_comparison_guard_blocks_restrictions_and_incompatibilities(other):
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(avaliar_comparabilidade(metadata(), other))
