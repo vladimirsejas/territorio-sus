@@ -152,3 +152,55 @@ def test_comparison_factory_records_authorized_cross_country_restriction():
     )
     assert result.comparability["status"] == "COM_RESTRICOES"
     assert "Equivalência operacional revisada e documentada." in result.limitations
+
+
+def test_comparison_factory_blocks_missing_metadata_before_source_lookup():
+    metadata = __import__("territorio_sus").MetadadosIndicador(
+        **_comparison_metadata(source=None)
+    )
+    with pytest.raises(ComparacaoBloqueada, match="METADADOS_ESSENCIAIS_AUSENTES"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-missing", metadados_a=metadata, metadados_b=metadata,
+            indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(), software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_transformation_with_unknown_input():
+    a = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    transform = Transformacao("transform-unknown", ("not-registered",), "aggregate", {}, "out")
+    with pytest.raises(ValueError, match="entradas ainda não registradas"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-lineage", metadados_a=a, metadados_b=a,
+            indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(transform,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_accepts_ordered_transformation_chain():
+    a = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    first = Transformacao("transform-1", ("source-br",), "clean", {}, "cleaned")
+    second = Transformacao("transform-2", ("cleaned",), "aggregate", {}, "aggregated")
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-chain", metadados_a=a, metadados_b=a,
+        indicator_refs=("a", "b"), territory_refs=("BR:1",),
+        periods=("2022",), fontes=(source,), transformacoes=(first, second),
+        software_version="0.4.0", result={},
+    )
+    assert result.transformation_refs == ("transform-1", "transform-2")
+
+
+def test_comparison_factory_rejects_duplicate_source_ids():
+    a = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    duplicate = FonteDados("source-br", "BR", "Other ministry", "Other dataset")
+    with pytest.raises(ValueError, match="source_id duplicado"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-duplicate", metadados_a=a, metadados_b=a,
+            indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source, duplicate),
+            software_version="0.4.0", result={},
+        )
