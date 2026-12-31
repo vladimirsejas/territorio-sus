@@ -405,4 +405,4 @@ def test_comparison_evaluation_contains_the_two_indicator_references():
         territory_refs=("BR:1",), periods=("2022",), fontes=(source,),
         software_version="0.4.0", result={},
     )
-    assert result.comparability["indicator_refs"] == ["indicator-left", "indicator-right"]
+    assert result.comparability["indicator_refs"] == ("indicator-left", "indicator-right")
