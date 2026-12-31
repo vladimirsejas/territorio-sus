@@ -23,3 +23,45 @@ jobs:
       - run: python -c "import glob,zipfile; p=glob.glob('dist/*.whl')[0]; z=zipfile.ZipFile(p); assert any(n.endswith('territorio_sus/dados/regioes_saude.csv') for n in z.namelist()), 'CSV territorial ausente do wheel'; print('wheel OK:', p)"
       - run: python tests/smoke_installed_wheel.py
       - run: python -m pytest -q
+
+  auditoria-fonte-territorial:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/territorial-correspondence-foundation'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspecionar fonte oficial das Regiões de Saúde
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, urllib.request, zipfile
+          from pathlib import Path
+          url = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/dbgeral/macroregiao_de_saude_csv.zip"
+          request = urllib.request.Request(url, headers={"User-Agent": "territorio-sus/0.3 provenance-audit"})
+          with urllib.request.urlopen(request, timeout=90) as response:
+              archive_bytes = response.read()
+              print("HTTP:", response.status, "URL:", response.geturl())
+          print("SHA256 ZIP OFICIAL:", hashlib.sha256(archive_bytes).hexdigest())
+          with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
+              for name in archive.namelist():
+                  if name.endswith("/"):
+                      continue
+                  raw = archive.read(name)
+                  print("ARQUIVO:", name, "BYTES:", len(raw), "SHA256:", hashlib.sha256(raw).hexdigest())
+                  if name.lower().endswith((".csv", ".txt")):
+                      text = raw.decode("utf-8-sig")
+                      sample = text.splitlines()[:5]
+                      print("AMOSTRA:", sample)
+                      try:
+                          dialect = csv.Sniffer().sniff("\n".join(sample))
+                          rows = list(csv.DictReader(io.StringIO(text), dialect=dialect))
+                          print("COLUNAS:", list(rows[0]) if rows else [])
+                          print("LINHAS:", len(rows))
+                          print("PRIMEIRAS LINHAS:", rows[:3])
+                      except Exception as error:
+                          print("FALHA DE LEITURA:", repr(error))
+          local = Path("territorio_sus/dados/regioes_saude.csv").read_bytes()
+          print("SHA256 CSV EMPACOTADO:", hashlib.sha256(local).hexdigest())
+          print("BYTES CSV EMPACOTADO:", len(local))
+          PY
