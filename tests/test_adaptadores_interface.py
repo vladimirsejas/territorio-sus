@@ -1,6 +1,9 @@
 import pandas as pd
 
-from territorio_sus import (\n    AdaptadorNacional, AdaptadorSIH, AdaptadorDEISEgresos,\n    EgresoHospitalario, adaptar_fluxos_sih,\n)
+from territorio_sus import (
+    AdaptadorNacional, AdaptadorSIH, AdaptadorDEISEgresos,
+    EgresoHospitalario, adaptar_fluxos_sih,
+)
 
 
 def test_sih_adapter_implements_minimal_national_interface():
