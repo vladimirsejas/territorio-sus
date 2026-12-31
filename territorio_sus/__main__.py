@@ -21,6 +21,7 @@ from .capacidades import formatar_capacidades
 from .datasus import UFS, baixar_brasil, baixar_internacoes
 from .hospitais import gerar
 from .regioes import (
+    ENTIDADES_RESIDENCIA_ESPECIAIS,
     avaliar_regioes,
     codigo_canton,
     codigo_entidad,
@@ -54,8 +55,15 @@ CONTAGENS = {
     "pct_dentro_geral": "% geral atendido na própria região",
     "residencia_exterior": "Moradores no exterior (código 88)",
     "residencia_fora_do_dpa": "Residência com código fora da tabela oficial",
-    "residencia_sem_estado": "Residência sem estado mexicano (fora de 01-32)",
+    "residencia_sem_estado": "Residência fora dos 32 estados mexicanos",
     "hospital_fora_do_catalogo": "Hospital sem estado no catálogo CLUES",
+    "residencia_outros_codigos": "Residência com código não classificado",
+    "residencia_entidad_37": "Residência nos Estados Unidos (código 37)",
+    "residencia_entidad_38": "Residência no resto da América Latina (código 38)",
+    "residencia_entidad_39": "Residência em outro continente (código 39)",
+    "residencia_entidad_77": "Residência ignorada (código 77)",
+    "residencia_entidad_88": "Não se aplica (código 88)",
+    "residencia_entidad_99": "Residência não especificada (código 99)",
 }
 
 
@@ -347,8 +355,9 @@ def equador(argumentos):
 def analisar_mexico(tabela, catalogo):
     """Evasão e invasão entre os estados do México.
 
-    Residência fora dos códigos 01-32 e hospital ausente do catálogo ficam fora
-    dos percentuais e são contados à parte, para não virarem "paciente de fora".
+    ENTIDAD é residência habitual; CLUES identifica o hospital. As categorias
+    especiais de ENTIDAD são preservadas em contagens próprias e nunca tratadas
+    como estados ou como moradores de outro estado mexicano.
     """
     mapa = mapa_do_mexico(catalogo)
     estado_do_hospital = catalogo.set_index("clues")["clave_entidad"]
@@ -373,6 +382,18 @@ def analisar_mexico(tabela, catalogo):
     resultado.resumo["total"] = total
     resultado.resumo["residencia_sem_estado"] = fora_residencia
     resultado.resumo["hospital_fora_do_catalogo"] = fora_hospital
+    for codigo in ENTIDADES_RESIDENCIA_ESPECIAIS:
+        resultado.resumo[f"residencia_entidad_{codigo}"] = int(
+            tabela.loc[residencia.eq(codigo), "internacoes"].sum()
+        )
+    codigos_especiais = set(ENTIDADES_RESIDENCIA_ESPECIAIS)
+    codigos_nao_classificados = (
+        residencia.notna()
+        & ~residencia.isin((*mapa.municipio, *codigos_especiais))
+    )
+    resultado.resumo["residencia_outros_codigos"] = int(
+        tabela.loc[codigos_nao_classificados, "internacoes"].sum()
+    )
     resultado.avisos[:] = [
         x for x in resultado.avisos if not x.startswith("Nenhum morador")
     ]
@@ -384,10 +405,20 @@ def analisar_mexico(tabela, catalogo):
             tabela[sem_estado].assign(c=residencia[sem_estado].fillna("vazio"))
             .groupby("c")["internacoes"].sum()
         )
-        detalhe = ", ".join(f"{c}: {int(n)}" for c, n in codigos.items())
+        rotulos = {
+            codigo: ENTIDADES_RESIDENCIA_ESPECIAIS[codigo]
+            for codigo in codigos.index if codigo in ENTIDADES_RESIDENCIA_ESPECIAIS
+        }
+        partes = [
+            f"{codigo} ({rotulos[codigo]}): {int(n)}" if codigo in rotulos
+            else f"{codigo}: {int(n)}"
+            for codigo, n in codigos.items()
+        ]
+        detalhe = ", ".join(partes)
         resultado.avisos.append(
-            f"{fora_residencia} egressos sem estado mexicano de residência ficaram fora "
-            f"dos percentuais (código: quantidade — {detalhe}). Veja o dicionário do INSP."
+            f"{fora_residencia} egresos com residência fora dos 32 estados mexicanos "
+            f"foram excluídos dos percentuais; categorias/códigos: {detalhe}. "
+            "Consulte o dicionário SAEH do INSP."
         )
     if fora_hospital:
         resultado.avisos.append(
@@ -399,16 +430,17 @@ def analisar_mexico(tabela, catalogo):
 def mexico(argumentos):
     p = argparse.ArgumentParser(
         prog="territorio_sus mexico",
-        description="Mostra em que estado moram e são internadas as pessoas no México "
-                    "(hospitais da Secretaría de Salud).",
+        description="Compara a entidade de residência habitual com a entidade do hospital "
+                    "identificado pela CLUES (hospitais da Secretaría de Salud).",
         epilog="Baixe a base 'SAEH Secretaría de Salud' em "
                "https://riisp.insp.mx/nada/index.php/catalog/18 (ZIP, sem precisar extrair) "
-               "e o catálogo CLUES da DGIS em CSV.",
+               "e o catálogo CLUES da DGIS (baixe o XLSX oficial e exporte como CSV "
+               "com as colunas clues, clave_entidad e nombre_entidad).",
     )
     p.add_argument("arquivos", nargs="+", help="o ZIP do INSP, ou CSVs com as mesmas colunas")
     p.add_argument("--catalogo", required=True, help="arquivo CSV do catálogo CLUES")
     p.add_argument("--ano", nargs="+", help="ex.: 2024, ou 2022 2024, ou 2008-2024; sem isto, usa todos")
-    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 (ex.: I21 I60-I69)")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="filtra pela reseleção da afección principal (afecprin, CIE-10; ex.: I21 I60-I69)")
     p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
     p.add_argument("-o", "--saida", help="planilha de saída")
     a = p.parse_args(argumentos)

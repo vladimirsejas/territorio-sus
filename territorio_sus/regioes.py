@@ -218,6 +218,16 @@ def mapa_do_equador(nivel="provincia"):
 # Os 32 estados do México nos códigos do catálogo CLUES.
 ESTADOS_MEXICO = tuple(f"{n:02d}" for n in range(1, 33))
 
+# Categorias oficiais da variável ENTIDAD no dicionário SAEH/INSP.
+ENTIDADES_RESIDENCIA_ESPECIAIS = {
+    "37": "Estados Unidos de América",
+    "38": "Resto de América Latina",
+    "39": "Otro continente",
+    "77": "Se ignora",
+    "88": "No aplica",
+    "99": "No especificado",
+}
+
 
 def codigo_entidad(serie):
     """Código de estado do México (2 dígitos). Inválido vira <NA>."""

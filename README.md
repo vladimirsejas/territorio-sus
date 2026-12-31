@@ -199,21 +199,40 @@ Opções: `--nivel canton` (o padrão é `provincia`), `--ano 2025` (ou vários 
 
 Moradores no exterior (código 88) e residências fora da tabela oficial são contados à parte. O esquema foi conferido no arquivo de 2025; outros anos precisam ter as colunas `cant_res`, `cant_ubi` e `anio_egr`. Os dados do INEC são publicados sob licença CC-BY-4.0.
 
-## México (hospitais da Secretaría de Salud)
+## México (SAEH, Secretaría de Salud)
 
-Mostra em que estado do México a pessoa mora e em que estado foi internada.
+O cálculo compara a **entidade de residência habitual** do paciente com a entidade federativa do hospital. A residência vem de `entidad`; a localização do hospital é obtida ligando `clues` ao catálogo CLUES da DGIS. A unidade contada é o egreso hospitalario (episódio), não uma pessoa única.
 
-1. Abra https://riisp.insp.mx/nada/index.php/catalog/18 e baixe a base "SAEH Secretaría de Salud" (ZIP, cerca de 1,6 GB). Não precisa extrair.
-2. Tenha o catálogo de hospitais CLUES, da DGIS, em CSV (com as colunas `clues`, `clave_entidad` e `nombre_entidad`).
-3. No terminal:
+1. Baixe a base SAEH compilada pelo INSP em https://riisp.insp.mx/nada/index.php/catalog/18 (arquivo ZIP; não precisa extrair).
+2. Baixe o catálogo oficial CLUES na [página da DGIS](https://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html). A página disponibiliza o arquivo **Establecimientos de Salud (XLSX)**; o [arquivo de setembro de 2026](https://gobi.salud.gob.mx/gobi/catalogos/catalogosmaestros/ESTABLECIMIENTO_SALUD_202609.xlsx?V=2026.10.27) é o download direto consultado nesta revisão. Prefira sempre o link da página da DGIS para obter a edição mais recente. Exporte/Salve como CSV e disponibilize as colunas `clues`, `clave_entidad` e `nombre_entidad` com esses nomes. O catálogo é aberto a todo o setor saúde e a DGIS informa que não há restrições para uso das variáveis CLUES.
+3. Execute:
 
 ```
-python -m territorio_sus mexico Base_Saeh_Egresos_2008_2024.zip --catalogo catclues_2010_2025.csv --ano 2024
+python -m territorio_sus mexico Base_Saeh_Egresos_2008_2024.zip --catalogo catalogo_clues.csv --ano 2024
 ```
 
-`--ano` aceita um ano, vários ou uma faixa (`2008-2024`); sem ele, usa todos. Também há `--doenca I21` (coluna `afecprin`) e `--csv`. A base inteira tem 44,8 milhões de linhas e a leitura demora alguns minutos.
+`--ano` aceita um ano, vários ou uma faixa; sem ele, usa todos os anos presentes no arquivo. O código não impõe limite de anos. `--doenca I21` filtra `afecprin`, definida pelo INSP como **código CIE-10 da reseleção da afección principal** (não confundir com diagnóstico inicial); `--csv` também grava as tabelas em CSV.
 
-Só entram hospitais da Secretaría de Salud: IMSS, ISSSTE e rede privada ficam de fora, então o resultado não representa o país todo. Residência sem estado mexicano e hospitais sem estado no catálogo são contados à parte. Cite a fonte como o INSP pede na página da base.
+### Significado das variáveis SAEH
+
+- `entidad`: entidade de residência habitual do paciente, não a entidade do hospital.
+- `clues`: Clave Única de Establecimientos en Salud, identificador do estabelecimento de saúde; o catálogo DGIS permite recuperar sua entidade.
+- `afecprin`: código CIE-10 da reseleção da afección principal.
+- `anio_base`: ano da base de dados. O dicionário da tabela Egresos documenta valores de 2008 a 2024. É o ano-base informado pela fonte, não uma variável de data de atendimento independente.
+
+A variável `entidad` documenta estas categorias especiais além dos estados (01–32): `37` Estados Unidos de América; `38` Resto de América Latina; `39` Otro continente; `77` Se ignora; `88` No aplica; `99` No especificado. O programa preserva e apresenta as contagens de cada categoria separadamente, sem convertê-las em estados mexicanos. Todas ficam fora dos percentuais estaduais.
+
+A base corresponde à Secretaría de Salud. Não representa todo o sistema hospitalar mexicano: IMSS, ISSSTE e rede privada não estão incluídos. Hospitais cuja CLUES não encontre correspondência estadual válida no catálogo também ficam fora dos percentuais e são contabilizados separadamente.
+
+### Condições de uso e citação do INSP
+
+O RIISP informa que o acesso aos microdados é gratuito e direto. Autoriza o uso desde que a fonte seja citada, para permitir que terceiros verifiquem a informação. O INSP declara que não se responsabiliza pela interpretação ou aplicação dos resultados. A página registra **“Derechos reservados INSP-UISP 2022”**; ela não apresenta uma licença aberta do tipo CC-BY para esta base, portanto o projeto não a rotula como CC-BY nem presume direitos além das condições expressas pelo RIISP.
+
+A página do estudo fornece a seguinte forma de citação (reproduzida conforme publicada, inclusive o intervalo 2008–2020 no título da referência):
+
+> Fuente: Palacio-Mejía Lina Sofía, Hernández-Ávila Juan Eugenio, Morales-Carmona Evangelina, Espín-Arellano Lucino Iván, Molina-Vélez Diana. Egresos hospitalarios Secretaría de Salud/DGIS 2008-2020. Base de datos estandarizada. Unidad de Inteligencia en Salud Pública. Instituto Nacional de Salud Pública. Elaborado con el Proyecto 1303 Sistema para el análisis espacio-temporal y visualización cuantitativa de la situación general de los principales problemas de salud, los recursos y costos, a partir de la vinculación de grandes bases de datos del sector salud en México. Financiado por PRONACE - CONACYT. 2022. Cuernavaca, Morelos, México. Disponible en: https://riisp.insp.mx
+
+A citação é a exigida pela página atual do estudo; como o título da referência mantém 2008–2020 enquanto o catálogo descreve a série SAEH 2008–2024, preserve o texto oficial e identifique no trabalho a versão/período efetivamente utilizado.
 
 ## Só uma doença, vários anos, CSV
 

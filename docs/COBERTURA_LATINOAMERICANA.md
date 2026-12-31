@@ -12,7 +12,7 @@ O período deve ser escolhido pelo usuário. Nenhum adaptador deve impor um inte
 |---|---|---|
 | Brasil | Implementado | SIH/SUS: `MUNIC_RES` (residência) e `MUNIC_MOV` (local de internação/movimentação), com semântica distinta preservada. |
 | Equador | Implementado | INEC, Registro Estadístico de Egresos Hospitalarios 2025: `prov_res`/`cant_res` (residência) e `prov_ubi`/`cant_ubi` (hospital), CSV separado por vírgula, códigos DPA 2025, licença CC-BY-4.0. Residência no exterior usa `88`/`8800`. Validado fora da CI com o arquivo oficial baixado manualmente (ver abaixo). |
-| México | Implementado (nível estadual, só Secretaría de Salud) | SAEH Secretaría de Salud 2008–2024, compilado pelo INSP: `entidad` (residência) e `clues` (hospital, ligado ao estado pelo catálogo CLUES da DGIS). |
+| México | Implementado (nível estadual, só Secretaría de Salud) | SAEH Secretaría de Salud, série 2008–2024 do INSP: `entidad` = entidade de residência habitual; `clues` = identificador do estabelecimento, ligado à entidade do hospital pelo catálogo CLUES da DGIS; `anio_base` = ano da base; `afecprin` = código CIE-10 da reseleção da afección principal. Categorias especiais de residência são mantidas separadas. |
 | Chile | Não integrado | O DEIS 2022 já tem adaptador, mas a base aberta validada registra comuna de residência e não fornece localidade do estabelecimento onde ocorreu a internação. Não há vínculo oficial no arquivo usado que permita derivar a comuna de atendimento. Logo, o adaptador DEIS não pode produzir uma matriz residência × atendimento; ele permanece útil para análise por residência. |
 
 ## Pesquisa de outros países
@@ -52,15 +52,19 @@ O percentual não mede acesso individual nem qualidade: é a distribuição dos 
 
 ## México
 
+Fonte oficial: [SAEH Secretaría de Salud 2008–2024, RIISP/INSP](https://riisp.insp.mx/nada/index.php/catalog/18). Dicionário de `entidad`: https://riisp.insp.mx/nada/index.php/catalog/18/variable/F1/V18?name=ENTIDAD. Dicionário de `clues`: https://riisp.insp.mx/nada/index.php/catalog/18/variable/V4. Dicionário de `afecprin`: https://riisp.insp.mx/nada/index.php/catalog/18/variable/V45. Dicionário de `anio_base`: https://riisp.insp.mx/nada/index.php/catalog/18/variable/F1/V3?name=anio_base. Catálogo CLUES: https://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html.
+
 Arquivo setorial conferido em 31/12/2026 (`egresos_sectorial_2024.csv`, de repodatos.atdt.gob.mx, SHA-256 `14e026f0782ecfbd51b798abbbd1f7e8dad9be028ab0e90bb65e782895ffeb0e`, 5.877.494 registros): não há coluna de residência. A coluna `cedocve` coincide com o estado do hospital no catálogo CLUES em todos os 5.662.191 registros comparáveis; portanto este arquivo **não** permite calcular fluxos e não é usado.
 
-A base usada é a da Secretaría de Salud compilada pelo INSP (https://riisp.insp.mx/nada/index.php/catalog/18). Conferido em 31/12/2026 no arquivo `Base_Saeh_Egresos_2008_2024.zip`:
+A base usada é a série SAEH da Secretaría de Salud compilada pelo INSP (https://riisp.insp.mx/nada/index.php/catalog/18). O dicionário oficial identifica `entidad` como **entidade de residência habitual** e apresenta as categorias: 01–32 (entidades federativas), 37 (Estados Unidos de América), 38 (Resto de América Latina), 39 (Otro continente), 77 (Se ignora), 88 (No aplica) e 99 (No especificado). Portanto, não é correto agrupar todos os códigos especiais como se tivessem o mesmo significado. O adaptador mantém contagens específicas para cada um.
 
-- 44.844.719 linhas, 53 colunas, nenhuma linha com número de colunas diferente; anos 2008–2024 (`anio_base`);
-- `entidad` sempre preenchida; além dos estados 01–32 aparecem os códigos 37, 38, 39, 77, 88 e 99, que o programa conta à parte sem interpretar;
-- `clues` sempre preenchida.
+No arquivo Egresos, `clues` é a chave única do estabelecimento de saúde; o estado do hospital é obtido pelo catálogo CLUES oficial da DGIS. `afecprin` é a reseleção da afección principal em CIE-10. `anio_base` é o ano da base, documentado de 2008 a 2024 na versão consultada. O código não limita os anos solicitados: processa os anos efetivamente presentes nos arquivos fornecidos.
 
-O fluxo completo (ligação com o catálogo e percentuais) foi testado só em uma amostra de 5.000 linhas; **ainda falta a execução com o arquivo inteiro**. No catálogo `catclues_2010_2025.csv` há linhas "sin dato" e linhas com colunas deslocadas, que são ignoradas: na amostra, 1,5% dos egressos ficaram sem estado do hospital.
+O catálogo DGIS é publicado em XLSX na página https://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html; para a interface atual do comando, exporte-o como CSV com as colunas `clues`, `clave_entidad` e `nombre_entidad`. A DGIS declara que as variáveis CLUES são abertas a todo o setor saúde e não têm restrições de uso.
+
+O RIISP permite download gratuito e autoriza o uso sob condição de citação. A página registra direitos reservados INSP-UISP 2022 e não declara licença CC-BY para esta base. A forma de citação publicada está transcrita no README. O INSP também exclui responsabilidade pela interpretação e aplicação dos resultados.
+
+A conferência descritiva do arquivo integral registrada acima não equivale à execução integral do pipeline de análise. O teste de integração automatizado usa apenas registros sintéticos; nenhum dado real SAEH ou CLUES é versionado no repositório.
 
 ## Limitações de interpretação
 
