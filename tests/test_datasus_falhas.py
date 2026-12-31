@@ -69,14 +69,26 @@ def test_download_reports_exhausted_transient_retries(monkeypatch):
         datasus.baixar_arquivo("RDSP2501.dbc", tentativas=2, espera=0)
 
 
-def test_download_rejects_invalid_retry_count_by_natural_failure(monkeypatch):
+@pytest.mark.parametrize("tentativas", [0, -1, True, 1.5])
+def test_download_rejects_invalid_retry_count_before_network(monkeypatch, tentativas):
     class FakeFTP:
         def __init__(self, *args, **kwargs):
             raise AssertionError("FTP não deveria ser chamado")
 
     monkeypatch.setattr(datasus.ftplib, "FTP", FakeFTP)
-    with pytest.raises(UnboundLocalError):
-        datasus.baixar_arquivo("RDSP2501.dbc", tentativas=0, espera=0)
+    with pytest.raises(ValueError, match="tentativas"):
+        datasus.baixar_arquivo("RDSP2501.dbc", tentativas=tentativas, espera=0)
+
+
+@pytest.mark.parametrize("espera", [-1, True, float("inf")])
+def test_download_rejects_invalid_retry_delay_before_network(monkeypatch, espera):
+    class FakeFTP:
+        def __init__(self, *args, **kwargs):
+            raise AssertionError("FTP não deveria ser chamado")
+
+    monkeypatch.setattr(datasus.ftplib, "FTP", FakeFTP)
+    with pytest.raises(ValueError, match="espera"):
+        datasus.baixar_arquivo("RDSP2501.dbc", tentativas=1, espera=espera)
 
 
 def test_baixar_internacoes_fails_closed_when_month_download_is_missing(monkeypatch):
