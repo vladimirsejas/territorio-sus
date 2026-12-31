@@ -353,3 +353,56 @@ def test_comparison_factory_requires_territorial_harmonization_transformation():
     )
     assert result.comparability["status"] == "COM_RESTRICOES"
     assert result.transformation_refs == ("territorial-harmonization",)
+
+
+def test_comparison_factory_rejects_periods_inconsistent_with_metadata():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ValueError, match="períodos dos metadados"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-period-mismatch", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2023",), fontes=(source,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_incoherent_indicator_references():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ValueError, match="dois indicadores distintos"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-indicator-refs", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("same", "same"),
+            territory_refs=("BR:1",), periods=("2022",), fontes=(source,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_territorial_harmonization_must_consume_compared_indicator_source():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    other = FonteDados("other-source", "BR", "Other", "Dataset")
+    transform = Transformacao(
+        "harmonize-unrelated", ("other-source",),
+        "harmonizacao_territorial", {}, "harmonized",
+    )
+    with pytest.raises(ValueError, match="fonte de pelo menos um"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-unrelated-harmonization", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source, other), transformacoes=(transform,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_evaluation_contains_the_two_indicator_references():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-refs", metadados_a=metadata, metadados_b=metadata,
+        indicator_refs=("indicator-left", "indicator-right"),
+        territory_refs=("BR:1",), periods=("2022",), fontes=(source,),
+        software_version="0.4.0", result={},
+    )
+    assert result.comparability["indicator_refs"] == ["indicator-left", "indicator-right"]
