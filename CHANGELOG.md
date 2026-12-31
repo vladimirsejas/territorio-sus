@@ -2,7 +2,7 @@
 
 ## Não publicado
 
-- Contratos de proveniência para fontes e transformações, com serialização JSON.
+- Contratos de proveniência para fontes e transformações, com serialização JSON.\n- Parâmetros de transformação e resultados profundamente imutáveis, com validação de valores JSON e rejeição de NaN/infinito.\n- Validação do formato SHA-256 opcional em hashes de saída e validação estrita de datas de recuperação.\n- Metadados essenciais ausentes classificados como `NAO_COMPARAVEL`; justificativas não podem liberar comparações sem esses metadados.
 - Metadados epidemiológicos explícitos e motor determinístico conservador de comparabilidade.
 - Identidade territorial contextual por país, sistema de códigos e versão; validação de referências hierárquicas fornecidas.
 - Registro serializável de resultados de comparação.
