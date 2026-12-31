@@ -6,6 +6,7 @@ fontes nem substituem os formatos nacionais.
 
 from dataclasses import dataclass
 from datetime import date
+from typing import ClassVar
 import math
 import re
 
@@ -146,7 +147,7 @@ class AvaliacaoComparabilidade:
     justification: str
     dimensions_checked: tuple[str, ...] = ()
 
-    ESTADOS = (
+    ESTADOS: ClassVar[tuple[str, ...]] = (
         "COMPARABLE",
         "CONDITIONALLY_COMPARABLE",
         "NOT_COMPARABLE",
