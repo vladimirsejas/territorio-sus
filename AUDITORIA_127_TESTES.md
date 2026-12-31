@@ -1,7 +1,7 @@
 # Auditoria dos 127 requisitos — estado verificável
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit com proveniência oficial, adaptador DEIS e CI integralmente aprovada: `50479bfd883e49316da253b500d89670ff9b3c6e`
+**Commit com proveniência oficial, adaptador DEIS e CI integralmente aprovada: `bb9acaf1cc4abe51bf84d20561d1a003e5cc7b3f`
 **Data:** 31/12/2026
 
 ## Aviso de integridade
@@ -36,14 +36,14 @@ A execução do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com s
 
 | Ambiente | Resultado |
 |---|---:|
-| Ubuntu — Python 3.10 | 291 passed |
-| Ubuntu — Python 3.14 | 291 passed |
-| Windows — Python 3.10 | 291 passed |
-| Windows — Python 3.14 | 291 passed |
+| Ubuntu — Python 3.10 | 292 passed |
+| Ubuntu — Python 3.14 | 292 passed |
+| Windows — Python 3.10 | 292 passed |
+| Windows — Python 3.14 | 292 passed |
 
 Nos quatro ambientes, a pipeline também instalou o pacote, construiu o wheel, verificou a presença de `territorio_sus/dados/regioes_saude.csv` no artefato e executou `tests/smoke_installed_wheel.py`.
 
-Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917635522
+Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917991928
 
 ## Verificação de duplicações nos testes
 
