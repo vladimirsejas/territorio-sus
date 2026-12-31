@@ -160,3 +160,57 @@ def test_metadata_normalizes_country_code_and_trims_text():
 def test_metadata_none_optional_fields_are_reported_as_missing_only_when_essential():
     item = metadata(method=None, inclusion_criteria=None)
     assert item.ausentes() == ()
+
+
+
+def test_territorial_version_difference_requires_harmonization_transform():
+    result = avaliar_comparabilidade(metadata(), metadata(territorial_version="official-2023"))
+    assert result.status is StatusComparabilidade.COM_RESTRICOES
+    assert result.required_transformations == ("harmonizacao_territorial",)
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True,
+            justificativa="A revisão foi documentada, mas ainda não harmonizada.",
+        )
+    exigir_comparabilidade(
+        result, permitir_restricoes=True,
+        justificativa="Correspondência territorial oficial aplicada e validada.",
+        transformacoes_aplicadas=("harmonizacao_territorial",),
+    )
+
+
+def test_cross_country_comparison_requires_contextual_harmonization():
+    result = avaliar_comparabilidade(
+        metadata(country_code="BR"),
+        metadata(country_code="CL", source_id="DEIS-CL"),
+    )
+    with pytest.raises(ComparacaoBloqueada, match="revisao_contexto_nacional"):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True,
+            justificativa="Revisão nacional concluída.",
+        )
+    exigir_comparabilidade(
+        result, permitir_restricoes=True,
+        justificativa="Definições e cobertura nacional documentadas.",
+        transformacoes_aplicadas=("revisao_contexto_nacional",),
+    )
+
+
+def test_age_standardization_difference_requires_standardization():
+    result = avaliar_comparabilidade(
+        metadata(), metadata(age_standardization="direct standardization, WHO 2000")
+    )
+    assert "padronizacao_etaria" in result.required_transformations
+    with pytest.raises(ComparacaoBloqueada):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True, justificativa="Revisão efetuada."
+        )
+
+
+def test_comparison_guard_rejects_string_for_applied_transformations():
+    result = avaliar_comparabilidade(metadata(), metadata(territorial_version="2023"))
+    with pytest.raises(TypeError):
+        exigir_comparabilidade(
+            result, permitir_restricoes=True, justificativa="review",
+            transformacoes_aplicadas="harmonizacao_territorial",
+        )
