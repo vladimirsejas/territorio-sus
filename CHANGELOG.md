@@ -2,6 +2,13 @@
 
 ## Não publicado
 
+- Contratos de proveniência para fontes e transformações, com serialização JSON.
+- Metadados epidemiológicos explícitos e motor determinístico conservador de comparabilidade.
+- Identidade territorial contextual por país, sistema de códigos e versão; validação de referências hierárquicas fornecidas.
+- Registro serializável de resultados de comparação.
+- Descoberta documentada da fonte oficial DEIS/Chile; adaptador chileno permanece não implementado por falta de validação de esquema e condições de acesso reproduzíveis.
+- Empacotamento setuptools por descoberta de pacotes e verificação do CSV territorial no wheel pela CI.
+
 - Validação de entradas dos contratos: datas estritas, períodos com ano válido e listas de textos normalizadas.
 - Adaptador SIH e análise regional agora tratam índices duplicados sem cruzar contagens entre linhas.
 - Validação explícita de colunas obrigatórias e do parâmetro mínimo da análise regional.
