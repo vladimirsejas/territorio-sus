@@ -47,10 +47,11 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
     if missing_a or missing_b:
         missing = sorted(set(missing_a) | set(missing_b))
         return Avaliacao(
-            StatusComparabilidade.COM_RESTRICOES,
+            StatusComparabilidade.NAO_COMPARAVEL,
             ("METADADOS_ESSENCIAIS_AUSENTES",),
-            "Não é possível declarar comparabilidade: faltam metadados essenciais (" + ", ".join(missing) + ").",
-            evaluated, ("Comparabilidade permanece não demonstrada.",),
+            "Comparação bloqueada: faltam metadados essenciais ("
+            + ", ".join(missing) + ").",
+            evaluated,
             indicator_refs=(indicador_a, indicador_b),
         )
 
@@ -110,7 +111,6 @@ def exigir_comparabilidade(
         return
     if (
         avaliacao.status is StatusComparabilidade.COM_RESTRICOES
-        and "METADADOS_ESSENCIAIS_AUSENTES" not in avaliacao.reason_codes
         and permitir_restricoes
         and isinstance(justificativa, str)
         and justificativa.strip()
