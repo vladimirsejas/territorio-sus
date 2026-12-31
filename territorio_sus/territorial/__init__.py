@@ -7,10 +7,12 @@ from .correspondencia import (
     VinculoTerritorial,
     validar_correspondencia,
 )
+from .registro import RegistroCorrespondencias
 
 __all__ = [
     "CorrespondenciaTerritorial",
     "ReferenciaTerritorial",
+    "RegistroCorrespondencias",
     "TipoRelacaoTerritorial",
     "VinculoTerritorial",
     "validar_correspondencia",
