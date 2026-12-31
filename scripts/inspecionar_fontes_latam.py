@@ -104,26 +104,36 @@ def mexico():
 
 def colombia():
     endpoint = "https://www.datos.gov.co/api/views/4k9h-8qiu.json"
-    try:
-        metadata = json.loads(baixar(endpoint,TEMP/"colombia_rips_metadata.json").read_text(encoding="utf-8"))
-        columns = metadata.get("columns", [])
-        names = [column.get("fieldName") for column in columns]
-        print("COLOMBIA RIPS TITLE", metadata.get("name"))
-        print("COLOMBIA RIPS LICENSE", metadata.get("licenseId"), metadata.get("license"))
-        print("COLOMBIA RIPS FIELDS", names)
-        sample_url = "https://www.datos.gov.co/resource/4k9h-8qiu.json?$limit=1"
-        sample = json.loads(baixar(sample_url,TEMP/"colombia_rips_sample.json").read_text(encoding="utf-8"))
-        print("COLOMBIA RIPS SAMPLE FIELDS", list(sample[0]) if sample else [])
-    except Exception as exc:
-        print("COLOMBIA RIPS OPEN-DATA SCHEMA NOT CONFIRMED:", repr(exc))
-
+    metadata = json.loads(baixar(endpoint,TEMP/"colombia_rips_metadata.json").read_text(encoding="utf-8"))
+    columns = metadata.get("columns", [])
+    names = [column.get("fieldName") for column in columns]
+    print("COLOMBIA RIPS TITLE", metadata.get("name"))
+    print("COLOMBIA RIPS LICENSE", metadata.get("licenseId"), metadata.get("license"))
+    print("COLOMBIA RIPS FIELDS", names)
+    sample_url = "https://www.datos.gov.co/resource/4k9h-8qiu.json?$limit=1"
+    sample = json.loads(baixar(sample_url,TEMP/"colombia_rips_sample.json").read_text(encoding="utf-8"))
+    sample_fields = list(sample[0]) if sample else []
+    print("COLOMBIA RIPS SAMPLE FIELDS", sample_fields)
+    expected = {"departamento","municipio","a_o","tipoatencion","diagnostico","numeroatenciones"}
+    if set(names) == expected:
+        return {
+            "status": "não_elegível",
+            "motivo": (
+                "O recurso público é agregado por departamento/município, ano, "
+                "tipo de atendimento e diagnóstico; não publica separadamente "
+                "município de residência e local do prestador."
+            ),
+            "campos": names,
+            "licenca": metadata.get("licenseId"),
+        }
+    return {"status":"esquema_requer_revisão","campos":names,"licenca":metadata.get("licenseId")}
 
 if __name__=="__main__":
     results={}
     for country, function in (("Equador",equador),("México",mexico),("Colômbia",colombia)):
         try:
-            function()
-            results[country]={"status":"validado"}
+            outcome=function()
+            results[country]=outcome or {"status":"validado"}
         except Exception as exc:
             results[country]={"status":"não_validado","motivo":repr(exc)}
             print(f"::warning::{country}: fonte não validada; {exc!r}")
