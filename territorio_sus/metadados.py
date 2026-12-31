@@ -1,0 +1,37 @@
+"""Metadados epidemiológicos explícitos para avaliar indicadores."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class MetadadosIndicador:
+    concept: str | None
+    numerator_definition: str | None
+    denominator_definition: str | None
+    unit: str | None
+    event_unit: str | None
+    period: str | None
+    age_group: str | None
+    population_coverage: str | None
+    geographic_coverage: str | None
+    classification_system: str | None
+    classification_version: str | None
+    source_id: str | None
+    method: str | None = None
+    inclusion_criteria: str | None = None
+    exclusion_criteria: str | None = None
+    age_standardization: str | None = None
+    rate_type: str | None = None
+    territorial_version: str | None = None
+
+    CAMPOS_ESSENCIAIS = (
+        "concept", "numerator_definition", "denominator_definition", "unit",
+        "event_unit", "period", "age_group", "population_coverage",
+        "geographic_coverage", "classification_system", "source_id",
+    )
+
+    def ausentes(self):
+        return tuple(
+            name for name in self.CAMPOS_ESSENCIAIS
+            if not isinstance(getattr(self, name), str) or not getattr(self, name).strip()
+        )
