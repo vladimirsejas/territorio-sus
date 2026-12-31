@@ -26,7 +26,7 @@ A criação de um `ResultadoComparacao` verifica se as fontes citadas pelos meta
 
 Quando a avaliação contém restrições, o padrão é bloquear. A função `exigir_comparabilidade` só aceita uma avaliação `COM_RESTRICOES` quando o chamador informa `permitir_restricoes=True` e fornece justificativa não vazia. Essa justificativa é registrada em `ResultadoComparacao.limitations` quando a comparação é criada por `criar_resultado_comparacao`. O mecanismo não autoriza `NAO_COMPARAVEL` nem metadados essenciais ausentes.
 
-## Chile: fonte identificada, adaptador bloqueado
+## Chile: adaptador DEIS implementado
 
 O DEIS/MINSAL mantém dados abertos de egresos hospitalarios por comuna de residência para 2001–2023, conforme sua FAQ oficial. A página de sistemas também publica estruturas, formulários e esquemas do IEEH por ano. O acesso operacional ao sistema de registro e às bases detalhadas pode exigir credenciais; a documentação histórica descreve importação/exportação por meio de sistema autenticado.
 
@@ -37,14 +37,16 @@ Fontes oficiais consultadas:
 - Norma Técnica 235 / IEEH: https://repositoriodeis.minsal.cl/ContenidoSitioWeb2020/EstandaresNormativa/NORMA_TECNICA_235_DECRETO_EXENTO_58_SSP_2023.pdf
 - Catálogo de dados abertos DEIS: https://deis.minsal.cl/inicio-prueba/
 
-**Bloqueio técnico registrado:** a descoberta confirma a existência das bases e da documentação, mas não foi possível validar, nesta implementação, um arquivo público concreto com esquema, colunas, códigos territoriais, licença e condições de uso suficientes para construir um adaptador reproduzível. Por isso, nenhum leitor DEIS foi criado e nenhuma coluna ou URL de download foi presumida. O adaptador permanece **NÃO IMPLEMENTADO**.
+**Implementação:** `AdaptadorDEISEgresos` consome uma tabela DEIS já baixada e mapeia as colunas documentadas pela Norma Técnica 241: `COMUNA_RESIDENCIA`, `REGION_RESIDENCIA`, `AÑO_EGRESO`, `DIAG1`, `DIAG2`, `SEXO` e `EDAD_AÑOS`. O resultado é `EgresoHospitalario`, que preserva a comuna de residência, região, ano, diagnósticos, sexo e idade quando disponíveis.
 
-A unidade chilena deve permanecer como `egreso hospitalario`; não é convertida em AIH. Uma comparação entre AIH/SIH e egresos DEIS será recusada pelo motor quando a unidade de evento diferir.
+A base pública por comuna de residência não identifica necessariamente a comuna de atendimento. Por isso, o adaptador **não** implementa `Fluxo` e não inventa uma comuna de serviço. A unidade permanece `egreso_hospitalario`, nunca AIH. A comparação direta com AIH/SIH é bloqueada pela diferença de unidade de evento.
+
+A versão DEIS 2022 é listada no catálogo público como `EGRESOS_2022.zip`. O adaptador é um leitor de esquema documentado e não faz download automático nem presume que todos os anos tenham colunas idênticas. A conferência do esquema anual continua obrigatória.
 
 ## Identidade territorial
 
 A chave contextual de um território é país + sistema de codificação + código original + versão territorial. O código é mantido como texto, preservando zeros à esquerda. O contrato não cria hierarquias, equivalências históricas ou datas administrativas que não tenham sido fornecidas pela fonte.
 
-## Interface de adaptadores
+## Adaptadores concretos\n\n- Brasil: `AdaptadorSIH` transforma tabelas agregadas SIH em `Fluxo`, com unidade AIH.\n- Chile: `AdaptadorDEISEgresos` transforma registros DEIS em `EgresoHospitalario`, com comuna de residência e unidade egreso hospitalario.\n\n## Interface de adaptadores
 
 A interface mínima `AdaptadorNacional` define país, fonte, unidade do evento, sistema de códigos e o método de conversão para `Fluxo`. `AdaptadorSIH` implementa essa interface sem remover nem alterar a função histórica `adaptar_fluxos_sih`. Nenhum adaptador chileno é declarado: a interface é um contrato, não uma afirmação de cobertura nacional.
