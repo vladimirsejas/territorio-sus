@@ -235,6 +235,7 @@ class EgresoHospitalario:
         ):
             raise ValueError("discharge_month deve estar entre 1 e 12 ou ser None.")
         for field in (
+            "diagnosis_primary", "external_cause_diagnosis", "sex",
             "residence_commune_name", "residence_region_name", "provider_ownership",
             "health_insurance_code", "health_insurance_name", "origin_country", "ethnicity",
             "age_group", "discharge_condition", "main_surgical_intervention", "main_procedure",
