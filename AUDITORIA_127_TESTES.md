@@ -1,7 +1,7 @@
 # Auditoria dos 127 requisitos — estado verificável
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit mais recente com CI integralmente aprovada: `a01fe1d0795a3e4c1808dd755704bf8f38c2c270`
+**Commit com proveniência oficial, adaptador DEIS e CI integralmente aprovada: `50479bfd883e49316da253b500d89670ff9b3c6e`
 **Data:** 31/12/2026
 
 ## Aviso de integridade
@@ -24,8 +24,8 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 | Metadados epidemiológicos | IMPLEMENTADOS E TESTADOS | Campos textuais, códigos de país, normalização e identificação de ausências; não certifica validade científica das definições. |
 | Motor de comparabilidade | IMPLEMENTADO E TESTADO | Regras determinísticas, bloqueio de incompatibilidades essenciais e exigência de transformações rastreadas para restrições territoriais/nacionais e metodológicas; protocolo científico específico continua necessário. |
 | Resultados auditáveis | IMPLEMENTADOS E TESTADOS | Encadeamento de fontes/transformações e registro de limitações. |
-| Adaptadores internacionais | NÃO IMPLEMENTADOS | Fonte concreta, esquema, licença e identificadores territoriais reproduzíveis não foram confirmados para o adaptador DEIS/Chile. |
-| CSV territorial empacotado | INTEGRIDADE ESTRUTURAL TESTADA | CSV incluído no wheel e validado estruturalmente; proveniência oficial e vigência não certificadas. |
+| Adaptadores internacionais | IMPLEMENTADO PARA CHILE/DEIS | Adaptador de egresos hospitalarios por comuna de residência, com códigos DPA preservados e campos documentados; não inventa comuna de atendimento. Outros países ainda não integrados. |
+| CSV territorial empacotado | PROVENIÊNCIA OFICIAL CERTIFICADA | Reconstruído do recurso oficial do Ministério da Saúde; manifesto SHA-256, sincronização automatizada, 5.570 municípios, 27 UFs e 439 regiões. Vigência histórica deve ser tratada por versão. |
 | Instalação e compatibilidade | PASSOU NA CI | Ubuntu e Windows, Python 3.10 e 3.14; instalação, wheel, smoke test e pytest. |
 | Reconciliação com dados oficiais atuais | NÃO COMPROVADA NESTA CI | Requer protocolo de consulta, período, extração e comparação com fonte oficial. |
 | Operações numéricas de correspondência | IMPLEMENTADAS COM LIMITES | Agregação aditiva e redistribuição ponderada com conservação de totais e validação de pesos implementadas; seleção/estimação de pesos e aplicação a taxas continuam dependentes de fundamentação científica. |
@@ -36,14 +36,14 @@ A execução do commit `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com s
 
 | Ambiente | Resultado |
 |---|---:|
-| Ubuntu — Python 3.10 | 282 passed |
-| Ubuntu — Python 3.14 | 282 passed |
-| Windows — Python 3.10 | 282 passed |
-| Windows — Python 3.14 | 282 passed |
+| Ubuntu — Python 3.10 | 291 passed |
+| Ubuntu — Python 3.14 | 291 passed |
+| Windows — Python 3.10 | 291 passed |
+| Windows — Python 3.14 | 291 passed |
 
 Nos quatro ambientes, a pipeline também instalou o pacote, construiu o wheel, verificou a presença de `territorio_sus/dados/regioes_saude.csv` no artefato e executou `tests/smoke_installed_wheel.py`.
 
-Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52916059373
+Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52917635522
 
 ## Verificação de duplicações nos testes
 
