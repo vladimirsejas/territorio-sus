@@ -37,8 +37,8 @@ def _pais(valor):
 
 def _periodo(valor):
     valor = _texto_obrigatorio("period", valor)
-    if not re.fullmatch(r"\d{4}(?:-(?:0[1-9]|1[0-2]))?", valor):
-        raise ValueError("period deve estar no formato AAAA ou AAAA-MM.")
+    if not re.fullmatch(r"\d{4}(?:-(?:0[1-9]|1[0-2]))?", valor) or int(valor[:4]) == 0:
+        raise ValueError("period deve estar no formato AAAA ou AAAA-MM, com ano maior que zero.")
     return valor
 
 
