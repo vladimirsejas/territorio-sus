@@ -57,6 +57,8 @@ def main() -> None:
     dom_condicao = set()
     amostra_ano = []
     amostra_ano_desconhecido = []
+    total_amostra_ano = 0
+    total_amostra_ano_desconhecido = 0
 
     with zipfile.ZipFile(io.BytesIO(dados_zip)) as archive:
         nomes_csv = [nome for nome in archive.namelist() if nome.lower().endswith(".csv")]
@@ -98,12 +100,18 @@ def main() -> None:
                 dom_idade.update(chunk["GRUPO_EDAD"].unique())
                 dom_condicao.update(chunk["CONDICION_EGRESO"].unique())
 
-                if len(amostra_ano) < TAMANHO_AMOSTRA:
-                    faltam = TAMANHO_AMOSTRA - len(amostra_ano)
-                    amostra_ano.append(chunk.loc[ano_2022].head(faltam))
-                if len(amostra_ano_desconhecido) < TAMANHO_AMOSTRA:
-                    faltam = TAMANHO_AMOSTRA - len(amostra_ano_desconhecido)
-                    amostra_ano_desconhecido.append(chunk.loc[ano_asterisco].head(faltam))
+                if total_amostra_ano < TAMANHO_AMOSTRA:
+                    faltam = TAMANHO_AMOSTRA - total_amostra_ano
+                    parte = chunk.loc[ano_2022].head(faltam)
+                    if not parte.empty:
+                        amostra_ano.append(parte)
+                        total_amostra_ano += len(parte)
+                if total_amostra_ano_desconhecido < TAMANHO_AMOSTRA:
+                    faltam = TAMANHO_AMOSTRA - total_amostra_ano_desconhecido
+                    parte = chunk.loc[ano_asterisco].head(faltam)
+                    if not parte.empty:
+                        amostra_ano_desconhecido.append(parte)
+                        total_amostra_ano_desconhecido += len(parte)
 
                 print(f"chunk {numero_chunk}: {len(chunk)} linhas verificadas")
 
@@ -129,7 +137,11 @@ def main() -> None:
     conhecidos = [registro for registro in registros if registro.year == 2022]
     desconhecidos = [registro for registro in registros if registro.year is None]
     if len(conhecidos) != TAMANHO_AMOSTRA or len(desconhecidos) != TAMANHO_AMOSTRA:
-        raise AssertionError("A amostra real não preservou os anos conhecidos e desconhecidos.")
+        raise AssertionError(
+            "Amostra real divergente: "
+            f"conhecidos={len(conhecidos)}, desconhecidos={len(desconhecidos)}, "
+            f"total={len(registros)}."
+        )
     if any(registro.residence_commune_id is None for registro in registros):
         raise AssertionError("A amostra real contém comuna sem código.")
     if any(registro.event_unit != "egreso_hospitalario" for registro in registros):
