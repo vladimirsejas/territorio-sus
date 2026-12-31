@@ -44,13 +44,13 @@ def _codigo(serie):
     return texto.where(texto.str.fullmatch(r"[0-9]{6,7}")).str.slice(0, 6)
 
 
-def _ler_mapa(mapa):
+def _ler_mapa(mapa, normalizar=_codigo):
     obrigatorias = {"municipio", "regiao"}
     faltam = obrigatorias - set(mapa.columns)
     if faltam:
         raise ValueError("Mapa sem as colunas: " + ", ".join(sorted(faltam)))
     tabela = pd.DataFrame(
-        {"municipio": _codigo(mapa["municipio"]), "regiao": mapa["regiao"]}
+        {"municipio": normalizar(mapa["municipio"]), "regiao": mapa["regiao"]}
     )
     if tabela.isna().any().any():
         raise ValueError("O mapa tem município inválido ou sem região.")
@@ -67,7 +67,9 @@ def _percentual(parte, total):
     return (100 * parte / total.where(total > 0)).astype(float)
 
 
-def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
+def avaliar_regioes(
+    internacoes, mapa, coluna_contagem=None, minimo=30, normalizar_codigo=None
+):
     """Mede atendimento dentro da região, evasão e invasão.
 
     internacoes: DataFrame com MUNIC_RES (onde o paciente mora) e MUNIC_MOV
@@ -75,10 +77,13 @@ def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
         `coluna_contagem` se a tabela já vier somada.
     mapa: DataFrame com as colunas `municipio` e `regiao`.
     minimo: regiões com menos internações de moradores recebem um aviso.
+    normalizar_codigo: função série -> série para o código territorial de outro
+        país (inválido deve virar <NA>). O padrão é o código IBGE do SIH.
     """
     if isinstance(minimo, bool) or not isinstance(minimo, int) or minimo < 0:
         raise ValueError("minimo deve ser um inteiro maior ou igual a zero.")
-    regiao_de = _ler_mapa(mapa)
+    normalizar = normalizar_codigo or _codigo
+    regiao_de = _ler_mapa(mapa, normalizar)
 
     obrigatorias = {"MUNIC_RES", "MUNIC_MOV"}
     faltam = obrigatorias - set(internacoes.columns)
@@ -97,8 +102,8 @@ def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
         if n.isna().any() or (n < 0).any() or (n % 1 != 0).any():
             raise ValueError(f"'{coluna_contagem}' deve ter só inteiros >= 0.")
 
-    res = _codigo(internacoes["MUNIC_RES"])
-    mov = _codigo(internacoes["MUNIC_MOV"])
+    res = normalizar(internacoes["MUNIC_RES"])
+    mov = normalizar(internacoes["MUNIC_MOV"])
     dados = pd.DataFrame(
         {
             "moradia": res.map(regiao_de),
@@ -186,3 +191,25 @@ def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
     )
 
     return Resultado(regioes.reset_index(), resumo, avisos, destinos)
+
+
+def codigo_canton(serie):
+    """Código de cantão do Equador (DPA, 4 dígitos). Inválido vira <NA>."""
+    texto = serie.astype("string").str.strip()
+    return texto.where(texto.str.fullmatch(r"[0-9]{4}"))
+
+
+def mapa_do_equador(nivel="provincia"):
+    """Cantões do Equador (DPA 2025) agrupados por `provincia` ou por `canton`."""
+    if nivel not in ("provincia", "canton"):
+        raise ValueError("nivel deve ser 'provincia' ou 'canton'.")
+    arquivo = resources.files("territorio_sus") / "dados" / "equador_dpa2025.csv"
+    with arquivo.open(encoding="utf-8") as aberto:
+        tabela = pd.read_csv(aberto, dtype=str)
+    if nivel == "provincia":
+        tabela["regiao"] = tabela.provincia + " - EC"
+    else:
+        tabela["regiao"] = (
+            tabela.canton + " - " + tabela.provincia + " (" + tabela.municipio + ")"
+        )
+    return tabela[["municipio", "regiao"]]

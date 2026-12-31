@@ -1,6 +1,6 @@
 name: testes
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -20,6 +20,72 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . pytest
       - run: python -m pip wheel . --no-deps --wheel-dir dist
-      - run: python -c "import glob,zipfile; p=glob.glob('dist/*.whl')[0]; z=zipfile.ZipFile(p); assert any(n.endswith('territorio_sus/dados/regioes_saude.csv') for n in z.namelist()), 'CSV territorial ausente do wheel'; print('wheel OK:', p)"
+      - run: python -c "import glob,zipfile; p=glob.glob('dist/*.whl')[0]; z=zipfile.ZipFile(p); assert any(n.endswith('territorio_sus/dados/regioes_saude.csv') for n in z.namelist()), 'CSV territorial ausente do wheel'; assert any(n.endswith('territorio_sus/dados/regioes_saude.proveniencia.json') for n in z.namelist()), 'manifesto territorial ausente do wheel'; assert any(n.endswith('territorio_sus/dados/regioes_saude_nomes.json') for n in z.namelist()), 'nomes regionais versionados ausentes do wheel'; print('wheel OK:', p)"
       - run: python tests/smoke_installed_wheel.py
       - run: python -m pytest -q
+
+  auditoria-fonte-territorial:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/territorial-correspondence-foundation' && contains(github.event.head_commit.message, '[deis-audit]'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar, validar e reconstruir CSV a partir da fonte oficial
+        run: python scripts/sincronizar_regioes_saude_oficial.py
+      - name: Validar pacote construído com a extração oficial recém-baixada
+        run: |
+          python -m pip install . pytest
+          python -m pip wheel . --no-deps --wheel-dir dist
+          python -c "import glob,zipfile; p=glob.glob('dist/*.whl')[0]; z=zipfile.ZipFile(p); assert any(n.endswith('territorio_sus/dados/regioes_saude.csv') for n in z.namelist()); assert any(n.endswith('territorio_sus/dados/regioes_saude.proveniencia.json') for n in z.namelist()); print('wheel com CSV e manifesto OK:', p)"
+          python tests/smoke_installed_wheel.py
+          python -m pytest -q
+      - name: Registrar arquivos oficiais no branch de trabalho
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add territorio_sus/dados/regioes_saude.csv territorio_sus/dados/regioes_saude.proveniencia.json
+          if git diff --cached --quiet; then
+            echo "CSV e manifesto já estão sincronizados com a fonte oficial."
+          else
+            git commit -m "Atualiza tabela territorial a partir da fonte oficial do MS"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+  inspecao-deis-2022:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar leitor do dicionário oficial
+        run: python -m pip install . openpyxl
+      - name: Inspecionar arquivo DEIS 2022 e dicionário publicado no catálogo oficial
+        run: python scripts/inspecionar_deis_egresos.py
+      - name: Adaptar amostra de 2.000 registros do ZIP oficial DEIS 2022
+        run: python scripts/validar_deis_2022.py
+
+  inspecao-fontes-latam:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar leitor dos dicionários oficiais
+        run: python -m pip install openpyxl
+      - name: Inspecionar arquivos oficiais e registrar falhas por país
+        run: python scripts/inspecionar_fontes_latam.py
+      - name: Publicar resultado da inspeção de fontes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inspecao-fontes-latam
+          path: .latam-audit/inspection-report.json
+          if-no-files-found: ignore

@@ -47,10 +47,11 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
     if missing_a or missing_b:
         missing = sorted(set(missing_a) | set(missing_b))
         return Avaliacao(
-            StatusComparabilidade.COM_RESTRICOES,
+            StatusComparabilidade.NAO_COMPARAVEL,
             ("METADADOS_ESSENCIAIS_AUSENTES",),
-            "Não é possível declarar comparabilidade: faltam metadados essenciais (" + ", ".join(missing) + ").",
-            evaluated, ("Comparabilidade permanece não demonstrada.",),
+            "Comparação bloqueada: faltam metadados essenciais ("
+            + ", ".join(missing) + ").",
+            evaluated,
             indicator_refs=(indicador_a, indicador_b),
         )
 
@@ -79,10 +80,24 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
             if field == "COUNTRY_CODE" else "Verificar equivalência de " + field + "."
             for field in fields
         )
+        required = []
+        for field in fields:
+            normalized = field.lower()
+            if normalized == "country_code":
+                required.append("revisao_contexto_nacional")
+            elif normalized == "territorial_version":
+                required.append("harmonizacao_territorial")
+            elif normalized == "age_standardization":
+                required.append("padronizacao_etaria")
+            elif normalized in {"method", "inclusion_criteria", "exclusion_criteria"}:
+                required.append("harmonizacao_metodologica")
+            elif normalized == "rate_type":
+                required.append("harmonizacao_tipo_taxa")
         return Avaliacao(
             StatusComparabilidade.COM_RESTRICOES, reasons,
             "Há diferenças contextuais ou metodológicas que exigem revisão antes da comparação.",
-            evaluated, restrictions, indicator_refs=(indicador_a, indicador_b),
+            evaluated, restrictions, tuple(dict.fromkeys(required)),
+            indicator_refs=(indicador_a, indicador_b),
         )
     return Avaliacao(
         StatusComparabilidade.COMPARAVEL, ("METADADOS_COMPATIVEIS",),
@@ -99,6 +114,7 @@ def exigir_comparabilidade(
     avaliacao: Avaliacao,
     permitir_restricoes: bool = False,
     justificativa: str | None = None,
+    transformacoes_aplicadas: tuple[str, ...] = (),
 ) -> None:
     """Autoriza compatibilidade plena ou restrições explicitamente justificadas.
 
@@ -110,11 +126,19 @@ def exigir_comparabilidade(
         return
     if (
         avaliacao.status is StatusComparabilidade.COM_RESTRICOES
-        and "METADADOS_ESSENCIAIS_AUSENTES" not in avaliacao.reason_codes
         and permitir_restricoes
         and isinstance(justificativa, str)
         and justificativa.strip()
     ):
+        if isinstance(transformacoes_aplicadas, str):
+            raise TypeError("transformacoes_aplicadas deve ser uma sequência de identificadores.")
+        aplicadas = set(transformacoes_aplicadas)
+        faltantes = set(avaliacao.required_transformations) - aplicadas
+        if faltantes:
+            raise ComparacaoBloqueada(
+                "Comparação bloqueada: faltam transformações exigidas: "
+                + ", ".join(sorted(faltantes)) + "."
+            )
         return
     detalhe = (
         " Para aceitar restrições, informe permitir_restricoes=True e uma justificativa."

@@ -51,6 +51,31 @@ _CAPACIDADES = (
             "O código suprime contagens pequenas e omite algumas estatísticas de bases pequenas.",
         ),
     ),
+    Capacidade(
+        identificador="fluxos_internacao_inec",
+        pais="EC",
+        operacao="Análise de fluxos, evasão e invasão por província ou cantão",
+        fontes=("INEC — Registro Estadístico de Egresos Hospitalarios", "DPA 2025"),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Conta egresos, não pessoas únicas.",
+            "Esquema conferido no arquivo de 2025; outros anos precisam ter as mesmas colunas.",
+            "Os cantões seguem a DPA 2025; a regionalização não é temporalizada.",
+        ),
+    ),
+    Capacidade(
+        identificador="egresos_hospitalares_deis",
+        pais="CL",
+        operacao="Adaptação de egresos hospitalarios por comuna de residência",
+        fontes=("DEIS/MINSAL — Datos Abiertos",),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "A base pública documentada identifica a comuna de residência, não a comuna de atendimento; não produz fluxo origem-destino.",
+            "A unidade é egreso hospitalario, não AIH nem pessoa única.",
+            "O esquema público de 2022 foi conferido contra o ZIP e seu dicionário oficiais; outras versões anuais exigem inspeção própria.",
+            "O marcador '*' não é convertido em código territorial ou ano inventado; valores tipados indisponíveis permanecem None.",
+        ),
+    ),
 )
 
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "territorio-sus"
-version = "0.3.0"
+version = "0.4.0"
 description = "Indicadores para avaliar regiões de saúde com dados do SUS"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -23,7 +23,7 @@ territorio-sus = "territorio_sus.__main__:main"
 include = ["territorio_sus*"]
 
 [tool.setuptools.package-data]
-territorio_sus = ["dados/*.csv"]
+territorio_sus = ["dados/*.csv", "dados/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

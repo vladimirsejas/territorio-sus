@@ -124,7 +124,7 @@ def test_comando_brasil(datasus_falso, tmp_path, monkeypatch):
 
 def test_lista_do_pacote():
     mapa = mapa_do_brasil()
-    assert len(mapa) == mapa.municipio.nunique() == 5572
+    assert len(mapa) == mapa.municipio.nunique() == 5571
     assert mapa.regiao.nunique() == 439
     assert mapa.uf.nunique() == 27
     assert len(mapa_do_brasil("ac")) == 22

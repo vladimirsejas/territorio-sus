@@ -78,14 +78,16 @@ A primeira fundação de contratos comuns também está disponível para uso em
 Python: `Territorio`, `Fluxo`, `Indicador` e
 `AvaliacaoComparabilidade`. Esses contratos preservam identificadores
 territoriais como texto e registram país, período, unidade do evento e
-proveniência. Eles não significam que já existam fontes internacionais
-integradas.
+proveniência. O adaptador Chile/DEIS já lê registros de egresos hospitalarios
+por comuna de residência. O arquivo oficial de 2022 foi validado em CI: 1.597.118
+linhas percorridas e 2.000 registros reais adaptados em amostra estratificada.
+Isso não significa cobertura integral da América Latina nem validação dos demais anos.
 
 A função `adaptar_fluxos_sih` converte tabelas agregadas do SIH/SUS para o
 contrato comum de fluxo. A unidade registrada é AIH; portanto, não se deve
 interpretar a contagem como pessoas únicas. A interface `AdaptadorNacional`
 define o contrato mínimo para adaptadores de diferentes países, e
-`AdaptadorSIH` implementa esse contrato sem substituir a função histórica.
+`AdaptadorSIH` implementa esse contrato sem substituir a função histórica. O `AdaptadorDEISEgresos` implementa a leitura dos egresos hospitalarios do Chile por comuna de residência, retornando registros `EgresoHospitalario` sem inventar município de atendimento.
 
 Os contratos `FonteDados` e `Transformacao` registram proveniência;
 `MetadadosIndicador` descreve definições epidemiológicas; e
@@ -96,8 +98,37 @@ validando se as fontes citadas pelos indicadores foram registradas. Diferenças
 de país exigem revisão e autorização explícita com justificativa; diferenças
 essenciais continuam bloqueadas. Consulte
 [`docs/COMPARABILIDADE.md`](docs/COMPARABILIDADE.md) para estados, limites e
-situação da investigação da fonte chilena. A presença desses contratos não
-significa que o Chile já tenha um adaptador funcional.
+estado da implementação chilena. O adaptador do DEIS já está disponível para registros por comuna de residência; ele não produz fluxos origem-destino porque a fonte pública não informa necessariamente a comuna de atendimento.
+
+### Registrar uma transformação reproduzível
+
+Os contratos de proveniência podem ser usados sem executar uma análise internacional. Registre a fonte, os parâmetros da transformação e, quando disponível, o SHA-256 do arquivo produzido:
+
+```python
+from territorio_sus import FonteDados, Transformacao, para_json
+
+fonte = FonteDados(
+    source_id="sih-2025",
+    country_code="BR",
+    institution="Ministério da Saúde",
+    dataset="SIH/SUS",
+    period="2025",
+    retrieval_date="2026-12-31",
+)
+
+transformacao = Transformacao(
+    transformation_id="agregacao-municipal-2025",
+    input_source_ids=("sih-2025",),
+    operation="aggregate",
+    parameters={"group_by": ["MUNIC_RES", "MUNIC_MOV"], "year": 2025},
+    output_id="fluxos-sih-2025",
+    software_version="0.3.0",
+)
+
+print(para_json(transformacao))
+```
+
+Os parâmetros são congelados depois da criação do objeto e validados para serialização JSON. Se o hash de saída for informado, deve ser SHA-256 hexadecimal. O contrato registra o hash, mas não calcula nem verifica o arquivo por conta própria. Veja os limites e regras em [Contratos de proveniência e comparabilidade](docs/COMPARABILIDADE.md).
 
 ## Como instalar (Windows)
 
@@ -149,7 +180,24 @@ py -m territorio_sus baixar AC 2025 --meses 1
 ```
 
 **A internet caiu durante o Brasil inteiro?** Rode a mesma linha, na mesma
-pasta. O programa continua a partir do último estado concluído.
+pasta. O programa valida o arquivo parcial e continua a partir dos estados
+concluídos. Se o checkpoint estiver corrompido ou inconsistente, ele interrompe
+a retomada em vez de pular estados silenciosamente.
+
+## Equador (dados do INEC)
+
+O mesmo cálculo de evasão e invasão funciona com as internações (egresos) do Equador.
+
+1. Abra https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/ e baixe o arquivo "datos abiertos" do ano que quiser. Não precisa extrair o ZIP.
+2. No terminal, informe o arquivo:
+
+```
+python -m territorio_sus equador datos_abiertos_ECEH_2025.zip
+```
+
+Opções: `--nivel canton` (o padrão é `provincia`), `--ano 2025` (ou vários arquivos e uma faixa, como `--ano 2022-2025`), `--doenca I21` e `--csv`.
+
+Moradores no exterior (código 88) e residências fora da tabela oficial são contados à parte. O esquema foi conferido no arquivo de 2025; outros anos precisam ter as colunas `cant_res`, `cant_ubi` e `anio_egr`. Os dados do INEC são publicados sob licença CC-BY-4.0.
 
 ## Só uma doença, vários anos, CSV
 
@@ -225,9 +273,12 @@ py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
   contar essas pessoas, use `BR`.
 - O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
   estar nos arquivos do ano seguinte.
-- A lista de regiões (5.572 municípios, 439 regiões) foi montada a partir da
-  base territorial do DataSUS. As regiões mudam com o tempo; confira se ela
-  vale para o ano analisado.
+- A tabela territorial empacotada contém 5.571 municípios, 27 UFs e 439 regiões.
+  A extração oficial do Ministério da Saúde fornece 5.570 municípios; Boa
+  Esperança do Norte (510183, MT) é mantido como complemento explícito da tabela
+  versionada da branch main. Os nomes regionais também são recuperados dessa
+  tabela versionada para preservar acentos e grafia. O código 530000 não é
+  incluído. Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
 
 ## Os números conferem?
 
@@ -270,6 +321,17 @@ print(resultado.resumo)
 print(resultado.avisos)
 ```
 
+## Correspondência territorial (contrato inicial)
+
+O pacote também oferece contratos Python para registrar correspondências entre
+versões territoriais: equivalência um-para-um, agregação, desagregação e
+interpolação. As relações podem ser validadas contra registros `Territorio`
+de origem e destino. O contrato registra método, fonte e base dos pesos, mas
+não redistribui dados nem declara comparabilidade epidemiológica.
+
+Consulte [CORRESPONDENCIA_TERRITORIAL.md](docs/CORRESPONDENCIA_TERRITORIAL.md)
+para conhecer os limites e as regras desse recurso.
+
 ## Como ajudar
 
 Encontrou um erro ou tem uma ideia? Abra uma
@@ -280,7 +342,7 @@ Encontrou um erro ou tem uma ideia? Abra uma
 ## Como citar
 
 Queiroz Sejas, V. (2026). *territorio-sus: atendimento, evasão e invasão nas
-regiões de saúde do SUS* (versão 0.2.0). Zenodo.
+regiões de saúde do SUS* (versão 0.3.0). Zenodo.
 https://doi.org/10.5281/zenodo.25176788
 
 ## Autor
@@ -290,3 +352,7 @@ Prof. Álvares Gracioli.
 
 Licença [MIT](LICENSE): pode usar, copiar e modificar, mantendo o aviso de
 autoria.
+
+## Cobertura latino-americana
+
+O projeto mantém a distinção entre município de residência e município de internação no SIH/SUS. A pesquisa de fontes oficiais para ampliar essa análise aos demais países está documentada em [Cobertura latino-americana](docs/COBERTURA_LATINOAMERICANA.md), incluindo países não elegíveis e a validação do Equador e o que falta para o México. Não trate dados agregados por hospital ou por residência como matriz origem–destino.

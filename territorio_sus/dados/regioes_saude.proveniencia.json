@@ -1,0 +1,89 @@
+{
+  "dataset": "Macrorregião e Região de Saúde",
+  "download_url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/dbgeral/macroregiao_de_saude_csv.zip",
+  "limitations": [
+    "A extração oficial é a fonte primária dos municípios e da composição das regiões.",
+    "Os nomes das regiões são preservados da tabela versionada da branch main.",
+    "510183 (Boa Esperança do Norte, MT) é complemento explícito proveniente da tabela main, não da fonte do Ministério da Saúde.",
+    "530000 não é incluído.",
+    "Não atribuir vigência histórica fora do que as fontes documentam.",
+    "A população IBGE 2022 e os códigos de macrorregião não são incluídos no CSV simplificado."
+  ],
+  "packaged_csv": {
+    "columns": [
+      "municipio",
+      "regiao",
+      "uf"
+    ],
+    "filename": "regioes_saude.csv",
+    "health_regions": 439,
+    "municipalities": 5571,
+    "rows": 5571,
+    "sha256": "285657e419fe8a22e404cbd280ca7c82c3679c022408cb0f0d78fa71b0714747",
+    "states": 27
+  },
+  "portal": "Portal de Dados Abertos do SUS",
+  "publisher": "Ministério da Saúde — DGIP/Secretaria-Executiva",
+  "resource_id": "3bd28e64-0a82-44d9-8de1-4894634f2b6a",
+  "resource_last_updated": "2026-12-03",
+  "resource_url": "https://dadosabertos.saude.gov.br/dataset/macrorregiao-de-saude/resource/3bd28e64-0a82-44d9-8de1-4894634f2b6a",
+  "retrieved_at": "2026-12-31T06:39:00.321314+00:00",
+  "schema_version": 1,
+  "source_archive": {
+    "filename": "macroregiao_de_saude_csv.zip",
+    "sha256": "7c9798df6ec2ba6401e814c59ca641bdd911230e290b7d713fa1d20207c91834"
+  },
+  "source_csv": {
+    "columns": [
+      "co_regiao_pais",
+      "regiao_pais",
+      "co_uf",
+      "sg_uf",
+      "uf",
+      "cod_macrorregiao_de_saude",
+      "macrorregiao_de_saude",
+      "cod_regiao_de_saude",
+      "regiao_de_saude",
+      "cod_municipio",
+      "no_municipio",
+      "populacao_ibge_2022"
+    ],
+    "delimiter": ";",
+    "encoding": "UTF-8",
+    "filename": "macroregiao_de_saude.csv",
+    "rows": 5570,
+    "sha256": "2eceeb37114057a92a23864f13c8eb2d5f542ba0f8c9b3780be97a4dbe5ef588"
+  },
+  "transformation": {
+    "municipio": "cod_municipio; complemento explícito 510183 quando ausente na fonte",
+    "uf": "sg_uf; MT para o complemento 510183",
+    "regiao": "nome canônico versionado por código municipal, recuperado da tabela main",
+    "sort": "ordem crescente de cod_municipio"
+  },
+  "canonical_region_names": {
+    "filename": "regioes_saude_nomes.json",
+    "sha256": "468dfebba34b4b29c1e9cc2f23bb5efd972230a562d72aef697cd00e08583324",
+    "source": {
+      "repository": "vladimirsejas/territorio-sus",
+      "branch": "main",
+      "path": "territorio_sus/dados/regioes_saude.csv",
+      "blob_sha": "4300340a0b0eeed8dcb28f2b1af029f6e9301f73"
+    }
+  },
+  "exceptions": [
+    {
+      "municipio": "510183",
+      "municipio_nome": "Boa Esperança do Norte",
+      "regiao": "Teles Pires - MT",
+      "uf": "MT",
+      "tipo": "complemento_explicito",
+      "origem": {
+        "repository": "vladimirsejas/territorio-sus",
+        "branch": "main",
+        "path": "territorio_sus/dados/regioes_saude.csv",
+        "blob_sha": "4300340a0b0eeed8dcb28f2b1af029f6e9301f73"
+      },
+      "justificativa": "Município presente na tabela territorial da branch main e ausente na extração oficial atual do Ministério da Saúde."
+    }
+  ]
+}

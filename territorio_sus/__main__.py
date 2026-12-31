@@ -4,19 +4,22 @@ python -m territorio_sus baixar UF ANO [ANO ...] [--regioes REGIOES]
 python -m territorio_sus baixar BR ANO
 python -m territorio_sus baixar AC 2022-2024 --doenca I60-I69 --csv
 python -m territorio_sus hospitais SP 2024
+python -m territorio_sus equador datos_abiertos_ECEH_2025.zip
 """
 
 import argparse
 import sys
+import zipfile
 from pathlib import Path
 
 import pandas as pd
 
+from .adaptadores import ler_egresos_inec
 from .cid import ler_filtro, nome_do_filtro, selecionar
 from .capacidades import formatar_capacidades
 from .datasus import UFS, baixar_brasil, baixar_internacoes
 from .hospitais import gerar
-from .regioes import avaliar_regioes, mapa_do_brasil
+from .regioes import avaliar_regioes, codigo_canton, mapa_do_brasil, mapa_do_equador
 
 NOMES = {
     "regiao": "Região",
@@ -41,6 +44,8 @@ CONTAGENS = {
     "moradores_de_fora_atendidos_no_mapa": "Moradores de fora atendidos nas regiões",
     "moradores_do_mapa_atendidos_fora_dele": "Moradores atendidos fora de todas as regiões",
     "pct_dentro_geral": "% geral atendido na própria região",
+    "residencia_exterior": "Moradores no exterior (código 88)",
+    "residencia_fora_do_dpa": "Residência com código fora da tabela oficial",
 }
 
 
@@ -74,7 +79,11 @@ def ler(caminho, colunas):
 
 
 def gravar(resultado, saida, filtro=None):
-    linhas = [(nome, resultado.resumo[chave]) for chave, nome in CONTAGENS.items()]
+    linhas = [
+        (nome, resultado.resumo[chave])
+        for chave, nome in CONTAGENS.items()
+        if chave in resultado.resumo
+    ]
     if filtro:
         linhas.append(("Filtro CID-10 (diagnóstico principal)", filtro))
     contagens = pd.DataFrame(linhas, columns=["O que foi contado", "Valor"])
@@ -234,6 +243,97 @@ def hospitais(argumentos):
     return 0
 
 
+def analisar_equador(tabela, nivel="provincia"):
+    """Evasão e invasão no Equador, com residência no exterior contada à parte."""
+    mapa = mapa_do_equador(nivel)
+    fluxos = tabela.rename(columns={"cant_res": "MUNIC_RES", "cant_ubi": "MUNIC_MOV"})
+    resultado = avaliar_regioes(
+        fluxos, mapa, coluna_contagem="internacoes", normalizar_codigo=codigo_canton
+    )
+    residencia = codigo_canton(fluxos["MUNIC_RES"])
+    exterior = residencia.str.startswith("88").fillna(False).astype(bool)
+    desconhecida = (
+        residencia.notna() & ~residencia.isin(mapa.municipio) & ~exterior
+    ).fillna(False).astype(bool)
+    resultado.resumo["residencia_exterior"] = int(fluxos.internacoes[exterior].sum())
+    resultado.resumo["residencia_fora_do_dpa"] = int(fluxos.internacoes[desconhecida].sum())
+    # O aviso sobre outros estados é do Brasil: o arquivo do INEC é nacional.
+    resultado.avisos[:] = [
+        x for x in resultado.avisos
+        if not x.startswith(("Nenhum morador", "Regiões com menos"))
+    ]
+    # Há mais de 200 cantões: o aviso mostra a quantidade, e a planilha mostra quais.
+    pequenas = int((resultado.regioes.internacoes_residentes < 30).sum())
+    if pequenas:
+        resultado.avisos.append(
+            f"{pequenas} regiões têm menos de 30 egresos de moradores: leia os "
+            "percentuais delas com cuidado (coluna 'Internações de moradores')."
+        )
+    for chave, frase in (
+        ("residencia_exterior", "egresos de moradores no exterior"),
+        ("residencia_fora_do_dpa", "egresos com residência fora da tabela oficial DPA 2025"),
+    ):
+        if resultado.resumo[chave]:
+            resultado.avisos.append(
+                f"{resultado.resumo[chave]} {frase}: contados à parte, fora do percentual "
+                "de atendimento na própria região."
+            )
+    return resultado
+
+
+def equador(argumentos):
+    p = argparse.ArgumentParser(
+        prog="territorio_sus equador",
+        description="Mostra onde moram e onde são internadas as pessoas no Equador (INEC).",
+        epilog="Baixe 'datos_abiertos' em "
+               "https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/ "
+               "e informe o arquivo ZIP, sem precisar extrair.",
+    )
+    p.add_argument("arquivos", nargs="+", help="um ou mais ZIPs ou CSVs de egresos do INEC")
+    p.add_argument("--ano", nargs="+", help="ex.: 2025, ou 2022 2024, ou 2018-2025; sem isto, usa todos")
+    p.add_argument("--nivel", choices=("provincia", "canton"), default="provincia",
+                   help="escreva provincia (padrão) ou canton")
+    p.add_argument("--doenca", nargs="+", metavar="CID", help="só estas causas, por CID-10 (ex.: I21 I60-I69)")
+    p.add_argument("--csv", action="store_true", help="grava também CSV das regiões e dos destinos")
+    p.add_argument("-o", "--saida", help="planilha de saída")
+    a = p.parse_args(argumentos)
+    try:
+        anos = ler_anos(a.ano) if a.ano else None
+        faixas = ler_filtro(a.doenca) if a.doenca else None
+        tabela = ler_egresos_inec(a.arquivos, anos=anos, faixas=faixas)
+        usados = sorted(tabela.anio_egr.unique())
+        faltam = [x for x in (anos or []) if str(x) not in usados]
+        if faltam:
+            raise ValueError(
+                "Sem registros para o(s) ano(s) " + ", ".join(map(str, faltam))
+                + " com os arquivos e filtros informados."
+            )
+        nome = f"EC_{'-'.join(usados)}_{a.nivel}"
+        if faixas:
+            nome += "_cid_" + nome_do_filtro(faixas)
+        saida = a.saida or f"resultado_{nome}.xlsx"
+        resultado = analisar_equador(tabela, a.nivel)
+        if usados != ["2025"]:
+            resultado.avisos.append(
+                "Os territórios seguem a tabela DPA 2025 e o esquema foi conferido só em 2025: "
+                "em outros anos, códigos de cantão e de doença podem ter mudado."
+            )
+        gravar(resultado, saida, faixas and nome_do_filtro(faixas))
+        arquivos_csv = gravar_csv(resultado, saida) if a.csv else []
+    except (ValueError, OSError, zipfile.BadZipFile) as erro:
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 1
+    print(f"Planilha gravada em {saida}")
+    for arquivo in arquivos_csv:
+        print(f"CSV gravado em {arquivo}")
+    geral = resultado.resumo["pct_dentro_geral"]
+    if geral is not None:
+        print(f"Atendidos na própria região: {geral:.1f}%")
+    for aviso in resultado.avisos:
+        print(f"Aviso: {aviso}")
+    return 0
+
+
 def capacidades(argumentos):
     p = argparse.ArgumentParser(
         prog="territorio_sus capacidades",
@@ -255,6 +355,8 @@ def main(argumentos=None):
         return capacidades(argumentos[1:])
     if argumentos[:1] == ["hospitais"]:
         return hospitais(argumentos[1:])
+    if argumentos[:1] == ["equador"]:
+        return equador(argumentos[1:])
     if argumentos[:1] == ["baixar"]:
         return baixar(argumentos[1:])
     p = argparse.ArgumentParser(

@@ -1,11 +1,12 @@
 """Registro e integração de resultados, comparabilidade e proveniência."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
+from collections.abc import Mapping
 import json
 
 from .comparabilidade import avaliar_comparabilidade, exigir_comparabilidade
 from .metadados import MetadadosIndicador
-from .proveniencia import FonteDados, Transformacao
+from .proveniencia import FonteDados, Transformacao, _freeze_json, _thaw_json
 
 
 @dataclass(frozen=True)
@@ -23,23 +24,45 @@ class ResultadoComparacao:
 
     def __post_init__(self):
         for name in ("comparison_id", "software_version"):
-            value = getattr(self, name)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"{name} deve ser texto não vazio.")
+            object.__setattr__(self, name, _required_text(name, getattr(self, name)))
         for name in ("indicator_refs", "territory_refs", "periods", "source_refs",
                      "transformation_refs", "limitations"):
-            values = tuple(getattr(self, name))
-            if any(not isinstance(x, str) or not x.strip() for x in values):
-                raise ValueError(f"{name} deve conter apenas textos não vazios.")
+            raw = getattr(self, name)
+            if isinstance(raw, str):
+                raise ValueError(f"{name} deve ser uma sequência de textos, não uma string.")
+            try:
+                values = tuple(_required_text(name, item) for item in raw)
+            except TypeError:
+                raise ValueError(f"{name} deve ser uma sequência de textos.") from None
             object.__setattr__(self, name, values)
-        if not isinstance(self.comparability, dict) or not isinstance(self.result, dict):
-            raise ValueError("comparability e result devem ser dicionários.")
+        for name in ("comparability", "result"):
+            value = getattr(self, name)
+            if not isinstance(value, Mapping):
+                raise ValueError(f"{name} deve ser um mapeamento.")
+            object.__setattr__(self, name, _freeze_json(value, name))
 
     def to_dict(self):
-        return asdict(self)
+        return {
+            "comparison_id": self.comparison_id,
+            "indicator_refs": list(self.indicator_refs),
+            "territory_refs": list(self.territory_refs),
+            "periods": list(self.periods),
+            "comparability": _thaw_json(self.comparability),
+            "source_refs": list(self.source_refs),
+            "transformation_refs": list(self.transformation_refs),
+            "software_version": self.software_version,
+            "result": _thaw_json(self.result),
+            "limitations": list(self.limitations),
+        }
 
     def to_json(self):
-        return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, default=str)
+        return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+
+def _required_text(name, value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name} deve ser texto não vazio.")
+    return value.strip()
 
 
 def _validar_cadeia_proveniencia(fontes, transformacoes):
@@ -98,13 +121,36 @@ def criar_resultado_comparacao(
     if any(not isinstance(item, Transformacao) for item in transformacoes):
         raise TypeError("transformacoes deve conter apenas Transformacao.")
 
-    avaliacao = avaliar_comparabilidade(metadados_a, metadados_b)
+    if isinstance(indicator_refs, str):
+        raise ValueError("indicator_refs deve ser uma sequência, não uma string.")
+    try:
+        indicator_refs = tuple(indicator_refs)
+    except TypeError:
+        raise ValueError("indicator_refs deve ser uma sequência de dois indicadores.") from None
+    if len(indicator_refs) != 2:
+        raise ValueError("indicator_refs deve conter exatamente os dois indicadores comparados.")
+    indicator_refs = tuple(_required_text("indicator_refs", item) for item in indicator_refs)
+    if indicator_refs[0] == indicator_refs[1]:
+        raise ValueError("indicator_refs deve identificar dois indicadores distintos.")
+    if isinstance(periods, str):
+        raise ValueError("periods deve ser uma sequência, não uma string.")
+    periods = tuple(_required_text("periods", item) for item in periods)
+    periodos_metadados = tuple(dict.fromkeys((metadados_a.period, metadados_b.period)))
+    if periods != periodos_metadados:
+        raise ValueError(
+            "periods deve corresponder exatamente aos períodos dos metadados dos indicadores."
+        )
+
+    avaliacao = avaliar_comparabilidade(
+        metadados_a, metadados_b,
+        indicador_a=indicator_refs[0], indicador_b=indicator_refs[1],
+    )
+    _validar_cadeia_proveniencia(fontes, transformacoes)
     exigir_comparabilidade(
         avaliacao, permitir_restricoes=permitir_restricoes,
         justificativa=justificativa,
+        transformacoes_aplicadas=tuple(item.operation for item in transformacoes),
     )
-
-    _validar_cadeia_proveniencia(fontes, transformacoes)
     source_ids = {item.source_id for item in fontes}
     required_sources = {metadados_a.source_id, metadados_b.source_id}
     if not required_sources.issubset(source_ids):
@@ -115,8 +161,27 @@ def criar_resultado_comparacao(
         if source.country_code != metadata.country_code:
             raise ValueError("O país da fonte deve corresponder ao país dos metadados do indicador.")
 
-    if isinstance(indicator_refs, str) or isinstance(territory_refs, str) or isinstance(periods, str):
-        raise ValueError("indicator_refs, territory_refs e periods devem ser sequências, não strings.")
+    # Uma harmonização precisa ter origem rastreável em pelo menos uma fonte
+    # efetivamente citada pelos indicadores, inclusive quando há etapas intermediárias.
+    fontes_ancestrais_por_saida = {}
+    for transformacao in transformacoes:
+        ancestrais = set()
+        for entrada in transformacao.input_source_ids:
+            if entrada in source_ids:
+                ancestrais.add(entrada)
+            else:
+                ancestrais.update(fontes_ancestrais_por_saida.get(entrada, ()))
+        fontes_ancestrais_por_saida[transformacao.output_id] = ancestrais
+        if transformacao.operation == "harmonizacao_territorial" and not (
+            ancestrais & required_sources
+        ):
+            raise ValueError(
+                "A transformação de harmonização territorial deve consumir fonte "
+                "de pelo menos um dos indicadores comparados."
+            )
+
+    if isinstance(territory_refs, str):
+        raise ValueError("territory_refs deve ser uma sequência, não uma string.")
     if isinstance(limitations, str):
         limitations = (limitations,)
     return ResultadoComparacao(

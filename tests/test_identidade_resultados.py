@@ -143,10 +143,23 @@ def test_comparison_factory_records_authorized_cross_country_restriction():
         FonteDados("source-br", "BR", "Ministry BR", "Dataset BR"),
         FonteDados("source-cl", "CL", "Ministry CL", "Dataset CL"),
     )
+    with pytest.raises(ComparacaoBloqueada, match="revisao_contexto_nacional"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-6-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("a", "b"), territory_refs=("BR:1", "CL:1"),
+            periods=("2022",), fontes=sources, software_version="0.4.0", result={},
+            permitir_restricoes=True,
+            justificativa="Equivalência operacional revisada e documentada.",
+        )
+    transform = Transformacao(
+        "review-national-context", ("source-br", "source-cl"),
+        "revisao_contexto_nacional", {}, "harmonized-context",
+    )
     result = criar_resultado_comparacao(
         comparison_id="cmp-6", metadados_a=a, metadados_b=b,
         indicator_refs=("a", "b"), territory_refs=("BR:1", "CL:1"),
-        periods=("2022",), fontes=sources, software_version="0.4.0", result={},
+        periods=("2022",), fontes=sources, transformacoes=(transform,),
+        software_version="0.4.0", result={},
         permitir_restricoes=True,
         justificativa="Equivalência operacional revisada e documentada.",
     )
@@ -155,10 +168,14 @@ def test_comparison_factory_records_authorized_cross_country_restriction():
 
 
 def test_comparison_factory_blocks_missing_metadata_before_source_lookup():
-    metadata = __import__("territorio_sus").MetadadosIndicador(
+    territorio_sus = __import__("territorio_sus")
+    metadata = territorio_sus.MetadadosIndicador(
         **_comparison_metadata(source=None)
     )
-    with pytest.raises(ComparacaoBloqueada, match="METADADOS_ESSENCIAIS_AUSENTES"):
+    assessment = territorio_sus.avaliar_comparabilidade(metadata, metadata)
+    assert assessment.status is territorio_sus.StatusComparabilidade.NAO_COMPARAVEL
+    assert assessment.reason_codes == ("METADADOS_ESSENCIAIS_AUSENTES",)
+    with pytest.raises(ComparacaoBloqueada, match="NAO_COMPARAVEL.*METADADOS_ESSENCIAIS_AUSENTES"):
         criar_resultado_comparacao(
             comparison_id="cmp-missing", metadados_a=metadata, metadados_b=metadata,
             indicator_refs=("a", "b"), territory_refs=("BR:1",),
@@ -204,3 +221,216 @@ def test_comparison_factory_rejects_duplicate_source_ids():
             periods=("2022",), fontes=(source, duplicate),
             software_version="0.4.0", result={},
         )
+
+
+def test_comparison_result_nested_data_is_immutable_and_json_safe():
+    comparability = {"status": "COMPARAVEL", "details": {"checked": ["unit", "period"]}}
+    values = {"difference": 0.0, "diagnostics": {"n": 10}}
+    result = ResultadoComparacao(
+        "cmp-immutable", ("a", "b"), ("BR:1",), ("2022",),
+        comparability, ("src",), (), "0.4.0", values, (),
+    )
+    values["diagnostics"]["n"] = 99
+    assert '"n": 10' in result.to_json()
+    with pytest.raises(TypeError):
+        result.result["new"] = "value"
+    with pytest.raises(TypeError):
+        result.result["diagnostics"]["n"] = 20
+    exported = result.to_dict()
+    exported["diagnostics"] = "external mutation"
+    assert result.result["diagnostics"]["n"] == 10
+
+
+def test_comparison_result_rejects_non_finite_numbers():
+    with pytest.raises(ValueError, match="NaN ou infinito"):
+        ResultadoComparacao(
+            "cmp-nan", ("a", "b"), ("BR:1",), ("2022",),
+            {"status": "COMPARAVEL"}, ("src",), (), "0.4.0",
+            {"value": float("nan")}, (),
+        )
+
+
+def test_comparison_result_rejects_string_instead_of_reference_sequence():
+    with pytest.raises(ValueError, match="sequência de textos"):
+        ResultadoComparacao(
+            "cmp-string", "indicator-a", ("BR:1",), ("2022",),
+            {"status": "COMPARAVEL"}, ("src",), (), "0.4.0", {}, (),
+        )
+
+
+def test_hierarchy_rejects_duplicate_contextual_identity():
+    first = Territorio("BR", "350010", "Município", "municipio",
+                       territorial_version="2022", code_system="IBGE")
+    duplicate = Territorio("BR", "350010", "Nome divergente", "municipio",
+                           territorial_version="2022", code_system="IBGE")
+    with pytest.raises(ValueError, match="identidades territoriais duplicadas"):
+        validar_hierarquia((first, duplicate))
+
+
+def test_hierarchy_rejects_self_parent():
+    item = Territorio("BR", "350010", "Município", "municipio",
+                      parent_territory_id="350010",
+                      territorial_version="2022", code_system="IBGE")
+    with pytest.raises(ValueError, match="pai de si próprio"):
+        validar_hierarquia((item,))
+
+
+def test_hierarchy_rejects_parent_from_different_code_system():
+    parent = Territorio("BR", "35", "São Paulo", "uf",
+                        territorial_version="2022", code_system="CODIGO-A")
+    child = Territorio("BR", "350010", "Município", "municipio",
+                       parent_territory_id="35",
+                       territorial_version="2022", code_system="CODIGO-B")
+    with pytest.raises(ValueError, match="mesmo país, sistema de códigos e versão"):
+        validar_hierarquia((parent, child))
+
+
+def test_comparison_factory_rejects_duplicate_transformation_ids():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    first = Transformacao("same-id", ("source-br",), "clean", {}, "cleaned-a")
+    second = Transformacao("same-id", ("cleaned-a",), "aggregate", {}, "aggregated")
+    with pytest.raises(ValueError, match="transformation_id duplicado"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-duplicate-transform", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(first, second),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_transformation_output_colliding_with_source():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    transform = Transformacao("transform-collision", ("source-br",), "clean", {}, "source-br")
+    with pytest.raises(ValueError, match="output_id duplicado ou em conflito"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-output-collision", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(transform,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_forward_transformation_reference():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    first = Transformacao("transform-first", ("later-output",), "aggregate", {}, "first-output")
+    later = Transformacao("transform-later", ("source-br",), "clean", {}, "later-output")
+    with pytest.raises(ValueError, match="entradas ainda não registradas"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-forward-reference", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), transformacoes=(first, later),
+            software_version="0.4.0", result={},
+        )
+
+
+
+def test_comparison_factory_requires_territorial_harmonization_transformation():
+    metadata_type = __import__("territorio_sus").MetadadosIndicador
+    a = metadata_type(**_comparison_metadata())
+    b = metadata_type(**_comparison_metadata())
+    b = __import__("dataclasses").replace(b, territorial_version="2023")
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ComparacaoBloqueada, match="harmonizacao_territorial"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-territory-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("a", "b"), territory_refs=("BR:1",), periods=("2022",),
+            fontes=(source,), software_version="0.4.0", result={},
+            permitir_restricoes=True, justificativa="Revisão documentada.",
+        )
+    transform = Transformacao(
+        "territorial-harmonization", ("source-br",),
+        "harmonizacao_territorial", {}, "harmonized-territory",
+    )
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-territory-ok", metadados_a=a, metadados_b=b,
+        indicator_refs=("a", "b"), territory_refs=("BR:1",), periods=("2022",),
+        fontes=(source,), transformacoes=(transform,),
+        software_version="0.4.0", result={},
+        permitir_restricoes=True, justificativa="Correspondência territorial aplicada.",
+    )
+    assert result.comparability["status"] == "COM_RESTRICOES"
+    assert result.transformation_refs == ("territorial-harmonization",)
+
+
+def test_comparison_factory_rejects_periods_inconsistent_with_metadata():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ValueError, match="períodos dos metadados"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-period-mismatch", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2023",), fontes=(source,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_factory_rejects_incoherent_indicator_references():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ValueError, match="dois indicadores distintos"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-indicator-refs", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("same", "same"),
+            territory_refs=("BR:1",), periods=("2022",), fontes=(source,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_territorial_harmonization_must_consume_compared_indicator_source():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    other = FonteDados("other-source", "BR", "Other", "Dataset")
+    transform = Transformacao(
+        "harmonize-unrelated", ("other-source",),
+        "harmonizacao_territorial", {}, "harmonized",
+    )
+    with pytest.raises(ValueError, match="fonte de pelo menos um"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-unrelated-harmonization", metadados_a=metadata,
+            metadados_b=metadata, indicator_refs=("a", "b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source, other), transformacoes=(transform,),
+            software_version="0.4.0", result={},
+        )
+
+
+def test_comparison_evaluation_contains_the_two_indicator_references():
+    metadata = __import__("territorio_sus").MetadadosIndicador(**_comparison_metadata())
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-refs", metadados_a=metadata, metadados_b=metadata,
+        indicator_refs=("indicator-left", "indicator-right"),
+        territory_refs=("BR:1",), periods=("2022",), fontes=(source,),
+        software_version="0.4.0", result={},
+    )
+    assert result.comparability["indicator_refs"] == ("indicator-left", "indicator-right")
+
+def test_methodological_harmonization_requires_and_accepts_registered_transform():
+    metadata_type = __import__("territorio_sus").MetadadosIndicador
+    a = metadata_type(**_comparison_metadata())
+    b = __import__("dataclasses").replace(a, method="different documented method")
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+
+    with pytest.raises(ComparacaoBloqueada, match="harmonizacao_metodologica"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-method-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("method-a", "method-b"), territory_refs=("BR:1",),
+            periods=("2022",), fontes=(source,), software_version="0.4.0", result={},
+            permitir_restricoes=True, justificativa="Método revisado.",
+        )
+
+    transform = Transformacao(
+        "method-harmonization", ("source-br",),
+        "harmonizacao_metodologica", {}, "method-harmonized",
+    )
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-method-ok", metadados_a=a, metadados_b=b,
+        indicator_refs=("method-a", "method-b"), territory_refs=("BR:1",),
+        periods=("2022",), fontes=(source,), transformacoes=(transform,),
+        software_version="0.4.0", result={},
+        permitir_restricoes=True, justificativa="Método harmonizado e documentado.",
+    )
+    assert result.comparability["status"] == "COM_RESTRICOES"
+    assert result.transformation_refs == ("method-harmonization",)
