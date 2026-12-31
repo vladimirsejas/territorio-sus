@@ -6,7 +6,7 @@
 - Metadados epidemiológicos estruturados: **IMPLEMENTADO**.
 - Motor determinístico conservador: **IMPLEMENTADO**.
 - Registro serializável de resultados: **IMPLEMENTADO**.
-- Cadeia ordenada de proveniência: **IMPLEMENTADO**.
+- Cadeia ordenada de proveniência: **IMPLEMENTADO**.\n- Parâmetros de transformação e resultados com estruturas JSON profundamente imutáveis: **IMPLEMENTADO**.\n- Validação de hash SHA-256 opcional para saídas de transformação: **IMPLEMENTADO**.
 - Adaptador hospitalar internacional: **NÃO IMPLEMENTADO**.
 - Suporte integral à América Latina: **NÃO IMPLEMENTADO**.
 
@@ -20,7 +20,7 @@ O motor é uma primeira implementação conservadora. A aprovação de uma compa
 
 ## Proveniência e resultados
 
-A criação de um `ResultadoComparacao` verifica se as fontes citadas pelos metadados estão registradas e se o país de cada fonte corresponde ao país do indicador. A cadeia de transformações é validada em ordem: cada entrada deve apontar para uma fonte declarada ou para a saída de uma transformação anterior. IDs de fontes duplicados, entradas desconhecidas e saídas conflitantes são rejeitados.
+A criação de um `ResultadoComparacao` verifica se as fontes citadas pelos metadados estão registradas e se o país de cada fonte corresponde ao país do indicador. A cadeia de transformações é validada em ordem: cada entrada deve apontar para uma fonte declarada ou para a saída de uma transformação anterior. IDs de fontes duplicados, entradas desconhecidas e saídas conflitantes são rejeitados. Os parâmetros são validados como valores JSON, rejeitam NaN e infinito e são congelados recursivamente para impedir alterações posteriores. O hash de saída, quando informado, deve ser SHA-256 hexadecimal com 64 caracteres; o pacote valida o formato, mas não calcula o hash nem verifica o arquivo.
 
 Quando a avaliação contém restrições, o padrão é bloquear. A função `exigir_comparabilidade` só aceita uma avaliação `COM_RESTRICOES` quando o chamador informa `permitir_restricoes=True` e fornece justificativa não vazia. Essa justificativa é registrada em `ResultadoComparacao.limitations` quando a comparação é criada por `criar_resultado_comparacao`. O mecanismo não autoriza `NAO_COMPARAVEL` nem metadados essenciais ausentes.
 
