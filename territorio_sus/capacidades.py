@@ -51,6 +51,18 @@ _CAPACIDADES = (
             "O código suprime contagens pequenas e omite algumas estatísticas de bases pequenas.",
         ),
     ),
+    Capacidade(
+        identificador="egresos_hospitalares_deis",
+        pais="CL",
+        operacao="Adaptação de egresos hospitalarios por comuna de residência",
+        fontes=("DEIS/MINSAL — Datos Abiertos",),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "A base pública documentada identifica a comuna de residência, não a comuna de atendimento; não produz fluxo origem-destino.",
+            "A unidade é egreso hospitalario, não AIH nem pessoa única.",
+            "O esquema deve ser conferido por ano; a adaptação implementada cobre os campos documentados na Norma Técnica 241.",
+        ),
+    ),
 )
 
 
