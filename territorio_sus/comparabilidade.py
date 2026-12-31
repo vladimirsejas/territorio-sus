@@ -29,20 +29,21 @@ class Avaliacao:
 
 
 _CAMPOS_IGUAIS = (
-    "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
+    "concept", "numerator_definition", "denominator_definition", "unit",
     "event_unit", "period", "age_group", "population_coverage",
     "geographic_coverage", "classification_system", "classification_version",
-    "territorial_version", "method", "inclusion_criteria", "exclusion_criteria", "age_standardization", "rate_type",
+    "territorial_version", "method", "inclusion_criteria", "exclusion_criteria",
+    "age_standardization", "rate_type",
 )
 
 
 def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
                              indicador_a: str = "A", indicador_b: str = "B") -> Avaliacao:
-    """Compara metadados sem inferir equivalência a partir de nomes semelhantes."""
+    """Compara definições explícitas; país é contexto, não veto automático."""
     if not isinstance(a, MetadadosIndicador) or not isinstance(b, MetadadosIndicador):
         raise TypeError("a e b devem ser MetadadosIndicador.")
     missing_a, missing_b = a.ausentes(), b.ausentes()
-    evaluated = tuple(_CAMPOS_IGUAIS)
+    evaluated = ("country_code",) + tuple(_CAMPOS_IGUAIS)
     if missing_a or missing_b:
         missing = sorted(set(missing_a) | set(missing_b))
         return Avaliacao(
@@ -53,10 +54,9 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
             indicator_refs=(indicador_a, indicador_b),
         )
 
-    mismatches = [field for field in _CAMPOS_IGUAIS
-                  if getattr(a, field) != getattr(b, field)]
+    mismatches = [field for field in _CAMPOS_IGUAIS if getattr(a, field) != getattr(b, field)]
     hard = set(mismatches) & {
-        "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
+        "concept", "numerator_definition", "denominator_definition", "unit",
         "event_unit", "period", "age_group", "population_coverage",
         "geographic_coverage", "classification_system", "classification_version",
     }
@@ -67,13 +67,22 @@ def avaliar_comparabilidade(a: MetadadosIndicador, b: MetadadosIndicador,
             "Os indicadores diferem em dimensões essenciais: " + ", ".join(sorted(hard)) + ".",
             evaluated, indicator_refs=(indicador_a, indicador_b),
         )
-    if mismatches:
+
+    contextual = []
+    if a.country_code != b.country_code:
+        contextual.append("COUNTRY_CODE")
+    if mismatches or contextual:
+        fields = contextual + mismatches
+        reasons = tuple("DIFERENCA_" + field.upper() for field in fields)
+        restrictions = tuple(
+            "Contextos nacionais diferentes: revisar definições, cobertura, fontes e regras nacionais."
+            if field == "COUNTRY_CODE" else "Verificar equivalência de " + field + "."
+            for field in fields
+        )
         return Avaliacao(
-            StatusComparabilidade.COM_RESTRICOES,
-            tuple("DIFERENCA_" + field.upper() for field in mismatches),
-            "Há diferenças metodológicas que exigem revisão antes da comparação.",
-            evaluated, tuple("Verificar equivalência de " + field + "." for field in mismatches),
-            indicator_refs=(indicador_a, indicador_b),
+            StatusComparabilidade.COM_RESTRICOES, reasons,
+            "Há diferenças contextuais ou metodológicas que exigem revisão antes da comparação.",
+            evaluated, restrictions, indicator_refs=(indicador_a, indicador_b),
         )
     return Avaliacao(
         StatusComparabilidade.COMPARAVEL, ("METADADOS_COMPATIVEIS",),
@@ -86,13 +95,31 @@ class ComparacaoBloqueada(ValueError):
     """Indica que a avaliação não autoriza executar a comparação."""
 
 
-def exigir_comparabilidade(avaliacao: Avaliacao) -> None:
-    """Bloqueia a operação quando a avaliação não é plenamente comparável."""
+def exigir_comparabilidade(
+    avaliacao: Avaliacao,
+    permitir_restricoes: bool = False,
+    justificativa: str | None = None,
+) -> None:
+    """Autoriza compatibilidade plena ou restrições explicitamente justificadas.
+
+    Diferenças impeditivas nunca podem ser autorizadas por esta opção.
+    """
     if not isinstance(avaliacao, Avaliacao):
         raise TypeError("avaliacao deve ser Avaliacao.")
-    if avaliacao.status is not StatusComparabilidade.COMPARAVEL:
-        raise ComparacaoBloqueada(
-            "Comparação bloqueada: status "
-            + avaliacao.status.value
-            + ". Resolva as diferenças e reavalie os metadados."
-        )
+    if avaliacao.status is StatusComparabilidade.COMPARAVEL:
+        return
+    if (
+        avaliacao.status is StatusComparabilidade.COM_RESTRICOES
+        and permitir_restricoes
+        and isinstance(justificativa, str)
+        and justificativa.strip()
+    ):
+        return
+    detalhe = (
+        " Para aceitar restrições, informe permitir_restricoes=True e uma justificativa."
+        if avaliacao.status is StatusComparabilidade.COM_RESTRICOES else ""
+    )
+    raise ComparacaoBloqueada(
+        "Comparação bloqueada: status " + avaliacao.status.value
+        + ". Resolva as diferenças e reavalie os metadados." + detalhe
+    )
