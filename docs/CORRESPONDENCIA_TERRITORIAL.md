@@ -50,3 +50,18 @@ O contrato apenas registra a relação. Ele não:
 - substitui avaliação da qualidade e da cobertura das fontes.
 
 A validação cruzada dos códigos e do contexto de origem/destino contra registros `Territorio` está implementada. O próximo passo após esta prova é confirmar a fonte e a vigência da tabela e aplicar a correspondência a um indicador real, com método de agregação apropriado à variável.
+
+
+## Operações numéricas disponíveis
+
+O módulo agora oferece três operações explícitas:
+
+- `agregar_valores`: soma valores de origem por território de destino em relações `AGREGACAO`. Cada origem pode apontar para apenas um destino. É destinada a quantidades aditivas; não deve ser usada diretamente para taxas, proporções ou médias.
+- `redistribuir_valores`: aplica pesos declarados em relações `DESAGREGACAO` ou `INTERPOLACAO`. Os pesos de cada origem devem somar 1, dentro da tolerância configurada, preservando o total de cada origem.
+- `aplicar_correspondencia`: seleciona a operação correspondente ao tipo de relação, incluindo transferência um-para-um em `EQUIVALENCIA`.
+
+As funções rejeitam valores ausentes, não numéricos, booleanos e não finitos. Os resultados são retornados como dicionários de código territorial para valor numérico.
+
+**Limite metodológico:** essas funções executam a aritmética de uma correspondência fornecida. Não estimam pesos, não escolhem denominadores, não validam se a base declarada é adequada ao indicador e não transformam automaticamente taxas em contagens. Para taxas, proporções, médias e indicadores padronizados, é necessário definir e implementar o método específico com numeradores, denominadores e protocolo científico próprios. Interpolação espacial também exige fundamentação e validação externas; o nome do tipo de relação não certifica o método.
+
+Não foi criado adaptador internacional concreto: a interface nacional existente pode ser reutilizada, mas um adaptador de país exige fonte oficial, esquema, licença, identificadores territoriais e regras de atualização verificáveis.
