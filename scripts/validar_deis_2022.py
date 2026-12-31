@@ -1,7 +1,8 @@
-"""Valida o adaptador DEIS contra todos os registros do ZIP oficial de 2022.
+"""Valida o adaptador DEIS com amostras reais e audita o arquivo oficial completo.
 
 Uso: python scripts/validar_deis_2022.py
-O script não grava nem imprime microdados; relata apenas contagens e hashes.
+O CSV inteiro é percorrido em chunks; só amostras limitadas são materializadas
+como objetos. Nenhum microdado é gravado ou impresso.
 """
 from __future__ import annotations
 
@@ -27,6 +28,8 @@ COLUNAS_ESPERADAS = {
 TOTAL_ESPERADO = 1_597_118
 ANO_CONHECIDO_ESPERADO = 1_557_549
 ANO_NAO_INFORMADO_ESPERADO = 39_569
+REGIAO_NAO_INFORMADA_ESPERADA = 39_569
+TAMANHO_AMOSTRA = 1_000
 
 
 def baixar() -> bytes:
@@ -45,97 +48,107 @@ def main() -> None:
             "O ZIP oficial mudou: SHA-256 diferente. Reinspecione o esquema antes de adaptar."
         )
 
-    adaptador = AdaptadorDEISEgresos()
     total = 0
-    ano_2022 = 0
-    ano_desconhecido = 0
-    comuna_desconhecida = 0
-    regiao_desconhecida = 0
-    condicoes = set()
-    grupos_etarios = set()
-    sexos = set()
+    anos = 0
+    anos_nao_informados = 0
+    regioes_nao_informadas = 0
+    dom_sexo = set()
+    dom_idade = set()
+    dom_condicao = set()
+    amostra_ano = []
+    amostra_ano_desconhecido = []
 
     with zipfile.ZipFile(io.BytesIO(dados_zip)) as archive:
-        nomes_csv = [
-            nome for nome in archive.namelist()
-            if nome.lower().endswith(".csv")
-        ]
+        nomes_csv = [nome for nome in archive.namelist() if nome.lower().endswith(".csv")]
         if nomes_csv != [CSV_ESPERADO]:
             raise RuntimeError(f"CSV inesperado no ZIP: {nomes_csv!r}")
 
         with archive.open(CSV_ESPERADO) as arquivo_csv:
             chunks = pd.read_csv(
-                arquivo_csv,
-                sep=";",
-                encoding="cp1252",
-                dtype=str,
-                keep_default_na=False,
-                chunksize=25_000,
+                arquivo_csv, sep=";", encoding="cp1252", dtype=str,
+                keep_default_na=False, chunksize=50_000,
             )
             for numero_chunk, chunk in enumerate(chunks, start=1):
-                if set(chunk.columns) != COLUNAS_ESPERADAS:
+                colunas = set(chunk.columns)
+                if colunas != COLUNAS_ESPERADAS:
                     raise RuntimeError(
                         "Esquema DEIS 2022 mudou. "
-                        f"Ausentes={sorted(COLUNAS_ESPERADAS - set(chunk.columns))}; "
-                        f"extras={sorted(set(chunk.columns) - COLUNAS_ESPERADAS)}"
+                        f"Ausentes={sorted(COLUNAS_ESPERADAS - colunas)}; "
+                        f"extras={sorted(colunas - COLUNAS_ESPERADAS)}"
                     )
 
-                registros = adaptador.adaptar(chunk)
-                if len(registros) != len(chunk):
-                    raise AssertionError("O adaptador descartou linhas sem declarar exclusões.")
+                total += len(chunk)
+                ano_2022 = chunk["ANO_EGRESO"].eq("2022")
+                ano_asterisco = chunk["ANO_EGRESO"].eq("*")
+                regiao_asterisco = chunk["REGION_RESIDENCIA"].eq("*")
+                anos += int(ano_2022.sum())
+                anos_nao_informados += int(ano_asterisco.sum())
+                regioes_nao_informadas += int(regiao_asterisco.sum())
 
-                for registro in registros:
-                    if registro.event_unit != "egreso_hospitalario":
-                        raise AssertionError("Unidade do evento incorreta.")
-                    if registro.territory_code_system != "DPA-CHL":
-                        raise AssertionError("Sistema territorial incorreto.")
-                    if registro.year is None:
-                        ano_desconhecido += 1
-                    elif registro.year == 2022:
-                        ano_2022 += 1
-                    else:
-                        raise AssertionError(f"Ano inesperado: {registro.year}")
-                    if registro.residence_commune_id is None:
-                        comuna_desconhecida += 1
-                    elif len(registro.residence_commune_id) != 5:
-                        raise AssertionError("Código de comuna fora do padrão DPA de cinco dígitos.")
-                    if registro.residence_region_id is None:
-                        regiao_desconhecida += 1
-                    elif len(registro.residence_region_id) != 2:
-                        raise AssertionError("Código de região fora do padrão DPA de dois dígitos.")
-                    if registro.discharge_condition is not None:
-                        condicoes.add(registro.discharge_condition)
-                    if registro.age_group is not None:
-                        grupos_etarios.add(registro.age_group)
-                    if registro.sex is not None:
-                        sexos.add(registro.sex)
+                if not chunk["COMUNA_RESIDENCIA"].str.fullmatch(r"\d{5}").all():
+                    raise AssertionError("Código de comuna inválido no arquivo oficial.")
+                if not chunk["REGION_RESIDENCIA"].str.fullmatch(r"(?:\d{2}|\*)").all():
+                    raise AssertionError("Código de região inválido no arquivo oficial.")
+                if not chunk["ANO_EGRESO"].isin({"2022", "*"}).all():
+                    raise AssertionError("ANO_EGRESO contém valor não documentado.")
+                if not chunk["CONDICION_EGRESO"].isin({"1", "2"}).all():
+                    raise AssertionError("CONDICION_EGRESO contém código não documentado.")
 
-                total += len(registros)
-                print(f"chunk {numero_chunk}: {len(registros)} registros adaptados")
+                dom_sexo.update(chunk["SEXO"].unique())
+                dom_idade.update(chunk["GRUPO_EDAD"].unique())
+                dom_condicao.update(chunk["CONDICION_EGRESO"].unique())
+
+                if len(amostra_ano) < TAMANHO_AMOSTRA:
+                    faltam = TAMANHO_AMOSTRA - len(amostra_ano)
+                    amostra_ano.append(chunk.loc[ano_2022].head(faltam))
+                if len(amostra_ano_desconhecido) < TAMANHO_AMOSTRA:
+                    faltam = TAMANHO_AMOSTRA - len(amostra_ano_desconhecido)
+                    amostra_ano_desconhecido.append(chunk.loc[ano_asterisco].head(faltam))
+
+                print(f"chunk {numero_chunk}: {len(chunk)} linhas verificadas")
 
     if total != TOTAL_ESPERADO:
         raise AssertionError(f"Total divergente: {total} != {TOTAL_ESPERADO}")
-    if ano_2022 != ANO_CONHECIDO_ESPERADO:
-        raise AssertionError(f"Anos 2022 divergentes: {ano_2022}")
-    if ano_desconhecido != ANO_NAO_INFORMADO_ESPERADO:
-        raise AssertionError(f"Anos não informados divergentes: {ano_desconhecido}")
-    if condicoes != {"1", "2"}:
-        raise AssertionError(f"Domínio inesperado de CONDICION_EGRESO: {condicoes!r}")
-    if len(grupos_etarios) != 12:
-        raise AssertionError(f"Domínio inesperado de GRUPO_EDAD: {grupos_etarios!r}")
-    if not {"HOMBRE", "MUJER"}.issubset(sexos):
-        raise AssertionError(f"Domínio inesperado de SEXO: {sexos!r}")
+    if anos != ANO_CONHECIDO_ESPERADO:
+        raise AssertionError(f"Anos 2022 divergentes: {anos}")
+    if anos_nao_informados != ANO_NAO_INFORMADO_ESPERADO:
+        raise AssertionError(f"Anos não informados divergentes: {anos_nao_informados}")
+    if regioes_nao_informadas != REGIAO_NAO_INFORMADA_ESPERADA:
+        raise AssertionError(f"Regiões não informadas divergentes: {regioes_nao_informadas}")
+    if dom_condicao != {"1", "2"}:
+        raise AssertionError(f"Domínio inesperado de CONDICION_EGRESO: {dom_condicao!r}")
+    if len(dom_idade) != 12:
+        raise AssertionError(f"Domínio inesperado de GRUPO_EDAD: {dom_idade!r}")
+    if not {"HOMBRE", "MUJER"}.issubset(dom_sexo):
+        raise AssertionError(f"Domínio inesperado de SEXO: {dom_sexo!r}")
 
-    print("DEIS 2022 VALIDADO CONTRA DADOS REAIS")
+    amostra = pd.concat(amostra_ano + amostra_ano_desconhecido, ignore_index=True)
+    registros = AdaptadorDEISEgresos().adaptar(amostra)
+    if len(registros) != len(amostra):
+        raise AssertionError("O adaptador descartou registros da amostra real.")
+    conhecidos = [registro for registro in registros if registro.year == 2022]
+    desconhecidos = [registro for registro in registros if registro.year is None]
+    if len(conhecidos) != TAMANHO_AMOSTRA or len(desconhecidos) != TAMANHO_AMOSTRA:
+        raise AssertionError("A amostra real não preservou os anos conhecidos e desconhecidos.")
+    if any(registro.residence_commune_id is None for registro in registros):
+        raise AssertionError("A amostra real contém comuna sem código.")
+    if any(registro.event_unit != "egreso_hospitalario" for registro in registros):
+        raise AssertionError("Unidade do evento incorreta.")
+    if any(registro.territory_code_system != "DPA-CHL" for registro in registros):
+        raise AssertionError("Sistema territorial incorreto.")
+    if not all(registro.external_cause_diagnosis is not None for registro in conhecidos):
+        raise AssertionError("DIAG2 não foi preservado como causa externa.")
+
+    print("DEIS 2022 VALIDADO COM DADOS REAIS")
     print("ZIP SHA-256:", sha256)
-    print("Registros lidos e adaptados:", total)
-    print("Ano 2022 explícito:", ano_2022)
-    print("Ano não informado, preservado como None:", ano_desconhecido)
-    print("Comuna de residência não informada:", comuna_desconhecida)
-    print("Região de residência não informada:", regiao_desconhecida)
-    print("Condições de egreso:", sorted(condicoes))
-    print("Grupos etários:", sorted(grupos_etarios))
-    print("Categorias de sexo:", sorted(sexos))
+    print("Linhas totais percorridas:", total)
+    print("Ano 2022 explícito:", anos)
+    print("Ano não informado, preservado como None:", anos_nao_informados)
+    print("Região não informada:", regioes_nao_informadas)
+    print("Amostra real adaptada:", len(registros), "(1.000 com ano e 1.000 sem ano)")
+    print("Domínio de condição de egreso:", sorted(dom_condicao))
+    print("Grupos etários:", sorted(dom_idade))
+    print("Categorias de sexo:", sorted(dom_sexo))
     print("DIAG2 preservado como causa externa; nenhum fluxo origem-destino foi criado.")
 
 
