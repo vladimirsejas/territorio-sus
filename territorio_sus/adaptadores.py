@@ -138,6 +138,14 @@ class EgresoHospitalario:
     diagnosis_secondary: str | None = None
     sex: str | None = None
     age_years: int | None = None
+    residence_commune_name: str | None = None
+    residence_region_name: str | None = None
+    provider_ownership: str | None = None
+    health_insurance_code: str | None = None
+    health_insurance_name: str | None = None
+    origin_country: str | None = None
+    ethnicity: str | None = None
+    discharge_month: int | None = None
 
     def __post_init__(self):
         if self.country_code != "CL":
@@ -158,6 +166,19 @@ class EgresoHospitalario:
             or self.age_years < 0
         ):
             raise ValueError("age_years deve ser inteiro não negativo ou None.")
+        if self.discharge_month is not None and (
+            isinstance(self.discharge_month, bool)
+            or not isinstance(self.discharge_month, int)
+            or not 1 <= self.discharge_month <= 12
+        ):
+            raise ValueError("discharge_month deve estar entre 1 e 12 ou ser None.")
+        for field in (
+            "residence_commune_name", "residence_region_name", "provider_ownership",
+            "health_insurance_code", "health_insurance_name", "origin_country", "ethnicity",
+        ):
+            value = getattr(self, field)
+            if value is not None:
+                object.__setattr__(self, field, str(value).strip() or None)
 
     @property
     def event_unit(self):
@@ -180,6 +201,7 @@ class AdaptadorDEISEgresos:
     event_unit = "egreso_hospitalario"
     code_system = "DPA-CHL"
     source_url = "https://deis.minsal.cl/#datosabiertos"
+    download_url_2022 = "https://repositoriodeis.minsal.cl/DatosAbiertos/EGRESOS/EGRESOS_2022.zip"
 
     def adaptar(self, tabela, *, ano=None):
         if not isinstance(tabela, pd.DataFrame):
@@ -233,5 +255,18 @@ class AdaptadorDEISEgresos:
                 diagnosis_secondary=_texto_deis(linha, "DIAG2"),
                 sex=_texto_deis(linha, "SEXO"),
                 age_years=idade,
+                residence_commune_name=_texto_deis(linha, "GLOSA_COMUNA_RESIDENCIA"),
+                residence_region_name=_texto_deis(linha, "GLOSA_REGION_RESIDENCIA"),
+                provider_ownership=_texto_deis(linha, "PERTENENCIA_ESTABLECIMIENTO_SALUD"),
+                health_insurance_code=_texto_deis(linha, "PREVISION"),
+                health_insurance_name=_texto_deis(linha, "GLOSA_PREVISION"),
+                origin_country=_texto_deis(linha, "GLOSA_PAIS_ORIGEN"),
+                ethnicity=_texto_deis(linha, "ETNIA"),
+                discharge_month=(
+                    int(linha["MES_EGRESO"])
+                    if "MES_EGRESO" in tabela.columns and pd.notna(linha["MES_EGRESO"])
+                    and str(linha["MES_EGRESO"]).strip().isdigit()
+                    and 1 <= int(linha["MES_EGRESO"]) <= 12 else None
+                ),
             ))
         return tuple(resultado)
