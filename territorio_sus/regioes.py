@@ -74,6 +74,16 @@ def avaliar_regioes(internacoes, mapa, coluna_contagem=None, minimo=30):
     """
     regiao_de = _ler_mapa(mapa)
 
+    obrigatorias = {"MUNIC_RES", "MUNIC_MOV"}
+    faltam = obrigatorias - set(internacoes.columns)
+    if faltam:
+        raise ValueError("Tabela de internações sem as colunas: " + ", ".join(sorted(faltam)))
+    if coluna_contagem is not None and coluna_contagem not in internacoes.columns:
+        raise ValueError(f"Coluna de contagem ausente: {coluna_contagem}")
+
+    # A análise é posicional: índices duplicados não podem provocar alinhamento
+    # ambíguo entre residência, atendimento e contagem.
+    internacoes = internacoes.reset_index(drop=True)
     if coluna_contagem is None:
         n = pd.Series(1, index=internacoes.index)
     else:
