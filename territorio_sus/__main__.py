@@ -239,7 +239,7 @@ def capacidades(argumentos):
         prog="territorio_sus capacidades",
         description="Lista somente as capacidades efetivamente implementadas.",
     )
-    p.add_argument("--pais", help="código ISO de duas letras (ex.: BR)")
+    p.add_argument("--pais", help="código de duas letras (ex.: BR)")
     a = p.parse_args(argumentos)
     try:
         print(formatar_capacidades(a.pais))
