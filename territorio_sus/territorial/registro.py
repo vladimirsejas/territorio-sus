@@ -142,7 +142,7 @@ class RegistroCorrespondencias:
             raise ValueError("O registro deve ser um objeto JSON.")
         if set(data) != {"schema_version", "correspondences"}:
             raise ValueError("Estrutura do registro inválida: campos ausentes ou desconhecidos.")
-        if data["schema_version"] != VERSAO_ESQUEMA_REGISTRO:
+        if type(data["schema_version"]) is not int or data["schema_version"] != VERSAO_ESQUEMA_REGISTRO:
             raise ValueError(
                 f"Versão de esquema não suportada: {data['schema_version']!r}."
             )
