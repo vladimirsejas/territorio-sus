@@ -212,3 +212,24 @@ def test_deis_adapter_rejects_wrong_dpa_code_lengths():
         else:
             raise AssertionError("Código territorial com comprimento incorreto deveria ser rejeitado.")
 
+def test_deis_adapter_preserves_unknown_year_instead_of_inventing_archive_year():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["*"],
+        "REGION_RESIDENCIA": ["*"],
+        "ANO_EGRESO": ["*"],
+    })
+    row = AdaptadorDEISEgresos().adaptar(table)[0]
+    assert row.year is None
+    assert row.residence_commune_id is None
+    assert row.residence_region_id is None
+
+
+def test_deis_adapter_year_filter_excludes_records_without_observed_year():
+    table = pd.DataFrame({
+        "COMUNA_RESIDENCIA": ["13101", "*"],
+        "ANO_EGRESO": ["2022", "*"],
+    })
+    rows = AdaptadorDEISEgresos().adaptar(table, ano=2022)
+    assert len(rows) == 1
+    assert rows[0].year == 2022
+
