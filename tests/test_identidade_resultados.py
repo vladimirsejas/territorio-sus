@@ -143,10 +143,23 @@ def test_comparison_factory_records_authorized_cross_country_restriction():
         FonteDados("source-br", "BR", "Ministry BR", "Dataset BR"),
         FonteDados("source-cl", "CL", "Ministry CL", "Dataset CL"),
     )
+    with pytest.raises(ComparacaoBloqueada, match="revisao_contexto_nacional"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-6-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("a", "b"), territory_refs=("BR:1", "CL:1"),
+            periods=("2022",), fontes=sources, software_version="0.4.0", result={},
+            permitir_restricoes=True,
+            justificativa="Equivalência operacional revisada e documentada.",
+        )
+    transform = Transformacao(
+        "review-national-context", ("source-br", "source-cl"),
+        "revisao_contexto_nacional", {}, "harmonized-context",
+    )
     result = criar_resultado_comparacao(
         comparison_id="cmp-6", metadados_a=a, metadados_b=b,
         indicator_refs=("a", "b"), territory_refs=("BR:1", "CL:1"),
-        periods=("2022",), fontes=sources, software_version="0.4.0", result={},
+        periods=("2022",), fontes=sources, transformacoes=(transform,),
+        software_version="0.4.0", result={},
         permitir_restricoes=True,
         justificativa="Equivalência operacional revisada e documentada.",
     )
@@ -311,3 +324,33 @@ def test_comparison_factory_rejects_forward_transformation_reference():
             periods=("2022",), fontes=(source,), transformacoes=(first, later),
             software_version="0.4.0", result={},
         )
+
+
+
+def test_comparison_factory_requires_territorial_harmonization_transformation():
+    metadata_type = __import__("territorio_sus").MetadadosIndicador
+    a = metadata_type(**_comparison_metadata())
+    b = metadata_type(**_comparison_metadata())
+    b = metadata_type(**_comparison_metadata())
+    b = __import__("dataclasses").replace(b, territorial_version="2023")
+    source = FonteDados("source-br", "BR", "Ministry", "Dataset")
+    with pytest.raises(ComparacaoBloqueada, match="harmonizacao_territorial"):
+        criar_resultado_comparacao(
+            comparison_id="cmp-territory-blocked", metadados_a=a, metadados_b=b,
+            indicator_refs=("a", "b"), territory_refs=("BR:1",), periods=("2022",),
+            fontes=(source,), software_version="0.4.0", result={},
+            permitir_restricoes=True, justificativa="Revisão documentada.",
+        )
+    transform = Transformacao(
+        "territorial-harmonization", ("source-br",),
+        "harmonizacao_territorial", {}, "harmonized-territory",
+    )
+    result = criar_resultado_comparacao(
+        comparison_id="cmp-territory-ok", metadados_a=a, metadados_b=b,
+        indicator_refs=("a", "b"), territory_refs=("BR:1",), periods=("2022",),
+        fontes=(source,), transformacoes=(transform,),
+        software_version="0.4.0", result={},
+        permitir_restricoes=True, justificativa="Correspondência territorial aplicada.",
+    )
+    assert result.comparability["status"] == "COM_RESTRICOES"
+    assert result.transformation_refs == ("territorial-harmonization",)
