@@ -45,7 +45,8 @@ def test_different_denominator_is_not_comparable():
 
 def test_missing_essential_metadata_never_passes_as_comparable():
     result = avaliar_comparabilidade(metadata(source_id=None), metadata())
-    assert result.status is StatusComparabilidade.COM_RESTRICOES
+    assert result.status is StatusComparabilidade.NAO_COMPARAVEL
+    assert result.reason_codes == ("METADADOS_ESSENCIAIS_AUSENTES",)
 
 
 def test_different_periods_are_not_comparable():
