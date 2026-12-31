@@ -3,7 +3,7 @@ name: testes
 on: [push, pull_request]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   pytest:
@@ -32,59 +32,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Inspecionar fonte oficial das Regiões de Saúde
+      - name: Baixar, validar e reconstruir CSV a partir da fonte oficial
+        run: python scripts/sincronizar_regioes_saude_oficial.py
+      - name: Registrar arquivos oficiais no branch de trabalho
         run: |
-          python - <<'PY'
-          import csv, hashlib, io, urllib.request, zipfile
-          from pathlib import Path
-          url = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/dbgeral/macroregiao_de_saude_csv.zip"
-          request = urllib.request.Request(url, headers={"User-Agent": "territorio-sus/0.3 provenance-audit"})
-          with urllib.request.urlopen(request, timeout=90) as response:
-              archive_bytes = response.read()
-              print("HTTP:", response.status, "URL:", response.geturl())
-          print("SHA256 ZIP OFICIAL:", hashlib.sha256(archive_bytes).hexdigest())
-          with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
-              for name in archive.namelist():
-                  if name.endswith("/"):
-                      continue
-                  raw = archive.read(name)
-                  print("ARQUIVO:", name, "BYTES:", len(raw), "SHA256:", hashlib.sha256(raw).hexdigest())
-                  if name.lower().endswith((".csv", ".txt")):
-                      text = raw.decode("utf-8-sig")
-                      sample = text.splitlines()[:5]
-                      print("AMOSTRA:", sample)
-                      try:
-                          dialect = csv.Sniffer().sniff("\n".join(sample))
-                          rows = list(csv.DictReader(io.StringIO(text), dialect=dialect))
-                          print("COLUNAS:", list(rows[0]) if rows else [])
-                          print("LINHAS:", len(rows))
-                          print("PRIMEIRAS LINHAS:", rows[:3])
-                      except Exception as error:
-                          print("FALHA DE LEITURA:", repr(error))
-          local = Path("territorio_sus/dados/regioes_saude.csv").read_bytes()
-          print("SHA256 CSV EMPACOTADO:", hashlib.sha256(local).hexdigest())
-          print("BYTES CSV EMPACOTADO:", len(local))
-          official_rows = list(csv.DictReader(io.StringIO(text), delimiter=";"))
-          local_rows = list(csv.DictReader(io.StringIO(local.decode("utf-8-sig"))))
-          official = {
-              row["cod_municipio"]: (
-                  row["regiao_de_saude"].strip().casefold() + " - " + row["sg_uf"].strip().casefold(),
-                  row["sg_uf"].strip().casefold(),
-              )
-              for row in official_rows
-          }
-          packaged = {
-              row["municipio"]: (row["regiao"].strip().casefold(), row["uf"].strip().casefold())
-              for row in local_rows
-          }
-          print("CODIGOS OFICIAIS:", len(official), "CODIGOS EMPACOTADOS:", len(packaged))
-          print("SOMENTE OFICIAL:", sorted(set(official) - set(packaged))[:30])
-          print("SOMENTE EMPACOTADO:", sorted(set(packaged) - set(official))[:30])
-          mismatches = [
-              (code, official[code], packaged[code])
-              for code in sorted(set(official) & set(packaged))
-              if official[code] != packaged[code]
-          ]
-          print("VINCULOS DIFERENTES:", len(mismatches))
-          print("AMOSTRA DIFERENCAS:", mismatches[:30])
-          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add territorio_sus/dados/regioes_saude.csv territorio_sus/dados/regioes_saude.proveniencia.json
+          if git diff --cached --quiet; then
+            echo "CSV e manifesto já estão sincronizados com a fonte oficial."
+          else
+            git commit -m "Atualiza tabela territorial a partir da fonte oficial do MS"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
