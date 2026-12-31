@@ -152,7 +152,7 @@ def test_deis_adapter_preserves_extended_official_columns():
     assert row.discharge_condition == "1"
     assert row.main_surgical_intervention == "INTERVENCIÓN"
     assert row.main_procedure == "PROCEDIMIENTO"
-    assert row.discharge_month is None
+    assert row.discharge_month == 7
 
 
 def test_deis_adapter_rejects_invalid_discharge_month():
@@ -180,6 +180,7 @@ def test_deis_adapter_accepts_official_ascii_year_column_and_preserves_unknown_t
     assert row.residence_commune_id is None
     assert row.residence_region_id is None
     assert row.age_group == "*"
+    assert row.discharge_month is None
 
 
 def test_deis_adapter_rejects_ambiguous_year_columns():
