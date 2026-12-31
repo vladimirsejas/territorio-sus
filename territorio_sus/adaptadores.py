@@ -154,7 +154,7 @@ def _texto_deis(valor):
     if pd.isna(valor):
         return None
     texto = str(valor).strip()
-    return texto or None
+    return None if texto in {"", "*"} else texto
 
 
 def _mes_deis(valor, coluna, posicao):
@@ -241,7 +241,8 @@ class EgresoHospitalario:
         ):
             value = getattr(self, field)
             if value is not None:
-                object.__setattr__(self, field, str(value).strip() or None)
+                texto = str(value).strip()
+                object.__setattr__(self, field, None if texto in {"", "*"} else texto)
 
     @property
     def event_unit(self):
