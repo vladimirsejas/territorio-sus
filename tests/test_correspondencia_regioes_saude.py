@@ -20,3 +20,29 @@ def test_real_health_region_table_builds_and_validates_correspondence():
     assert "Registro JSON: serialização e reconstrução OK" in result.stdout
     assert "não validação da fonte" in result.stdout
     assert "510183" in result.stdout or "Municípios vinculados: 5.571" in result.stdout
+
+
+def test_packaged_health_regions_preserve_main_names_and_explicit_exception():
+    import csv
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    csv_path = root / "territorio_sus" / "dados" / "regioes_saude.csv"
+    names_path = root / "territorio_sus" / "dados" / "regioes_saude_nomes.json"
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    names = json.loads(names_path.read_text(encoding="utf-8"))["regions_by_municipality"]
+    by_code = {row["municipio"]: row for row in rows}
+
+    assert len(rows) == 5571
+    assert len(by_code) == 5571
+    assert "530000" not in by_code
+    assert by_code["510183"] == {
+        "municipio": "510183",
+        "regiao": "Teles Pires - MT",
+        "uf": "MT",
+    }
+    assert len({row["regiao"] for row in rows}) == 439
+    assert all(row["regiao"] == names[row["municipio"]] for row in rows)
+    assert "Café - RO" in {row["regiao"] for row in rows}
+    assert "São Patrício I - GO" in {row["regiao"] for row in rows}
