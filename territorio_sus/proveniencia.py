@@ -121,3 +121,72 @@ class Transformacao:
             object.__setattr__(self, name, _optional(name, getattr(self, name)))
         if self.output_hash is not None and not re.fullmatch(r"[a-fA-F0-9]{64}", self.output_hash):
             raise ValueError("output_hash deve ser um SHA-256 hexadecimal de 64 caracteres.")
+
+
+
+@dataclass(frozen=True)
+class ProvenienciaCorrespondencia:
+    """Vínculo explícito entre uma correspondência territorial e sua evidência.
+
+    source_id referencia uma FonteDados; transformation_id referencia uma
+    Transformacao que deve consumir essa fonte (diretamente ou por cadeia).
+    """
+    correspondence_id: str
+    source_id: str
+    transformation_id: str
+    evidence: str
+
+    def __post_init__(self):
+        for name in ("correspondence_id", "source_id", "transformation_id", "evidence"):
+            object.__setattr__(self, name, _required(name, getattr(self, name)))
+
+
+def validar_proveniencia_correspondencia(correspondencia, proveniencia, fontes, transformacoes):
+    """Valida a trilha fonte → transformação → correspondência territorial."""
+    from .territorial.correspondencia import CorrespondenciaTerritorial
+
+    if not isinstance(correspondencia, CorrespondenciaTerritorial):
+        raise TypeError("correspondencia deve ser CorrespondenciaTerritorial.")
+    if not isinstance(proveniencia, ProvenienciaCorrespondencia):
+        raise TypeError("proveniencia deve ser ProvenienciaCorrespondencia.")
+    fontes = tuple(fontes)
+    transformacoes = tuple(transformacoes)
+    if any(not isinstance(item, FonteDados) for item in fontes):
+        raise TypeError("fontes deve conter apenas FonteDados.")
+    if any(not isinstance(item, Transformacao) for item in transformacoes):
+        raise TypeError("transformacoes deve conter apenas Transformacao.")
+    if proveniencia.correspondence_id != correspondencia.correspondence_id:
+        raise ValueError("A proveniência referencia outra correspondência territorial.")
+
+    fontes_por_id = {item.source_id: item for item in fontes}
+    if len(fontes_por_id) != len(fontes):
+        raise ValueError("Há source_id duplicado no registro de fontes.")
+    if proveniencia.source_id not in fontes_por_id:
+        raise ValueError("Fonte da correspondência não encontrada.")
+
+    transformacoes_por_id = {item.transformation_id: item for item in transformacoes}
+    if len(transformacoes_por_id) != len(transformacoes):
+        raise ValueError("Há transformation_id duplicado no registro.")
+    if proveniencia.transformation_id not in transformacoes_por_id:
+        raise ValueError("Transformação da correspondência não encontrada.")
+
+    conhecidos = set(fontes_por_id)
+    saidas = set()
+    for transformacao in transformacoes:
+        if transformacao.output_id in conhecidos or transformacao.output_id in saidas:
+            raise ValueError("Há output_id duplicado ou em conflito na cadeia de proveniência.")
+        ausentes = set(transformacao.input_source_ids) - conhecidos
+        if ausentes:
+            raise ValueError(
+                "Transformação referencia entradas ainda não registradas: "
+                + ", ".join(sorted(ausentes)) + "."
+            )
+        conhecidos.add(transformacao.output_id)
+        saidas.add(transformacao.output_id)
+
+    transformacao = transformacoes_por_id[proveniencia.transformation_id]
+    if proveniencia.source_id not in transformacao.input_source_ids:
+        raise ValueError("A transformação indicada não consome a fonte declarada.")
+    if transformacao.output_id != correspondencia.correspondence_id:
+        raise ValueError("A saída da transformação deve identificar a correspondência territorial.")
+    return proveniencia
