@@ -17,7 +17,7 @@ Agregação, desagregação e interpolação são representadas por vínculos di
 
 ## Pesos
 
-Pesos são opcionais. Quando usados, todos os vínculos da correspondência devem ter peso finito entre 0 e 1 e a correspondência deve declarar `weight_basis`.
+Pesos são opcionais. Quando usados, todos os vínculos da correspondência devem ter peso finito maior ou igual a zero e a correspondência deve declarar `weight_basis`.
 
 O contrato não exige que os pesos somem 1, pois essa regra depende da semântica e da direção da transformação. A validação de somas deverá ser implementada por método específico, quando sua interpretação estiver definida.
 
