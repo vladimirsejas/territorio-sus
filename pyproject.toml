@@ -23,7 +23,7 @@ territorio-sus = "territorio_sus.__main__:main"
 include = ["territorio_sus*"]
 
 [tool.setuptools.package-data]
-territorio_sus = ["dados/*.csv"]
+territorio_sus = ["dados/*.csv", "dados/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
