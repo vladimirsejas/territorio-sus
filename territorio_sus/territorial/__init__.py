@@ -5,6 +5,7 @@ from .correspondencia import (
     ReferenciaTerritorial,
     TipoRelacaoTerritorial,
     VinculoTerritorial,
+    validar_correspondencia,
 )
 
 __all__ = [
@@ -12,4 +13,5 @@ __all__ = [
     "ReferenciaTerritorial",
     "TipoRelacaoTerritorial",
     "VinculoTerritorial",
+    "validar_correspondencia",
 ]
