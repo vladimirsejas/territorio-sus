@@ -1,0 +1,162 @@
+"""Contratos territoriais neutros em relação ao país.
+
+Os contratos representam dados já adquiridos e harmonizados. Eles não baixam
+fontes nem substituem os formatos nacionais.
+"""
+
+from dataclasses import dataclass
+from datetime import date
+import math
+import re
+
+
+def _texto_obrigatorio(nome, valor):
+    if not isinstance(valor, str) or not valor.strip():
+        raise ValueError(f"{nome} deve ser um texto não vazio.")
+    return valor.strip()
+
+
+def _pais(valor):
+    valor = _texto_obrigatorio("country_code", valor).upper()
+    if not re.fullmatch(r"[A-Z]{2}", valor):
+        raise ValueError("country_code deve usar o código ISO 3166-1 alpha-2.")
+    return valor
+
+
+def _periodo(valor):
+    valor = _texto_obrigatorio("period", valor)
+    if not re.fullmatch(r"\d{4}(?:-(?:0[1-9]|1[0-2]))?", valor):
+        raise ValueError("period deve estar no formato AAAA ou AAAA-MM.")
+    return valor
+
+
+def _data_iso(nome, valor):
+    if valor is None:
+        return None
+    if not isinstance(valor, str):
+        raise ValueError(f"{nome} deve estar no formato AAAA-MM-DD.")
+    try:
+        date.fromisoformat(valor)
+    except ValueError:
+        raise ValueError(f"{nome} deve estar no formato AAAA-MM-DD.") from None
+    return valor
+
+
+@dataclass(frozen=True)
+class Territorio:
+    """Unidade territorial identificada dentro de um país e versão."""
+
+    country_code: str
+    territory_id: str
+    territory_name: str
+    territory_type: str
+    parent_territory_id: str | None = None
+    territorial_version: str | None = None
+    valid_from: str | None = None
+    valid_to: str | None = None
+    source: str | None = None
+
+    def __post_init__(self):
+        object.__setattr__(self, "country_code", _pais(self.country_code))
+        for nome in ("territory_id", "territory_name", "territory_type"):
+            object.__setattr__(self, nome, _texto_obrigatorio(nome, getattr(self, nome)))
+        for nome in ("parent_territory_id", "territorial_version", "source"):
+            valor = getattr(self, nome)
+            if valor is not None:
+                object.__setattr__(self, nome, _texto_obrigatorio(nome, valor))
+        inicio = _data_iso("valid_from", self.valid_from)
+        fim = _data_iso("valid_to", self.valid_to)
+        if inicio and fim and inicio > fim:
+            raise ValueError("valid_from não pode ser posterior a valid_to.")
+
+
+@dataclass(frozen=True)
+class Fluxo:
+    """Contagem de eventos entre territórios, sem presumir pessoas únicas."""
+
+    country_code: str
+    residence_territory_id: str
+    service_territory_id: str
+    period: str
+    event_type: str
+    event_unit: str
+    count: int
+    source: str
+    territorial_version: str | None = None
+
+    def __post_init__(self):
+        object.__setattr__(self, "country_code", _pais(self.country_code))
+        for nome in (
+            "residence_territory_id", "service_territory_id",
+            "event_type", "event_unit", "source",
+        ):
+            object.__setattr__(self, nome, _texto_obrigatorio(nome, getattr(self, nome)))
+        object.__setattr__(self, "period", _periodo(self.period))
+        if isinstance(self.count, bool) or not isinstance(self.count, int) or self.count < 0:
+            raise ValueError("count deve ser um inteiro maior ou igual a zero.")
+        if self.territorial_version is not None:
+            object.__setattr__(
+                self, "territorial_version",
+                _texto_obrigatorio("territorial_version", self.territorial_version),
+            )
+
+
+@dataclass(frozen=True)
+class Indicador:
+    """Valor territorial acompanhado de definição, cobertura e proveniência."""
+
+    indicator_id: str
+    country_code: str
+    territory_id: str
+    period: str
+    value: float | None
+    unit: str
+    source: str
+    definition_version: str
+    territorial_version: str | None = None
+    numerator: float | None = None
+    denominator: float | None = None
+    limitations: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        for nome in ("indicator_id", "territory_id", "unit", "source", "definition_version"):
+            object.__setattr__(self, nome, _texto_obrigatorio(nome, getattr(self, nome)))
+        object.__setattr__(self, "country_code", _pais(self.country_code))
+        object.__setattr__(self, "period", _periodo(self.period))
+        for nome in ("value", "numerator", "denominator"):
+            valor = getattr(self, nome)
+            if valor is not None:
+                if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor):
+                    raise ValueError(f"{nome} deve ser numérico e finito ou None.")
+        if self.denominator is not None and self.denominator < 0:
+            raise ValueError("denominator não pode ser negativo.")
+        if self.territorial_version is not None:
+            object.__setattr__(
+                self, "territorial_version",
+                _texto_obrigatorio("territorial_version", self.territorial_version),
+            )
+        object.__setattr__(self, "limitations", tuple(self.limitations))
+
+
+@dataclass(frozen=True)
+class AvaliacaoComparabilidade:
+    """Decisão explícita sobre a comparação de um indicador."""
+
+    status: str
+    justification: str
+    dimensions_checked: tuple[str, ...] = ()
+
+    ESTADOS = (
+        "COMPARABLE",
+        "CONDITIONALLY_COMPARABLE",
+        "NOT_COMPARABLE",
+        "NOT_ASSESSED",
+    )
+
+    def __post_init__(self):
+        if self.status not in self.ESTADOS:
+            raise ValueError(f"status deve ser um destes valores: {', '.join(self.ESTADOS)}.")
+        object.__setattr__(
+            self, "justification", _texto_obrigatorio("justification", self.justification)
+        )
+        object.__setattr__(self, "dimensions_checked", tuple(self.dimensions_checked))
