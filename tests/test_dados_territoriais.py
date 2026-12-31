@@ -45,3 +45,22 @@ def test_pacote_territorial_csv_regioes_tem_uf_consistente_e_rotulo_coerente():
     assert len(regioes_por_uf) == 27
     assert len({(uf, regiao) for uf, regioes in regioes_por_uf.items() for regiao in regioes}) == 439
     assert all(len(ufs) == 1 for ufs in ufs_por_regiao.values())
+
+
+def test_manifesto_de_proveniencia_confere_hash_e_fonte_oficial():
+    import hashlib
+    import json
+
+    base = resources.files("territorio_sus").joinpath("dados")
+    csv_path = base.joinpath("regioes_saude.csv")
+    manifest_path = base.joinpath("regioes_saude.proveniencia.json")
+    manifesto = json.loads(manifest_path.read_text(encoding="utf-8"))
+    conteudo = csv_path.read_bytes()
+
+    assert manifesto["publisher"].startswith("Ministério da Saúde")
+    assert manifesto["resource_id"] == "3bd28e64-0a82-44d9-8de1-4894634f2b6a"
+    assert manifesto["packaged_csv"]["rows"] == 5570
+    assert manifesto["packaged_csv"]["municipalities"] == 5570
+    assert manifesto["packaged_csv"]["states"] == 27
+    assert manifesto["packaged_csv"]["health_regions"] == 439
+    assert hashlib.sha256(conteudo).hexdigest() == manifesto["packaged_csv"]["sha256"]
