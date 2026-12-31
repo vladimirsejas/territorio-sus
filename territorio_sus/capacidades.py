@@ -60,7 +60,7 @@ def listar_capacidades(pais=None):
         return _CAPACIDADES
     codigo = str(pais).strip().upper()
     if len(codigo) != 2 or not codigo.isalpha():
-        raise ValueError("Informe o país com código ISO de duas letras, por exemplo BR.")
+        raise ValueError("Informe o país com um código de duas letras, por exemplo BR.")
     return tuple(item for item in _CAPACIDADES if item.pais == codigo)
 
 
