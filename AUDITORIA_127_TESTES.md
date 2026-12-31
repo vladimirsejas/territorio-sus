@@ -43,13 +43,13 @@ A execução histórica do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` con
 
 Nos quatro ambientes, a pipeline instalou o pacote, construiu o wheel, verificou a inclusão do CSV territorial e do manifesto de proveniência, executou o smoke test do wheel e rodou a suíte completa.
 
-A mesma execução histórica baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). Na revisão atual, a inspeção DEIS 2022 e a adaptação da amostra de 2.000 registros também concluíram com sucesso no workflow CI nº 312.
+A mesma execução histórica baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). Na revisão atual, a inspeção DEIS 2022 e a adaptação da amostra de 2.000 registros concluíram com sucesso no workflow CI nº 327 (commit `068f1f69f47ccc5a7d49dc55786ce09d8785e204`).
 
 Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52922176292
 
 ## Verificação de duplicações nos testes
 
-A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem atual é de 195 funções declaradas e **311 casos coletados e aprovados**. A execução do workflow CI nº 312 (commit `d964a04b1a00339383ffc885682d71fc3fef8fba`) confirmou `311 passed` em Ubuntu Python 3.10, Ubuntu Python 3.14, Windows Python 3.10 e Windows Python 3.14.
+A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem atual é de 195 funções declaradas e **311 casos coletados e aprovados**. A execução do workflow CI nº 327 (commit `068f1f69f47ccc5a7d49dc55786ce09d8785e204`) confirmou `311 passed` em Ubuntu Python 3.10, Ubuntu Python 3.14, Windows Python 3.10 e Windows Python 3.14.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
 ## Proveniência territorial e comparabilidade nesta revisão
@@ -73,3 +73,9 @@ O adaptador Chile/DEIS foi confrontado com o ZIP oficial de 2022. A CI percorreu
 ## Próximo critério de encerramento
 
 A auditoria individual dos 127 itens só poderá ser fechada quando a lista original for anexada ou recuperada. Cada linha deverá apontar para implementação, teste específico, resultado de CI e, quando aplicável, fonte/metodologia. Até lá, este documento registra o estado verificável sem fabricar requisitos nem aprovações.
+
+## Inspeção de fontes latino-americanas
+
+Foi acrescentado o job `inspecao-fontes-latam`, que guarda um artefato `inspecao-fontes-latam` com o estado de inspeção por país e não interrompe a verificação dos demais países quando uma fonte falha. Na execução CI nº 327: Equador não pôde ser baixado (HTTP 403 no portal CKAN e HTTP 503 no espelho); México não pôde ser inspecionado por falha de validação TLS no host DGIS; Colômbia foi inspecionada e considerada não elegível porque o conjunto público contém somente dados agregados por departamento/município, ano, tipo de atendimento e diagnóstico. Esses países não foram declarados implementados.
+
+A cobertura e os motivos de não integração de Argentina, Bolívia, Chile, Colômbia, Costa Rica, Cuba, El Salvador, Equador, Guatemala, Haiti, Honduras, México, Nicarágua, Panamá, Paraguai, Peru, República Dominicana, Uruguai e Venezuela estão documentados em `docs/COBERTURA_LATINOAMERICANA.md`. O Brasil permanece como único adaptador validado de fluxo residência × local de internação. O adaptador chileno DEIS continua limitado à análise por residência: a base pública validada não contém localidade do estabelecimento.
