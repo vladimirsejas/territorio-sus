@@ -1,14 +1,14 @@
 # Inspeção da arquitetura e lacunas — Território-SUS
 
 **Branch:** `feat/territorial-correspondence-foundation`  
-**Commit de referência:** `a357cec3d4d2f18d3378d881ec1e164a2008bda4`  
+**Commit de referência:** `93c7e6bad55cc4da078877679ea5e36cc520098c`  
 **Inspeção:** 31/12/2026
 
 ## Resultado da inspeção
 
 A arquitetura já contém os módulos centrais de análise SIH/SUS, contratos territoriais, adaptadores, proveniência, metadados epidemiológicos, comparabilidade e resultados auditáveis. Não foi identificada justificativa para criar módulos paralelos com as mesmas responsabilidades.
 
-A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **255 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
+A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com **263 testes aprovados em cada uma das quatro combinações**: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. A pipeline também validou instalação, wheel, inclusão do CSV territorial e smoke test do wheel.
 
 ## Inventário funcional
 
@@ -61,9 +61,9 @@ A lista canônica original com a redação dos 127 requisitos não está dispon�
 
 A CI do commit de referência `a357cec3d4d2f18d3378d881ec1e164a2008bda4` concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Cada ambiente instalou o pacote, construiu o wheel, verificou a inclusão de `dados/regioes_saude.csv`, executou o smoke test do wheel e concluiu `python -m pytest -q` com **255 testes aprovados**.
 
-Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52913786221
+Execução: https://github.com/vladimirsejas/territorio-sus/actions/runs/52914978679
 
-A varredura dos 18 arquivos Python da pasta `tests/` encontrou 178 funções de teste declaradas e nenhum nome duplicado. Os 255 casos executados incluem expansões de testes parametrizados. A verificação de nomes não é apresentada como prova absoluta de ausência de redundância semântica; os casos acrescentados foram comparados com os testes preexistentes e não foi identificada duplicação exata que justificasse remover cobertura.
+A varredura dos 18 arquivos Python da pasta `tests/` encontrou 180 funções de teste declaradas e nenhum nome duplicado. Os 255 casos executados incluem expansões de testes parametrizados. A verificação de nomes não é apresentada como prova absoluta de ausência de redundância semântica; os casos acrescentados foram comparados com os testes preexistentes e não foi identificada duplicação exata que justificasse remover cobertura.
 
 ## Limites ainda abertos
 
