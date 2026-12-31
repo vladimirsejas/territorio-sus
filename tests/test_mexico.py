@@ -18,8 +18,12 @@ LINHAS = [
     ("2024", chave(1), "01", "J180"),
     ("2024", chave(9), "01", "I219"),
     ("2024", chave(1), "09", "J180"),
-    ("2024", chave(1), "99", "J180"),
+    ("2024", chave(1), "37", "J180"),
+    ("2024", chave(1), "38", "J180"),
+    ("2024", chave(1), "39", "J180"),
+    ("2024", chave(1), "77", "J180"),
     ("2024", chave(1), "88", "J180"),
+    ("2024", chave(1), "99", "J180"),
     ("2024", "SEMDADO0001", "01", "J180"),
     ("2008", chave(9), "09", "I219"),
 ]
@@ -51,16 +55,22 @@ def test_fluxos_e_contagens_a_parte(arquivos):
     assert um.internacoes_residentes == 3
     assert um.atendidas_dentro == 2
     assert um.de_fora == 1  # só o morador do estado 09; 99 e 88 não entram
-    assert r.resumo["total"] == 7
+    assert r.resumo["total"] == 11
     assert r.resumo["usados"] == 4
-    assert r.resumo["residencia_sem_estado"] == 2
+    assert r.resumo["residencia_sem_estado"] == 6
     assert r.resumo["hospital_fora_do_catalogo"] == 1
-    assert any("88: 1, 99: 1" in a for a in r.avisos)
+    for codigo in ("37", "38", "39", "77", "88", "99"):
+        assert r.resumo[f"residencia_entidad_{codigo}"] == 1
+    assert any("37 (Estados Unidos de América): 1" in a for a in r.avisos)
+    assert any("77 (Se ignora): 1" in a for a in r.avisos)
+    assert any("88 (No aplica): 1" in a for a in r.avisos)
+    assert any("99 (No especificado): 1" in a for a in r.avisos)
 
 
 def test_filtro_de_doenca_e_todos_os_anos(arquivos):
     base, _ = arquivos
     assert ler_egresos_saeh(base).internacoes.sum() == 8
+    # afecprin é a reseleção da afección principal, não DIAG_INI.
     assert ler_egresos_saeh(base, faixas=[("I21", "I21")]).internacoes.sum() == 3
 
 
@@ -80,3 +90,10 @@ def test_erros_claros(arquivos, tmp_path, capsys):
     ruim.write_text("a,b\n1,2\n")
     assert main(["mexico", str(ruim), "--catalogo", str(catalogo)]) == 1
     assert "Erro" in capsys.readouterr().err
+
+
+
+def test_tamanho_bloco_invalido(arquivos):
+    base, _ = arquivos
+    with pytest.raises(ValueError, match="tamanho_bloco"):
+        ler_egresos_saeh(base, tamanho_bloco=0)
