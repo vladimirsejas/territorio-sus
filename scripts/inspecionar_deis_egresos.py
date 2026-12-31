@@ -91,7 +91,8 @@ def main() -> None:
             print(f"DICIONARIO: {item.filename}; sheets={workbook.sheetnames!r}")
             for sheet in workbook.worksheets:
                 print(f"  SHEET {sheet.title!r}; dimensions={sheet.max_row}x{sheet.max_column}")
-                for row in sheet.iter_rows(min_row=1, max_row=sheet.max_row, values_only=True):
+                limite = sheet.max_row if sheet.title == "Hoja1" else min(sheet.max_row, 5)
+                for row in sheet.iter_rows(min_row=1, max_row=limite, values_only=True):
                     values = tuple(value for value in row if value is not None)
                     if values:
                         print("   ", repr(values))
