@@ -6,18 +6,20 @@ from .adaptadores import adaptar_fluxos_sih
 from .regioes import Resultado, avaliar_regioes, mapa_do_brasil
 from .proveniencia import FonteDados, Transformacao, para_dict, para_json
 from .metadados import MetadadosIndicador
-from .comparabilidade import Avaliacao, StatusComparabilidade, avaliar_comparabilidade
+from .comparabilidade import (Avaliacao, ComparacaoBloqueada, StatusComparabilidade, avaliar_comparabilidade, exigir_comparabilidade)
 from .resultados import ResultadoComparacao
 
 __all__ = [
     "AvaliacaoComparabilidade",
     "Avaliacao",
+    "ComparacaoBloqueada",
     "FonteDados",
     "MetadadosIndicador",
     "ResultadoComparacao",
     "StatusComparabilidade",
     "Transformacao",
     "avaliar_comparabilidade",
+    "exigir_comparabilidade",
     "validar_hierarquia",
     "para_dict",
     "para_json",
