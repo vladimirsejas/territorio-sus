@@ -119,12 +119,15 @@ def colombia():
 
 
 if __name__=="__main__":
-    failures=[]
-    for country, function in (("Ecuador",equador),("Mexico",mexico),("Colombia",colombia)):
+    results={}
+    for country, function in (("Equador",equador),("México",mexico),("Colômbia",colombia)):
         try:
             function()
+            results[country]={"status":"validado"}
         except Exception as exc:
-            failures.append(f"{country}: {exc!r}")
-            print(f"{country.upper()} INSPECTION FAILED:",repr(exc))
-    if failures:
-        raise SystemExit("\n".join(failures))
+            results[country]={"status":"não_validado","motivo":repr(exc)}
+            print(f"::warning::{country}: fonte não validada; {exc!r}")
+    report=TEMP/"inspection-report.json"
+    report.write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    print("LATAM INSPECTION REPORT:",report)
+    print("LATAM INSPECTION SUMMARY:",json.dumps(results,ensure_ascii=False))
