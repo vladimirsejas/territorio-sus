@@ -64,6 +64,19 @@ _CAPACIDADES = (
         ),
     ),
     Capacidade(
+        identificador="fluxos_internacao_saeh",
+        pais="MX",
+        operacao="Análise de fluxos, evasão e invasão por estado",
+        fontes=("SAEH Secretaría de Salud (compilação do INSP)", "Catálogo CLUES (DGIS)"),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Só hospitais da Secretaría de Salud; IMSS, ISSSTE e rede privada ficam de fora.",
+            "Conta egressos, não pessoas únicas.",
+            "Nível estadual; município ainda não é oferecido.",
+            "O usuário informa o arquivo do catálogo CLUES; o pacote não o redistribui.",
+        ),
+    ),
+    Capacidade(
         identificador="egresos_hospitalares_deis",
         pais="CL",
         operacao="Adaptação de egresos hospitalarios por comuna de residência",

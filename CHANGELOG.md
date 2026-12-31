@@ -1,5 +1,9 @@
 # Mudanças
 
+## 0.5.0 (31/12/2026)
+
+- México (SAEH, Secretaría de Salud 2008–2024): comando `mexico`, leitura do ZIP do INSP em blocos, fluxos entre estados, filtros de ano e CID-10, e residência sem estado mexicano contada à parte. Fluxo completo testado em amostra; falta a execução com o arquivo inteiro.
+
 ## 0.4.0 (31/12/2026)
 
 Mudanças de comportamento: a tabela territorial passa a ter 5.571 municípios (o código 530000 saiu) e comparações entre países exigem também a revisão do contexto nacional.
