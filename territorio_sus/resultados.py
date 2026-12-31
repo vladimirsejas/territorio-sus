@@ -122,12 +122,12 @@ def criar_resultado_comparacao(
         raise TypeError("transformacoes deve conter apenas Transformacao.")
 
     avaliacao = avaliar_comparabilidade(metadados_a, metadados_b)
+    _validar_cadeia_proveniencia(fontes, transformacoes)
     exigir_comparabilidade(
         avaliacao, permitir_restricoes=permitir_restricoes,
         justificativa=justificativa,
+        transformacoes_aplicadas=tuple(item.operation for item in transformacoes),
     )
-
-    _validar_cadeia_proveniencia(fontes, transformacoes)
     source_ids = {item.source_id for item in fontes}
     required_sources = {metadados_a.source_id, metadados_b.source_id}
     if not required_sources.issubset(source_ids):
