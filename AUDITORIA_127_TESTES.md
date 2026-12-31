@@ -18,7 +18,7 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 | Filtro CID-10 | IMPLEMENTADO E TESTADO | Implementação e testes existentes. |
 | Resumo hospitalar | IMPLEMENTADO E TESTADO | Implementação e testes existentes; limitações operacionais documentadas. |
 | Contratos territoriais e hierarquia | IMPLEMENTADOS E TESTADOS | Contratos e validação estrutural; não certificam fonte externa. |
-| Correspondência territorial | IMPLEMENTADA PARCIALMENTE | Registro e validação estrutural implementados; redistribuição e interpolação numérica não implementadas. |
+| Correspondência territorial | IMPLEMENTADA PARCIALMENTE | Registro, validação estrutural e operações numéricas conservadoras implementados; adequação metodológica dos pesos continua dependente de protocolo por indicador. |
 | Registro e serialização JSON | IMPLEMENTADOS E TESTADOS | Esquema versão 1, roundtrip, rejeição de estrutura inválida, chaves duplicadas e constantes não permitidas. |
 | Proveniência | IMPLEMENTADA E TESTADA PARCIALMENTE | Fontes e transformações registradas; hash tem formato validado, mas não é calculado/verificado contra o arquivo. |
 | Metadados epidemiológicos | IMPLEMENTADOS E TESTADOS | Campos textuais, códigos de país, normalização e identificação de ausências; não certifica validade científica das definições. |
@@ -28,7 +28,7 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 | CSV territorial empacotado | INTEGRIDADE ESTRUTURAL TESTADA | CSV incluído no wheel e validado estruturalmente; proveniência oficial e vigência não certificadas. |
 | Instalação e compatibilidade | PASSOU NA CI | Ubuntu e Windows, Python 3.10 e 3.14; instalação, wheel, smoke test e pytest. |
 | Reconciliação com dados oficiais atuais | NÃO COMPROVADA NESTA CI | Requer protocolo de consulta, período, extração e comparação com fonte oficial. |
-| Métodos de redistribuição/interpolação | DEPENDEM DE FUNDAMENTAÇÃO | Pesos e regras variam conforme variável, denominador, direção e objetivo; não há regra universal segura. |
+| Operações numéricas de correspondência | IMPLEMENTADAS COM LIMITES | Agregação aditiva e redistribuição ponderada com conservação de totais e validação de pesos implementadas; seleção/estimação de pesos e aplicação a taxas continuam dependentes de fundamentação científica. |
 
 ## Evidência de execução
 
@@ -50,7 +50,7 @@ Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/ac
 Foi feita varredura dos 18 arquivos Python da pasta `tests/`. Foram encontradas 180 funções de teste declaradas e nenhum nome de função duplicado entre arquivos ou dentro do mesmo arquivo. A contagem de 255 aprovações do pytest é maior porque testes parametrizados executam múltiplos casos.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
-## O que impede a aprovação integral
+## Implementação numérica nesta revisão\n\nForam adicionadas `agregar_valores`, `redistribuir_valores` e `aplicar_correspondencia` ao módulo existente `territorio_sus.territorial.correspondencia`, com exportação pela API pública. A agregação soma quantidades aditivas; a redistribuição exige pesos explícitos por origem somando 1 e preserva os totais. Foram adicionados testes para agregação, redistribuição, acumulação em destinos, pesos inválidos, valores ausentes e equivalência. Essas funções não estimam pesos nem autorizam o uso direto em taxas, proporções ou médias.\n\nAdaptadores internacionais concretos permanecem não implementados: ainda não há fonte, esquema, licença e identificadores territoriais reproduzíveis confirmados.\n\n## O que impede a aprovação integral
 
 1. **Texto-fonte dos 127 requisitos:** sem a lista original, não é possível fazer rastreabilidade individual honesta.
 2. **Proveniência territorial:** falta documentação verificável da fonte oficial, ato, vigência e versão do CSV distribuído.
