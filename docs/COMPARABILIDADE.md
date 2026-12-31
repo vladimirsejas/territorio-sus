@@ -6,7 +6,9 @@
 - Metadados epidemiológicos estruturados: **IMPLEMENTADO**; campos textuais e códigos de país são validados.
 - Motor determinístico conservador: **IMPLEMENTADO**.
 - Registro serializável de resultados: **IMPLEMENTADO**.
-- Cadeia ordenada de proveniência: **IMPLEMENTADO**.\n- Parâmetros de transformação e resultados com estruturas JSON profundamente imutáveis: **IMPLEMENTADO**.\n- Validação de hash SHA-256 opcional para saídas de transformação: **IMPLEMENTADO**.
+- Cadeia ordenada de proveniência: **IMPLEMENTADO**.
+- Parâmetros de transformação e resultados com estruturas JSON profundamente imutáveis: **IMPLEMENTADO**.
+- Validação de hash SHA-256 opcional para saídas de transformação: **IMPLEMENTADO**.
 - Adaptador hospitalar internacional: **NÃO IMPLEMENTADO**.
 - Suporte integral à América Latina: **NÃO IMPLEMENTADO**.
 
