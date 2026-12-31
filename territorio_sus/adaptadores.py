@@ -20,26 +20,25 @@ def adaptar_fluxos_sih(tabela, ano, territorial_version="regioes_saude.csv"):
     if isinstance(ano, bool) or not isinstance(ano, int) or not 1 <= ano <= 9999:
         raise ValueError("ano deve ser um inteiro válido.")
 
-    quantidade = tabela["internacoes"] if "internacoes" in tabela else pd.Series(
-        1, index=tabela.index
-    )
+    quantidade = tabela["internacoes"] if "internacoes" in tabela else None
     resultado = []
-    for indice, linha in tabela.iterrows():
+    for posicao, (_, linha) in enumerate(tabela.iterrows()):
         residencia = str(linha["MUNIC_RES"]).strip()
         atendimento = str(linha["MUNIC_MOV"]).strip()
         if not residencia or residencia.lower() in {"nan", "none", "<na>"}:
-            raise ValueError(f"MUNIC_RES vazio na linha {indice}.")
+            raise ValueError(f"MUNIC_RES vazio na posição {posicao}.")
         if not atendimento or atendimento.lower() in {"nan", "none", "<na>"}:
-            raise ValueError(f"MUNIC_MOV vazio na linha {indice}.")
-        valor = quantidade.loc[indice]
+            raise ValueError(f"MUNIC_MOV vazio na posição {posicao}.")
+
+        valor = 1 if quantidade is None else quantidade.iloc[posicao]
         if pd.isna(valor) or isinstance(valor, bool):
-            raise ValueError(f"Contagem inválida na linha {indice}.")
+            raise ValueError(f"Contagem inválida na posição {posicao}.")
         try:
             numero = int(valor)
         except (TypeError, ValueError, OverflowError):
-            raise ValueError(f"Contagem inválida na linha {indice}.") from None
+            raise ValueError(f"Contagem inválida na posição {posicao}.") from None
         if numero != valor or numero < 0:
-            raise ValueError(f"Contagem inválida na linha {indice}.")
+            raise ValueError(f"Contagem inválida na posição {posicao}.")
         resultado.append(
             Fluxo(
                 country_code="BR",
