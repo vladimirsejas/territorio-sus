@@ -132,3 +132,31 @@ def test_missing_essential_metadata_cannot_be_authorized_as_restriction():
             result, permitir_restricoes=True,
             justificativa="Não há justificativa que substitua metadados essenciais.",
         )
+
+
+@pytest.mark.parametrize("field,value", [
+    ("concept", 123),
+    ("method", 123),
+    ("inclusion_criteria", False),
+    ("territorial_version", ""),
+])
+def test_metadata_rejects_non_text_or_blank_values(field, value):
+    with pytest.raises(ValueError, match=field):
+        metadata(**{field: value})
+
+
+@pytest.mark.parametrize("country", ["b", "BRA", "br1", "áB", ""])
+def test_metadata_rejects_invalid_country_code(country):
+    with pytest.raises(ValueError, match="country_code"):
+        metadata(country_code=country)
+
+
+def test_metadata_normalizes_country_code_and_trims_text():
+    item = metadata(country_code=" br ", concept=" hospital discharge count ")
+    assert item.country_code == "BR"
+    assert item.concept == "hospital discharge count"
+
+
+def test_metadata_none_optional_fields_are_reported_as_missing_only_when_essential():
+    item = metadata(method=None, inclusion_criteria=None)
+    assert item.ausentes() == ()
