@@ -76,9 +76,9 @@ class VinculoTerritorial:
                 isinstance(self.weight, bool)
                 or not isinstance(self.weight, (int, float))
                 or not math.isfinite(self.weight)
-                or not 0 <= self.weight <= 1
+                or self.weight < 0
             ):
-                raise ValueError("weight deve ser um número finito entre 0 e 1 ou None.")
+                raise ValueError("weight deve ser um número finito maior ou igual a zero ou None.")
 
 
 @dataclass(frozen=True)
