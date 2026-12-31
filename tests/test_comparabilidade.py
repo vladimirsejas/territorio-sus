@@ -6,6 +6,7 @@ from territorio_sus.metadados import MetadadosIndicador
 
 def metadata(**changes):
     values = dict(
+        country_code="BR",
         concept="hospital discharge count",
         numerator_definition="number of completed hospital discharges",
         denominator_definition="not applicable",
@@ -55,7 +56,7 @@ def test_different_periods_are_not_comparable():
 def test_aih_unit_is_not_equal_to_chilean_discharge_unit():
     result = avaliar_comparabilidade(
         metadata(event_unit="AIH"),
-        metadata(event_unit="egreso hospitalario", source_id="DEIS-CL"),
+        metadata(event_unit="egreso hospitalario", source_id="DEIS-CL", country_code="CL"),
     )
     assert result.status is StatusComparabilidade.NAO_COMPARAVEL
 
@@ -70,3 +71,8 @@ def test_territorial_version_difference_is_restricted():
 def test_rejects_wrong_input_type():
     with pytest.raises(TypeError):
         avaliar_comparabilidade({}, metadata())
+
+
+def test_method_difference_is_reported_as_restriction():
+    result = avaliar_comparabilidade(metadata(), metadata(method="different documented method"))
+    assert result.status is StatusComparabilidade.COM_RESTRICOES
