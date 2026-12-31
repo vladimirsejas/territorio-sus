@@ -78,8 +78,9 @@ A primeira fundação de contratos comuns também está disponível para uso em
 Python: `Territorio`, `Fluxo`, `Indicador` e
 `AvaliacaoComparabilidade`. Esses contratos preservam identificadores
 territoriais como texto e registram país, período, unidade do evento e
-proveniência. Eles não significam que já existam fontes internacionais
-integradas.
+proveniência. O adaptador Chile/DEIS já lê registros de egresos hospitalarios
+por comuna de residência; isso não significa cobertura integral da América
+Latina nem validação automática de todos os arquivos anuais.
 
 A função `adaptar_fluxos_sih` converte tabelas agregadas do SIH/SUS para o
 contrato comum de fluxo. A unidade registrada é AIH; portanto, não se deve
@@ -256,10 +257,10 @@ py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
   contar essas pessoas, use `BR`.
 - O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
   estar nos arquivos do ano seguinte.
-- A tabela territorial empacotada contém 5.570 municípios oficiais, 27 UFs e 439 regiões
-  regionais. A origem exata e a vigência do arquivo ainda estão em processo de
-  certificação; não presuma que ele represente qualquer ano sem conferir a fonte.
-  Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
+- A tabela territorial empacotada contém 5.570 municípios oficiais, 27 UFs e 439 regiões.
+  Ela foi reconstruída a partir do recurso oficial do Ministério da Saúde e
+  reconciliada por hash. Representa a composição da extração identificada no
+  manifesto, não uma série histórica. Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
 
 ## Os números conferem?
 
