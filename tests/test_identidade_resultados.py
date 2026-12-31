@@ -42,3 +42,17 @@ def test_hierarchy_rejects_missing_parent():
                        code_system="DEIS")
     with pytest.raises(ValueError, match="não encontrado"):
         validar_hierarquia((child,))
+
+
+def test_hierarchy_rejects_multi_node_cycle():
+    a = Territorio("CL", "A", "A", "region", parent_territory_id="B",
+                   territorial_version="2024", code_system="DEIS")
+    b = Territorio("CL", "B", "B", "region", parent_territory_id="A",
+                   territorial_version="2024", code_system="DEIS")
+    with pytest.raises(ValueError, match="ciclo"):
+        validar_hierarquia((a, b))
+
+
+def test_hierarchy_rejects_non_territory_items():
+    with pytest.raises(TypeError):
+        validar_hierarquia(("not a territory",))
