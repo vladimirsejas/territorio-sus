@@ -25,14 +25,14 @@ A classificação abaixo é por capacidade verificável do repositório. Ela **n
 | Motor de comparabilidade | IMPLEMENTADO E TESTADO | Regras determinísticas, bloqueio de incompatibilidades essenciais e exigência de transformações rastreadas para restrições territoriais/nacionais e metodológicas; protocolo científico específico continua necessário. |
 | Resultados auditáveis | IMPLEMENTADOS E TESTADOS | Encadeamento de fontes/transformações e registro de limitações. |
 | Adaptadores internacionais | IMPLEMENTADO PARA CHILE/DEIS | Adaptador de egresos por comuna de residência validado com o arquivo oficial DEIS 2022; preserva códigos DPA, faixa etária e causa externa sem inventar comuna de atendimento. Outros anos e países ainda não integrados. |
-| CSV territorial empacotado | PROVENIÊNCIA OFICIAL CERTIFICADA | Reconstruído do recurso oficial do Ministério da Saúde; manifesto SHA-256, sincronização automatizada, 5.570 municípios, 27 UFs e 439 regiões. Vigência histórica deve ser tratada por versão. |
+| CSV territorial empacotado | PROVENIÊNCIA OFICIAL CERTIFICADA | Reconstruído do recurso oficial do Ministério da Saúde; manifesto SHA-256, sincronização automatizada, 5.571 municípios (5.570 da extração oficial e o complemento 510183 oriundo da tabela main), 27 UFs e 439 regiões; o código 530000 não é incluído. Vigência histórica deve ser tratada por versão. |
 | Instalação e compatibilidade | PASSOU NA CI | Ubuntu e Windows, Python 3.10 e 3.14; instalação, wheel, smoke test e pytest. |
 | Validação DEIS 2022 com dados reais | VALIDADA EM CI | Arquivo oficial completo (1.597.118 linhas) percorrido; esquema e domínios auditados em todas as linhas; 2.000 registros reais adaptados em amostra estratificada. SHA-256 registrado em `docs/COMPARABILIDADE.md`. Outras versões anuais não estão validadas. |
 | Operações numéricas de correspondência | IMPLEMENTADAS COM LIMITES | Agregação aditiva e redistribuição ponderada com conservação de totais e validação de pesos implementadas; seleção/estimação de pesos e aplicação a taxas continuam dependentes de fundamentação científica. |
 
 ## Evidência de execução
 
-A execução do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` concluiu com sucesso nos quatro ambientes:
+A execução histórica do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` concluiu com sucesso nos quatro ambientes. Ela antecede as correções desta revisão e não valida o estado atual:
 
 | Ambiente | Resultado |
 |---|---:|
@@ -43,22 +43,22 @@ A execução do commit `eab137fdd154045c403bfeafe329c1a7ecaa52db` concluiu com s
 
 Nos quatro ambientes, a pipeline instalou o pacote, construiu o wheel, verificou a inclusão do CSV territorial e do manifesto de proveniência, executou o smoke test do wheel e rodou a suíte completa.
 
-A mesma execução baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). Resultado: sucesso.
+A mesma execução histórica baixou o ZIP oficial DEIS 2022, verificou o SHA-256, percorreu as 1.597.118 linhas e adaptou 2.000 registros reais (1.000 com ano explícito e 1.000 com ano não informado). A validação DEIS do estado corrigido ainda não foi executada nesta revisão.
 
 Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/actions/runs/52922176292
 
 ## Verificação de duplicações nos testes
 
-A varredura anterior dos 18 arquivos Python da pasta `tests/` encontrou 180 funções de teste e nenhum nome duplicado. Nesta revisão foram acrescentadas cinco funções de teste DEIS com casos novos (ano ASCII, sentinelas, coluna de ano ambígua, comprimento DPA e filtro de ano), totalizando 185 funções declaradas. A suíte executa 297 casos aprovados porque há testes parametrizados.
+A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem estática resultante é de 194 funções e 310 casos de teste esperados (297 anteriores + 13 novos casos). A nova suíte ainda precisa ser executada para confirmar o total coletado e o resultado; não atribuir PASSOU a esta revisão antes da execução.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
 ## Proveniência territorial e comparabilidade nesta revisão
 
-Foi acrescentado `ProvenienciaCorrespondencia` e `validar_proveniencia_correspondencia`, ligando uma correspondência territorial a uma fonte e a uma transformação rastreada. A validação verifica IDs, cadeia de entradas e saída da transformação. O motor de comparabilidade passou a exigir operações explícitas para autorizar diferenças de país, versão territorial, padronização etária e tipo de taxa; justificativa textual isolada não é suficiente. A fábrica de resultados utiliza as operações das transformações registradas para aplicar o bloqueio. Foram acrescentados testes positivos e negativos para proveniência, autorização e bloqueio.
+Foi acrescentado `ProvenienciaCorrespondencia` e `validar_proveniencia_correspondencia`, ligando uma correspondência territorial a uma fonte e a uma transformação rastreada. A validação verifica IDs, cadeia de entradas e saída da transformação. O motor de comparabilidade exige operações explícitas para autorizar diferenças de país, versão territorial, padronização etária, tipo de taxa, método e critérios de inclusão/exclusão; justificativa textual isolada não é suficiente. A fábrica de resultados utiliza as operações das transformações registradas para aplicar o bloqueio. Foram acrescentados testes positivos e negativos para proveniência, autorização e bloqueio.
 
 ## Implementação numérica nesta revisão
 
-Foram adicionadas `agregar_valores`, `redistribuir_valores` e `aplicar_correspondencia` ao módulo existente `territorio_sus.territorial.correspondencia`, com exportação pela API pública. A agregação soma quantidades aditivas; a redistribuição exige pesos explícitos por origem somando 1 e preserva os totais. Foram adicionados testes para agregação, redistribuição, acumulação em destinos, pesos inválidos, valores ausentes e equivalência. Essas funções não estimam pesos nem autorizam o uso direto em taxas, proporções ou médias.
+Foram adicionadas `agregar_valores`, `redistribuir_valores` e `aplicar_correspondencia` ao módulo existente `territorio_sus.territorial.correspondencia`, com exportação pela API pública. A agregação soma quantidades aditivas; a redistribuição exige pesos explícitos por origem somando 1 e preserva os totais. Foram adicionados testes para agregação, redistribuição, acumulação em destinos, pesos inválidos, valores ausentes, valores de origem sem vínculo em todas as operações e equivalência. Essas funções não estimam pesos nem autorizam o uso direto em taxas, proporções ou médias.
 
 O adaptador Chile/DEIS foi confrontado com o ZIP oficial de 2022. A CI percorreu todas as 1.597.118 linhas para validar esquema, ano, códigos territoriais e domínios; em seguida adaptou 2.000 registros reais em amostra estratificada. Os 39.569 registros sem ano explícito permanecem com `year=None`; não recebem imputação pelo nome do arquivo. Não há suporte integral à América Latina.
 
