@@ -1,6 +1,6 @@
 name: testes
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - run: python -m pytest -q
 
   auditoria-fonte-territorial:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/territorial-correspondence-foundation'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/territorial-correspondence-foundation' && contains(github.event.head_commit.message, '[deis-audit]'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
