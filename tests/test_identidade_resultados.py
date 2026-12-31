@@ -21,3 +21,24 @@ def test_comparison_result_serializes_traceability():
         ("transform-a",), "0.4.0", {}, ("event units differ",),
     )
     assert '"comparison_id": "cmp-1"' in result.to_json()
+
+
+import pytest
+from territorio_sus import validar_hierarquia
+
+
+def test_hierarchy_requires_parent_in_same_country_and_version():
+    parent = Territorio("CL", "CL-13", "Región Metropolitana", "region",
+                        territorial_version="2024", code_system="DEIS")
+    child = Territorio("CL", "13101", "Santiago", "comuna",
+                       parent_territory_id="CL-13", territorial_version="2024",
+                       code_system="DEIS")
+    assert len(validar_hierarquia((parent, child))) == 2
+
+
+def test_hierarchy_rejects_missing_parent():
+    child = Territorio("CL", "13101", "Santiago", "comuna",
+                       parent_territory_id="CL-13", territorial_version="2024",
+                       code_system="DEIS")
+    with pytest.raises(ValueError, match="não encontrado"):
+        validar_hierarquia((child,))
