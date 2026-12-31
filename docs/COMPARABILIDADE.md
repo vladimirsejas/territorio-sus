@@ -2,8 +2,8 @@
 
 ## Estado
 
-- Contratos de fonte e transformação: **IMPLEMENTADO**.
-- Metadados epidemiológicos estruturados: **IMPLEMENTADO**.
+- Contratos de fonte e transformação: **IMPLEMENTADO**; campos obrigatórios e parâmetros JSON são validados.
+- Metadados epidemiológicos estruturados: **IMPLEMENTADO**; campos textuais e códigos de país são validados.
 - Motor determinístico conservador: **IMPLEMENTADO**.
 - Registro serializável de resultados: **IMPLEMENTADO**.
 - Cadeia ordenada de proveniência: **IMPLEMENTADO**.\n- Parâmetros de transformação e resultados com estruturas JSON profundamente imutáveis: **IMPLEMENTADO**.\n- Validação de hash SHA-256 opcional para saídas de transformação: **IMPLEMENTADO**.
