@@ -120,7 +120,9 @@ def exigir_comparabilidade(
         " Para aceitar restrições, informe permitir_restricoes=True e uma justificativa."
         if avaliacao.status is StatusComparabilidade.COM_RESTRICOES else ""
     )
+    motivos = ", ".join(avaliacao.reason_codes) or "SEM_CODIGO_DE_MOTIVO"
     raise ComparacaoBloqueada(
         "Comparação bloqueada: status " + avaliacao.status.value
+        + "; motivos: " + motivos
         + ". Resolva as diferenças e reavalie os metadados." + detalhe
     )
