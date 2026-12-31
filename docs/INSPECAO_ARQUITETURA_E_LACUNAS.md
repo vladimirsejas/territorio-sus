@@ -54,27 +54,29 @@ A CI do commit anterior `197341094c48a4cc44d60c19fdc8adf4033d3503` concluiu com 
 
 A lista canônica original com a redação dos 127 requisitos não está disponível no material recuperado desta sessão. O arquivo anterior continha descrições reconstruídas, que não podem ser apresentadas como transcrição fiel dos requisitos originais. Por isso, esta inspeção classifica as capacidades e lacunas verificáveis do repositório, mas não atribui aprovação individual aos 127 itens sem a lista-fonte.
 
-## Evidência de CI
+## Evidência de CI — atualização de 31/12/2026
 
-- Commit `197341094c48a4cc44d60c19fdc8adf4033d3503`: 220 testes aprovados em Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14.
-- A CI também instalou o projeto, construiu o wheel, verificou a inclusão do CSV e executou o smoke test do wheel.
-- A alteração posterior de cobertura para NaN e infinito negativo está em validação separada; não deve ser declarada aprovada antes da conclusão da CI correspondente.
+A CI do commit mais recente desta revisão, `20fcd05a40e61596ad12f4e70972af73c86e8805`, concluiu com sucesso nos quatro ambientes: Ubuntu/Python 3.10, Ubuntu/Python 3.14, Windows/Python 3.10 e Windows/Python 3.14. Em todos os quatro jobs passaram a instalação do projeto, construção do wheel, verificação da inclusão de `dados/regioes_saude.csv`, smoke test do wheel e execução de `python -m pytest -q`.
 
+As execuções dos commits `0f2d221`, `3c844ae`, `1a69d9`, `5efd1e`, `a242a02` e `055f2b3` também foram consultadas e concluíram com sucesso nos quatro ambientes. A evidência refere-se à CI do GitHub Actions; não representa execução local nesta auditoria.
 
-## Segunda revisão dos testes existentes
+## Quarta revisão: qualidade adicional dos contratos e dos testes
 
-A revisão dos próprios testes encontrou duas lacunas de qualidade na suíte:
+Foram acrescentadas validações aos metadados epidemiológicos: campos textuais agora rejeitam tipos diferentes de texto e strings vazias; códigos de país são normalizados para maiúsculas e devem conter duas letras ASCII. Campos opcionais podem continuar como `None`, enquanto a função `ausentes()` mantém a identificação de metadados essenciais ausentes.
 
-- O segundo teste de `tests/test_dados_territoriais.py` comparava o tamanho de um conjunto com o tamanho do mesmo conjunto reconstruído. A asserção era tautológica e não detectava defeito. Foi substituída por verificações de coerência entre rótulo de região e UF, unicidade de associação região/UF e contagens do snapshot distribuído (27 UFs e 439 rótulos regionais). Essas contagens descrevem o arquivo empacotado, não certificam sua origem oficial.
-- A hierarquia territorial e a cadeia de proveniência tinham regras implementadas sem cobertura específica para identidade duplicada, auto-parentesco, sistema de códigos incompatível, ID de transformação duplicado, colisão de saída com fonte e referência futura fora de ordem. Foram acrescentados testes para esses casos em `tests/test_identidade_resultados.py`.
+Foram acrescentados testes para entradas não textuais, campos vazios, códigos de país inválidos, normalização de espaços e códigos em minúsculas, além de campos opcionais ausentes.
 
-Os novos testes foram enviados em commits separados para permitir rastreio. As execuções da CI correspondentes ainda estavam enfileiradas na última consulta; portanto, a implementação dos testes está confirmada, mas seu resultado permanece **PENDENTE DE CI**. Nenhuma aprovação foi presumida.
+No DATASUS, foram acrescentados testes para garantir que `baixar_brasil` rejeita anos inválidos antes de ler um arquivo parcial ou iniciar o processamento dos estados. Também foi testada a semântica histórica de `meses=None` e lista vazia: ambas representam os doze meses.
 
+**Atenção:** esses testes e a validação de metadados só poderão ser declarados aprovados depois da CI dos commits correspondentes a esta quarta revisão.
 
-## Terceira revisão: validação de parâmetros DATASUS
+## Pendências de encerramento
 
-A inspeção de `tests/test_datasus.py` revelou que os caminhos normais de download eram testados, mas não havia cobertura para ano fracionário/textual/booleano nem para meses fracionários, booleanos ou fora do intervalo. A implementação anterior podia chegar a uma falha tardia de formatação ou só descobrir o problema depois de iniciar o processamento.
+1. **Proveniência do CSV:** o histórico do repositório e o README registram que a lista foi montada a partir da base territorial do DataSUS, mas não identificam o arquivo de origem, URL de obtenção, ato normativo, data de extração ou versão. Não há evidência suficiente para completar esses dados sem localizar a fonte original. A integridade estrutural do CSV não deve ser confundida com certificação oficial.
+2. **Requisitos originais:** a redação literal dos 127 requisitos não foi recuperada. A auditoria funcional não pode ser apresentada como aprovação item a item dessa lista.
+3. **Métodos de redistribuição e interpolação:** permanecem fora do escopo implementado até que sejam definidos por variável, com unidade, denominador, pesos, direção e critérios de validação.
+4. **Protocolos de comparabilidade:** o motor genérico está implementado, mas cada indicador exige protocolo substantivo próprio.
+5. **Validação com dados reais:** a CI testa comportamento de software. A reconciliação atual com extrações oficiais reais exige consulta reproduzível, período, parâmetros e data de obtenção.
+6. **Adaptadores internacionais:** não implementar adaptadores sem arquivo público concreto, esquema, identificadores territoriais, licença e condições de uso verificáveis.
 
-Foi adicionada a função interna `_validar_ano_meses` em `datasus.py`, reutilizada por `baixar_internacoes` e `baixar_brasil`. Ela rejeita entradas inválidas antes de qualquer operação de rede e preserva o comportamento histórico de lista de meses vazia como seleção de todos os meses.
-
-Foram acrescentados testes de regressão para anos inválidos, meses inválidos e validação antecipada no fluxo nacional. Esses testes estão em CI e não devem ser marcados como aprovados até a conclusão dos quatro ambientes.
+A fundação técnica pode ser considerada candidata a congelamento após a CI desta quarta revisão. Isso não equivale a certificar a proveniência do CSV, recuperar os 127 requisitos ou aprovar metodologias epidemiológicas ainda não definidas.
