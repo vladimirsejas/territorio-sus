@@ -43,10 +43,30 @@ def inspecionar_csv(nome: str, conteudo: bytes) -> None:
     header = next(reader, None)
     if not header:
         raise ValueError(f"Arquivo vazio: {nome}")
-    rows = sum(1 for _ in reader)
+    rows = 0
+    fields = (
+        "PERTENENCIA_ESTABLECIMIENTO_SALUD", "SEXO", "GRUPO_EDAD", "ETNIA",
+        "GLOSA_PAIS_ORIGEN", "COMUNA_RESIDENCIA", "REGION_RESIDENCIA",
+        "PREVISION", "ANO_EGRESO", "DIAS_ESTADA", "CONDICION_EGRESO",
+    )
+    positions = {field: header.index(field) for field in fields if field in header}
+    domains = {field: set() for field in positions}
+    missing = {field: 0 for field in positions}
+    for row in reader:
+        rows += 1
+        for field, index in positions.items():
+            value = row[index].strip() if index < len(row) else ""
+            if not value:
+                missing[field] += 1
+            elif len(domains[field]) < 100:
+                domains[field].add(value)
     print(f"CSV: {nome}")
     print(f"  encoding={encoding!r} delimiter={delimiter!r} rows={rows}")
     print("  columns=" + repr(header))
+    for field in fields:
+        if field in domains:
+            values = sorted(domains[field])
+            print(f"  domain {field}: n={len(values)} missing={missing[field]} values={values!r}")
 
 
 def main() -> None:
@@ -66,7 +86,7 @@ def main() -> None:
             print(f"DICIONARIO: {item.filename}; sheets={workbook.sheetnames!r}")
             for sheet in workbook.worksheets:
                 print(f"  SHEET {sheet.title!r}; dimensions={sheet.max_row}x{sheet.max_column}")
-                for row in sheet.iter_rows(min_row=1, max_row=min(sheet.max_row, 8), values_only=True):
+                for row in sheet.iter_rows(min_row=1, max_row=sheet.max_row, values_only=True):
                     values = tuple(value for value in row if value is not None)
                     if values:
                         print("   ", repr(values))
