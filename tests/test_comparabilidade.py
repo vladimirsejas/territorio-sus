@@ -52,7 +52,7 @@ def test_different_periods_are_not_comparable():
     assert result.status is StatusComparabilidade.NAO_COMPARAVEL
 
 
-def test_ai h_unit_is_not_equal_to_chilean_discharge_unit():
+def test_aih_unit_is_not_equal_to_chilean_discharge_unit():
     result = avaliar_comparabilidade(
         metadata(event_unit="AIH"),
         metadata(event_unit="egreso hospitalario", source_id="DEIS-CL"),
