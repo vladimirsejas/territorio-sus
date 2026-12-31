@@ -331,7 +331,6 @@ def test_comparison_factory_requires_territorial_harmonization_transformation():
     metadata_type = __import__("territorio_sus").MetadadosIndicador
     a = metadata_type(**_comparison_metadata())
     b = metadata_type(**_comparison_metadata())
-    b = metadata_type(**_comparison_metadata())
     b = __import__("dataclasses").replace(b, territorial_version="2023")
     source = FonteDados("source-br", "BR", "Ministry", "Dataset")
     with pytest.raises(ComparacaoBloqueada, match="harmonizacao_territorial"):
