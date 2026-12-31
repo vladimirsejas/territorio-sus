@@ -255,9 +255,10 @@ py -m territorio_sus baixar SP 2025 --regioes minhas_regioes.csv
   contar essas pessoas, use `BR`.
 - O ano é o de **processamento** no DataSUS. Internações do fim do ano podem
   estar nos arquivos do ano seguinte.
-- A lista de regiões (5.572 municípios, 439 regiões) foi montada a partir da
-  base territorial do DataSUS. As regiões mudam com o tempo; confira se ela
-  vale para o ano analisado.
+- A tabela territorial empacotada contém 5.572 códigos, 27 UFs e 439 rótulos
+  regionais. A origem exata e a vigência do arquivo ainda estão em processo de
+  certificação; não presuma que ele represente qualquer ano sem conferir a fonte.
+  Consulte [a auditoria de proveniência](docs/PROVENIENCIA_REGIOES_SAUDE.md).
 
 ## Os números conferem?
 
