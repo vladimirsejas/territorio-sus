@@ -143,3 +143,75 @@ def test_correspondence_preserves_country_and_version_context():
     )
     assert item.source_country_code == "CL"
     assert item.target_territorial_version == "2024"
+
+
+
+def test_validates_correspondence_against_territory_registries():
+    from territorio_sus import Territorio, validar_correspondencia
+
+    item = correspondence()
+    source = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2010", code_system="IBGE",
+    )
+    target = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2022", code_system="IBGE",
+    )
+
+    assert validar_correspondencia(item, (source,), (target,)) is item
+
+
+def test_registry_validation_rejects_missing_source_or_target_code():
+    from territorio_sus import Territorio, validar_correspondencia
+
+    item = correspondence()
+    source = Territorio(
+        "BR", "3500204", "Município B", "municipio",
+        territorial_version="2010", code_system="IBGE",
+    )
+    target = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2022", code_system="IBGE",
+    )
+
+    with pytest.raises(ValueError, match="origem: 3500105"):
+        validar_correspondencia(item, (source,), (target,))
+
+
+def test_registry_validation_rejects_wrong_territorial_version():
+    from territorio_sus import Territorio, validar_correspondencia
+
+    item = correspondence()
+    source = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2011", code_system="IBGE",
+    )
+    target = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2022", code_system="IBGE",
+    )
+
+    with pytest.raises(ValueError, match="Versão territorial incompatível"):
+        validar_correspondencia(item, (source,), (target,))
+
+
+def test_registry_validation_rejects_duplicate_territory_codes():
+    from territorio_sus import Territorio, validar_correspondencia
+
+    item = correspondence()
+    source_a = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2010", code_system="IBGE",
+    )
+    source_b = Territorio(
+        "BR", "3500105", "Município A duplicado", "municipio",
+        territorial_version="2010", code_system="IBGE",
+    )
+    target = Territorio(
+        "BR", "3500105", "Município A", "municipio",
+        territorial_version="2022", code_system="IBGE",
+    )
+
+    with pytest.raises(ValueError, match="Código territorial duplicado"):
+        validar_correspondencia(item, (source_a, source_b), (target,))
