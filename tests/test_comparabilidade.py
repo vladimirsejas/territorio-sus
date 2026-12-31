@@ -90,3 +90,10 @@ def test_comparison_guard_allows_only_fully_comparable_metadata():
 def test_comparison_guard_blocks_restrictions_and_incompatibilities(other):
     with pytest.raises(ComparacaoBloqueada):
         exigir_comparabilidade(avaliar_comparabilidade(metadata(), other))
+
+
+def test_different_countries_are_not_comparable():
+    result = avaliar_comparabilidade(metadata(country_code="BR"),
+                                     metadata(country_code="CL", source_id="DEIS-CL"))
+    assert result.status is StatusComparabilidade.NAO_COMPARAVEL
+    assert "DIFERENCA_COUNTRY_CODE" in result.reason_codes
