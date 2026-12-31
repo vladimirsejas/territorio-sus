@@ -67,12 +67,20 @@ class Territorio:
     valid_from: str | None = None
     valid_to: str | None = None
     source: str | None = None
+    code_system: str | None = None
+    admin_level: str | None = None
+    official_name: str | None = None
+
+    @property
+    def identity_key(self):
+        """Identidade contextual; códigos iguais em países/sistemas distintos não colidem."""
+        return (self.country_code, self.code_system, self.territory_id, self.territorial_version)
 
     def __post_init__(self):
         object.__setattr__(self, "country_code", _pais(self.country_code))
         for nome in ("territory_id", "territory_name", "territory_type"):
             object.__setattr__(self, nome, _texto_obrigatorio(nome, getattr(self, nome)))
-        for nome in ("parent_territory_id", "territorial_version", "source"):
+        for nome in ("parent_territory_id", "territorial_version", "source", "code_system", "admin_level", "official_name"):
             valor = getattr(self, nome)
             if valor is not None:
                 object.__setattr__(self, nome, _texto_obrigatorio(nome, valor))
