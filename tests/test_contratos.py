@@ -89,3 +89,32 @@ def test_adaptador_converte_agregados_sih_para_contrato_comum():
 def test_adaptador_rejeita_colunas_ausentes():
     with pytest.raises(ValueError, match="MUNIC_MOV"):
         adaptar_fluxos_sih(pd.DataFrame({"MUNIC_RES": ["350010"]}), 2025)
+
+
+
+def test_indicador_trata_limitacao_string_como_um_item():
+    indicador = Indicador(
+        "indicador_teste", "BR", "350010", "2025", 1, "unidade",
+        "fonte", "1.0", limitations="cobertura parcial",
+    )
+    assert indicador.limitations == ("cobertura parcial",)
+
+
+@pytest.mark.parametrize("data", ["2025-1-01", "2025-01-1", "20250101", "2025-W01-1"])
+def test_territorio_rejeita_data_fora_do_formato_iso_exigido(data):
+    with pytest.raises(ValueError, match="AAAA-MM-DD"):
+        Territorio("BR", "1", "Território", "municipio", valid_from=data)
+
+
+def test_adaptador_funciona_com_indices_duplicados():
+    tabela = pd.DataFrame(
+        {
+            "MUNIC_RES": ["350010", "350020"],
+            "MUNIC_MOV": ["350030", "350040"],
+            "internacoes": [7, 4],
+        },
+        index=[5, 5],
+    )
+    fluxos = adaptar_fluxos_sih(tabela, 2025)
+    assert [fluxo.count for fluxo in fluxos] == [7, 4]
+    assert [fluxo.residence_territory_id for fluxo in fluxos] == ["350010", "350020"]
