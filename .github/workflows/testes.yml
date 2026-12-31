@@ -64,6 +64,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar leitor do dicionário oficial
-        run: python -m pip install openpyxl
+        run: python -m pip install . openpyxl
       - name: Inspecionar arquivo DEIS 2022 e dicionário publicado no catálogo oficial
         run: python scripts/inspecionar_deis_egresos.py
+      - name: Adaptar todos os registros do ZIP oficial DEIS 2022
+        run: python scripts/validar_deis_2022.py
