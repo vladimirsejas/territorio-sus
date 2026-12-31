@@ -32,7 +32,7 @@ _CAMPOS_IGUAIS = (
     "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
     "event_unit", "period", "age_group", "population_coverage",
     "geographic_coverage", "classification_system", "classification_version",
-    "territorial_version", "method", "age_standardization", "rate_type",
+    "territorial_version", "method", "inclusion_criteria", "exclusion_criteria", "age_standardization", "rate_type",
 )
 
 
