@@ -81,7 +81,7 @@
         "repository": "vladimirsejas/territorio-sus",
         "branch": "main",
         "path": "territorio_sus/dados/regioes_saude.csv",
-        "blob_sha": "4300340a0b0eeed8d8cb28f2b1af029f6e9301f73"
+        "blob_sha": "4300340a0b0eeed8dcb28f2b1af029f6e9301f73"
       },
       "justificativa": "Município presente na tabela territorial da branch main e ausente na extração oficial atual do Ministério da Saúde."
     }
