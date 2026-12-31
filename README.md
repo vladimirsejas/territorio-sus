@@ -79,8 +79,9 @@ Python: `Territorio`, `Fluxo`, `Indicador` e
 `AvaliacaoComparabilidade`. Esses contratos preservam identificadores
 territoriais como texto e registram país, período, unidade do evento e
 proveniência. O adaptador Chile/DEIS já lê registros de egresos hospitalarios
-por comuna de residência; isso não significa cobertura integral da América
-Latina nem validação automática de todos os arquivos anuais.
+por comuna de residência. O arquivo oficial de 2022 foi validado em CI: 1.597.118
+linhas percorridas e 2.000 registros reais adaptados em amostra estratificada.
+Isso não significa cobertura integral da América Latina nem validação dos demais anos.
 
 A função `adaptar_fluxos_sih` converte tabelas agregadas do SIH/SUS para o
 contrato comum de fluxo. A unidade registrada é AIH; portanto, não se deve
