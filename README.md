@@ -300,6 +300,17 @@ print(resultado.resumo)
 print(resultado.avisos)
 ```
 
+## Correspondência territorial (contrato inicial)
+
+O pacote também oferece contratos Python para registrar correspondências entre
+versões territoriais: equivalência um-para-um, agregação, desagregação e
+interpolação. As relações podem ser validadas contra registros `Territorio`
+de origem e destino. O contrato registra método, fonte e base dos pesos, mas
+não redistribui dados nem declara comparabilidade epidemiológica.
+
+Consulte [CORRESPONDENCIA_TERRITORIAL.md](docs/CORRESPONDENCIA_TERRITORIAL.md)
+para conhecer os limites e as regras desse recurso.
+
 ## Como ajudar
 
 Encontrou um erro ou tem uma ideia? Abra uma
