@@ -52,6 +52,10 @@ O percentual não mede acesso individual nem qualidade: é a distribuição dos 
 
 ## Requisitos pendentes para o México
 
+Arquivo setorial conferido em 31/12/2026 (`egresos_sectorial_2024.csv`, de repodatos.atdt.gob.mx, SHA-256 `14e026f0782ecfbd51b798abbbd1f7e8dad9be028ab0e90bb65e782895ffeb0e`, 5.877.494 registros): não há coluna de residência. A coluna `cedocve` coincide com o estado do hospital no catálogo CLUES em todos os 5.662.191 registros comparáveis; portanto este arquivo **não** permite calcular fluxos.
+
+A versão só da Secretaría de Salud, compilada pelo INSP (https://riisp.insp.mx/nada/index.php/catalog/18), documenta `ENTIDAD` e `MUNIC` como residência habitual e `CLUES` como hospital. Falta obter e conferir o arquivo.
+
 A implementação só deve começar depois de obter, do domínio oficial ou de um espelho verificável, o arquivo e o dicionário, e de confirmar codificação, separador, variáveis de residência e atendimento, códigos especiais e licença. O usuário escolhe os anos, sem janela fixa.
 
 ## Limitações de interpretação
