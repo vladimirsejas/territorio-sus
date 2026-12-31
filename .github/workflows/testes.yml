@@ -69,3 +69,16 @@ jobs:
         run: python scripts/inspecionar_deis_egresos.py
       - name: Adaptar amostra de 2.000 registros do ZIP oficial DEIS 2022
         run: python scripts/validar_deis_2022.py
+
+  validacao-fontes-latam:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar leitor dos dicionários oficiais
+        run: python -m pip install openpyxl
+      - name: Confirmar arquivos, esquemas, codificação, separadores e licença
+        run: python scripts/inspecionar_fontes_latam.py
