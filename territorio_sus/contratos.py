@@ -91,15 +91,15 @@ class Territorio:
 
 
 def validar_hierarquia(territorios):
-    """Valida referências parent dentro do mesmo país e versão, sem inferir geografia."""
+    """Valida referências parent e ciclos no registro territorial fornecido."""
     itens = tuple(territorios)
-    indice = {item.identity_key: item for item in itens}
-    if len(indice) != len(itens):
+    if any(not isinstance(item, Territorio) for item in itens):
+        raise TypeError("territorios deve conter apenas objetos Territorio.")
+    por_codigo = {item.identity_key: item for item in itens}
+    if len(por_codigo) != len(itens):
         raise ValueError("Há identidades territoriais duplicadas.")
-    por_codigo = {}
-    for item in itens:
-        chave = (item.country_code, item.code_system, item.territory_id, item.territorial_version)
-        por_codigo[chave] = item
+
+    por_parent = {}
     for item in itens:
         if item.parent_territory_id is None:
             continue
@@ -112,6 +112,25 @@ def validar_hierarquia(territorios):
             )
         if item.parent_territory_id == item.territory_id:
             raise ValueError("Um território não pode ser pai de si próprio.")
+        por_parent[item.identity_key] = parent_key
+
+    visitados = set()
+    em_visita = set()
+
+    def visitar(chave):
+        if chave in em_visita:
+            raise ValueError("A hierarquia territorial contém um ciclo.")
+        if chave in visitados:
+            return
+        em_visita.add(chave)
+        pai = por_parent.get(chave)
+        if pai is not None:
+            visitar(pai)
+        em_visita.remove(chave)
+        visitados.add(chave)
+
+    for chave in por_codigo:
+        visitar(chave)
     return itens
 
 
