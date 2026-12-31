@@ -62,7 +62,8 @@ class Transformacao:
     def __post_init__(self):
         for name in ("transformation_id", "operation", "output_id"):
             object.__setattr__(self, name, _required(name, getattr(self, name)))
-        object.__setattr__(self, "input_source_ids", tuple(_required("input_source_ids", x) for x in self.input_source_ids))
+        inputs = (self.input_source_ids,) if isinstance(self.input_source_ids, str) else self.input_source_ids
+        object.__setattr__(self, "input_source_ids", tuple(_required("input_source_ids", x) for x in inputs))
         if not self.input_source_ids:
             raise ValueError("input_source_ids não pode ser vazio.")
         if not isinstance(self.parameters, dict):
