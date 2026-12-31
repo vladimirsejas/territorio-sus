@@ -6,9 +6,9 @@ from openpyxl import load_workbook
 
 TEMP = Path(".latam-audit")
 TEMP.mkdir(exist_ok=True)
-ECUADOR_APIS = ("https://www.datosabiertos.gob.ec/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024", "https://data.amerigeoss.org/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024")
-MEXICO_DESCRIPTOR = "https://www.dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_Descriptores_Bases_de_Datos_EGRESOS_2023_2025.xlsx?v=2026.06.05"
-MEXICO_DATA = "https://www.dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_egresos_2024.zip?v=2025.05.22"
+ECUADOR_APIS = ("https://datosabiertos.gob.ec/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024", "https://www.datosabiertos.gob.ec/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024", "https://data.amerigeoss.org/api/3/action/package_show?id=registro-estadistico-de-egresos-hospitalarios-2024")
+MEXICO_DESCRIPTOR = "https://dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_Descriptores_Bases_de_Datos_EGRESOS_2023_2025.xlsx?v=2026.06.05"
+MEXICO_DATA = "https://dgis.salud.gob.mx/descargas/datosabiertos/egresos/ssa_egresos_2024.zip?v=2025.05.22"
 MEXICO_CLUES = "https://gobi.salud.gob.mx/gobi/catalogos/catalogosmaestros/ESTABLECIMIENTO_SALUD_202609.xlsx?V=2026.10.27"
 
 def baixar(url, path):
