@@ -1,0 +1,145 @@
+import pytest
+
+from territorio_sus import (
+    CorrespondenciaTerritorial,
+    ReferenciaTerritorial,
+    TipoRelacaoTerritorial,
+    VinculoTerritorial,
+)
+
+
+def correspondence(**changes):
+    values = dict(
+        correspondence_id="ibge-2010-2022",
+        source_country_code="BR",
+        target_country_code="BR",
+        source_code_system="IBGE",
+        target_code_system="IBGE",
+        source_territorial_version="2010",
+        target_territorial_version="2022",
+        relationship=TipoRelacaoTerritorial.EQUIVALENCIA,
+        method="official_code_crosswalk",
+        source="IBGE",
+        links=(VinculoTerritorial("3500105", "3500105"),),
+    )
+    values.update(changes)
+    return CorrespondenciaTerritorial(**values)
+
+
+def test_territorial_reference_identity_includes_country_system_code_and_version():
+    a = ReferenciaTerritorial("BR", "IBGE", "001", "2022")
+    b = ReferenciaTerritorial("CL", "DEIS", "001", "2022")
+    c = ReferenciaTerritorial("BR", "IBGE", "001", "2010")
+
+    assert len({a.identity_key, b.identity_key, c.identity_key}) == 3
+
+
+def test_territorial_reference_normalizes_country_code():
+    item = ReferenciaTerritorial("br", "IBGE", "001", "2022")
+    assert item.country_code == "BR"
+
+
+def test_exact_equivalence_requires_one_to_one_links():
+    item = correspondence(
+        links=(
+            VinculoTerritorial("A", "X"),
+            VinculoTerritorial("B", "Y"),
+        )
+    )
+    assert item.relationship is TipoRelacaoTerritorial.EQUIVALENCIA
+
+
+@pytest.mark.parametrize(
+    "links",
+    [
+        (VinculoTerritorial("A", "X"), VinculoTerritorial("A", "Y")),
+        (VinculoTerritorial("A", "X"), VinculoTerritorial("B", "X")),
+    ],
+)
+def test_exact_equivalence_rejects_one_to_many_and_many_to_one(links):
+    with pytest.raises(ValueError, match="um-para-um"):
+        correspondence(links=links)
+
+
+def test_aggregation_can_map_many_source_territories_to_one_target():
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.AGREGACAO,
+        links=(
+            VinculoTerritorial("A", "X"),
+            VinculoTerritorial("B", "X"),
+        ),
+    )
+    assert len(item.links) == 2
+
+
+def test_disaggregation_can_use_explicit_weights_and_weight_basis():
+    item = correspondence(
+        relationship=TipoRelacaoTerritorial.DESAGREGACAO,
+        links=(
+            VinculoTerritorial("A", "X", 0.4),
+            VinculoTerritorial("A", "Y", 0.6),
+        ),
+        method="population_weighted_crosswalk",
+        weight_basis="resident_population_2022",
+    )
+    assert sum(link.weight for link in item.links) == pytest.approx(1.0)
+
+
+def test_weighted_mapping_requires_weight_basis():
+    with pytest.raises(ValueError, match="weight_basis"):
+        correspondence(
+            relationship=TipoRelacaoTerritorial.INTERPOLACAO,
+            links=(VinculoTerritorial("A", "X", 0.5),),
+        )
+
+
+def test_weighted_mapping_requires_all_links_to_have_weights():
+    with pytest.raises(ValueError, match="Todos os vínculos"):
+        correspondence(
+            relationship=TipoRelacaoTerritorial.INTERPOLACAO,
+            links=(
+                VinculoTerritorial("A", "X", 0.5),
+                VinculoTerritorial("A", "Y"),
+            ),
+            weight_basis="area",
+        )
+
+
+@pytest.mark.parametrize("weight", [-0.1, 1.1, float("nan"), float("inf"), True])
+def test_invalid_weights_are_rejected(weight):
+    with pytest.raises(ValueError, match="weight"):
+        VinculoTerritorial("A", "X", weight)
+
+
+def test_duplicate_links_are_rejected():
+    with pytest.raises(ValueError, match="duplicado"):
+        correspondence(
+            relationship=TipoRelacaoTerritorial.AGREGACAO,
+            links=(
+                VinculoTerritorial("A", "X"),
+                VinculoTerritorial("A", "X"),
+            ),
+        )
+
+
+def test_correspondence_requires_nonempty_links():
+    with pytest.raises(ValueError, match="não pode ser vazio"):
+        correspondence(links=())
+
+
+def test_correspondence_rejects_unknown_relationship_type():
+    with pytest.raises(ValueError, match="TipoRelacaoTerritorial"):
+        correspondence(relationship="EQUIVALENCIA")
+
+
+def test_correspondence_preserves_country_and_version_context():
+    item = correspondence(
+        source_country_code="cl",
+        target_country_code="cl",
+        source_code_system="DEIS",
+        target_code_system="DEIS",
+        source_territorial_version="2017",
+        target_territorial_version="2024",
+    )
+    assert item.source_country_code == "CL"
+    assert item.target_territorial_version == "2024"
