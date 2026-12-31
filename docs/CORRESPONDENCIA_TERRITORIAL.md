@@ -65,3 +65,8 @@ As funções rejeitam valores ausentes, não numéricos, booleanos e não finito
 **Limite metodológico:** essas funções executam a aritmética de uma correspondência fornecida. Não estimam pesos, não escolhem denominadores, não validam se a base declarada é adequada ao indicador e não transformam automaticamente taxas em contagens. Para taxas, proporções, médias e indicadores padronizados, é necessário definir e implementar o método específico com numeradores, denominadores e protocolo científico próprios. Interpolação espacial também exige fundamentação e validação externas; o nome do tipo de relação não certifica o método.
 
 Não foi criado adaptador internacional concreto: a interface nacional existente pode ser reutilizada, mas um adaptador de país exige fonte oficial, esquema, licença, identificadores territoriais e regras de atualização verificáveis.
+
+
+## Proveniência vinculada à correspondência
+
+A classe `ProvenienciaCorrespondencia`, em `territorio_sus.proveniencia`, liga uma correspondência territorial a uma fonte (`FonteDados`) e a uma transformação (`Transformacao`). `validar_proveniencia_correspondencia` verifica que a fonte existe, que a transformação existe, consome diretamente a fonte declarada e produz a saída identificada pelo `correspondence_id`. A evidência documental é registrada explicitamente. Essa validação garante integridade da cadeia referencial, não autenticidade externa do documento: a fonte e a evidência ainda precisam ser verificadas pelo pesquisador.
