@@ -7,6 +7,7 @@
 - Resultados de comparação validam períodos e referências dos indicadores contra os metadados/avaliação; harmonização territorial exige consumir fonte de indicador comparado.
 - Diferenças em método e critérios de inclusão/exclusão exigem transformação metodológica registrada; sentinela textual `*` do DEIS é normalizada para `None`.
 - Workflow identifica corretamente a amostra de 2.000 registros DEIS e mantém a inspeção DEIS ativa em pushes na main.
+- Auditoria DEIS compara DIAG2 com o mesmo normalizador textual do adaptador, preservando a interpretação de `*` como valor ausente.
 
 - Contratos iniciais de correspondência territorial entre versões, com validação contra registros territoriais e testes de equivalência, agregação, desagregação e pesos declarados.
 - Registro imutável de correspondências com IDs únicos, consulta exata e serialização JSON determinística com versão de esquema explícita.
