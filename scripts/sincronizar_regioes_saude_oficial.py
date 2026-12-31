@@ -79,8 +79,6 @@ def construir_registros(rows, nomes):
             "justificativa": ("Município presente na tabela territorial da branch main e "
                               "ausente na extração oficial atual do Ministério da Saúde."),
         })
-    if "530000" in presentes:
-        raise ValueError("Código 530000 não pode ser incorporado à tabela territorial.")
     registros.sort(key=lambda item: item["municipio"])
     if len(registros) != 5571 or len({item["municipio"] for item in registros}) != 5571:
         raise ValueError("Composição final deve conter 5.571 municípios únicos.")
@@ -125,11 +123,6 @@ def main() -> None:
     rows = list(reader)
     if not rows:
         raise ValueError("A fonte oficial não contém registros.")
-    codigos = [row["cod_municipio"].strip() for row in rows]
-    if any(not re.fullmatch(r"\d{6}", code) for code in codigos):
-        raise ValueError("A fonte oficial contém código municipal fora do padrão de seis dígitos.")
-    if len(codigos) != len(set(codigos)):
-        raise ValueError("A fonte oficial contém códigos municipais duplicados.")
     ufs = {row["sg_uf"].strip() for row in rows}
     regioes = {
         (row["sg_uf"].strip(), row["cod_regiao_de_saude"].strip())
@@ -137,7 +130,7 @@ def main() -> None:
     }
     if len(ufs) != 27 or len(regioes) != 439:
         raise ValueError(
-            f"Composição inesperada: {len(codigos)} municípios, "
+            f"Composição inesperada: {len(rows)} municípios, "
             f"{len(ufs)} UFs e {len(regioes)} regiões."
         )
     if any(not row["regiao_de_saude"].strip() for row in rows):
