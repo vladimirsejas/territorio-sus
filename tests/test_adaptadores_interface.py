@@ -150,7 +150,7 @@ def test_deis_adapter_preserves_extended_official_columns():
     assert row.age_group == "50 a 59"
     assert row.length_of_stay_days == 8
     assert row.discharge_condition == "1"
-    assert row.main_surgical_intervention == "INTERVENÇÃO"
+    assert row.main_surgical_intervention == "INTERVENCIÓN"
     assert row.main_procedure == "PROCEDIMENTO"
     assert row.discharge_month is None
 
