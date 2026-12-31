@@ -82,8 +82,9 @@ def test_registry_serialization_is_deterministic():
     assert registry.para_json() == registry.para_json()
 
 
-def test_registry_rejects_unsupported_schema_version():
-    payload = {"schema_version": 2, "correspondences": []}
+@pytest.mark.parametrize("version", [2, True, "1", 1.0, None])
+def test_registry_rejects_unsupported_or_wrongly_typed_schema_version(version):
+    payload = {"schema_version": version, "correspondences": []}
     with pytest.raises(ValueError, match="não suportada"):
         RegistroCorrespondencias.de_dict(payload)
 
