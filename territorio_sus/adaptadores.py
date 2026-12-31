@@ -178,7 +178,7 @@ class EgresoHospitalario:
     """
     country_code: str
     residence_commune_id: str | None
-    year: int
+    year: int | None
     source: str = "DEIS/MINSAL"
     residence_region_id: str | None = None
     diagnosis_primary: str | None = None
@@ -212,8 +212,11 @@ class EgresoHospitalario:
                 self, "residence_region_id",
                 _codigo_deis(self.residence_region_id, "REGION_RESIDENCIA", 0, comprimento=2),
             )
-        if isinstance(self.year, bool) or not isinstance(self.year, int) or not 1 <= self.year <= 9999:
-            raise ValueError("year deve ser um inteiro válido.")
+        if self.year is not None and (
+            isinstance(self.year, bool) or not isinstance(self.year, int)
+            or not 1 <= self.year <= 9999
+        ):
+            raise ValueError("year deve ser um inteiro válido ou None.")
         if self.age_years is not None and (
             isinstance(self.age_years, bool) or not isinstance(self.age_years, int)
             or self.age_years < 0
@@ -286,10 +289,8 @@ class AdaptadorDEISEgresos:
                 linha["COMUNA_RESIDENCIA"], "COMUNA_RESIDENCIA", posicao,
                 comprimento=5,
             )
-            ano_linha = _inteiro_deis(
-                linha[coluna_ano], coluna_ano, posicao, obrigatorio=True
-            )
-            if not 1 <= ano_linha <= 9999:
+            ano_linha = _inteiro_deis(linha[coluna_ano], coluna_ano, posicao)
+            if ano_linha is not None and not 1 <= ano_linha <= 9999:
                 raise ValueError(f"{coluna_ano} inválido na posição {posicao}.")
             if ano is not None and ano_linha != ano:
                 continue
