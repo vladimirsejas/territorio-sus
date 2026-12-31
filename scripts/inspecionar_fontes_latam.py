@@ -1,6 +1,6 @@
 """Inspeciona estrutura e metadados dos arquivos oficiais do Equador e México."""
 from __future__ import annotations
-import csv, io, json, urllib.request, zipfile
+import csv, io, json, ssl, urllib.request, zipfile
 from pathlib import Path
 from openpyxl import load_workbook
 
