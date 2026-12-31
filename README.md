@@ -337,3 +337,7 @@ Prof. Álvares Gracioli.
 
 Licença [MIT](LICENSE): pode usar, copiar e modificar, mantendo o aviso de
 autoria.
+
+## Cobertura latino-americana
+
+O projeto mantém a distinção entre município de residência e município de internação no SIH/SUS. A pesquisa de fontes oficiais para ampliar essa análise aos demais países está documentada em [Cobertura latino-americana](docs/COBERTURA_LATINOAMERICANA.md), incluindo países não elegíveis e os requisitos pendentes para validar os arquivos oficiais do Equador e do México. Não trate dados agregados por hospital ou por residência como matriz origem–destino.
