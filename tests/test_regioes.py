@@ -113,3 +113,16 @@ def test_indices_duplicados_nao_desalinham_residencia_atendimento_e_contagem():
 def test_colunas_obrigatorias_ausentes_geram_erro_claro():
     with pytest.raises(ValueError, match="MUNIC_MOV"):
         avaliar_regioes(pd.DataFrame({"MUNIC_RES": ["350010"]}), MAPA)
+
+
+
+@pytest.mark.parametrize("minimo", [-1, 1.5, True])
+def test_minimo_invalido_e_rejeitado(minimo):
+    with pytest.raises(ValueError, match="minimo"):
+        avaliar_regioes(tabela(("350010", "350010")), MAPA, minimo=minimo)
+
+
+def test_mapa_sem_colunas_obrigatorias_gera_erro_claro():
+    mapa = pd.DataFrame({"municipio": ["350010"]})
+    with pytest.raises(ValueError, match="regiao"):
+        avaliar_regioes(tabela(("350010", "350010")), mapa)
