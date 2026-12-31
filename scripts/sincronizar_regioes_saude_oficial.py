@@ -11,19 +11,20 @@ import json
 import re
 import urllib.request
 import zipfile
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_DESTINO = ROOT / "territorio_sus" / "dados" / "regioes_saude.csv"
 MANIFESTO = ROOT / "territorio_sus" / "dados" / "regioes_saude.proveniencia.json"
+NOMES_VERSIONADOS = ROOT / "territorio_sus" / "dados" / "regioes_saude_nomes.json"
 URL = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/dbgeral/macroregiao_de_saude_csv.zip"
 RESOURCE_URL = (
     "https://dadosabertos.saude.gov.br/dataset/macrorregiao-de-saude/"
     "resource/3bd28e64-0a82-44d9-8de1-4894634f2b6a"
 )
 RESOURCE_ID = "3bd28e64-0a82-44d9-8de1-4894634f2b6a"
-ATUALIZACAO_RECURSO = "2026-12-03"
+MUNICIPIO_COMPLEMENTAR = "510183"
 
 
 def sha256(data: bytes) -> str:
@@ -40,6 +41,56 @@ def rotulo_regiao(nome: str, uf: str) -> str:
             partes[indice] = partes[indice].lower()
     return " ".join(partes) + f" - {uf}"
 
+
+def carregar_nomes_versionados() -> dict[str, str]:
+    documento = json.loads(NOMES_VERSIONADOS.read_text(encoding="utf-8"))
+    if documento.get("schema_version") != 1:
+        raise ValueError("Versão desconhecida do arquivo versionado de nomes regionais.")
+    nomes = documento.get("regions_by_municipality")
+    if not isinstance(nomes, dict) or len(nomes) != 5571:
+        raise ValueError("Arquivo versionado de nomes deve conter 5.571 municípios.")
+    if "530000" in nomes or nomes.get(MUNICIPIO_COMPLEMENTAR) != "Teles Pires - MT":
+        raise ValueError("Arquivo versionado contém composição territorial inesperada.")
+    if len(set(nomes.values())) != 439:
+        raise ValueError("Arquivo versionado deve conter exatamente 439 nomes de regiões.")
+    return nomes
+
+
+def construir_registros(rows, nomes):
+    codigos = [row["cod_municipio"].strip() for row in rows]
+    if any(not re.fullmatch(r"\d{6}", code) for code in codigos):
+        raise ValueError("A fonte oficial contém código municipal fora do padrão de seis dígitos.")
+    if len(codigos) != len(set(codigos)):
+        raise ValueError("A fonte oficial contém códigos municipais duplicados.")
+    desconhecidos = sorted(set(codigos) - set(nomes))
+    if desconhecidos:
+        raise ValueError("Municípios sem nome regional versionado: " + ", ".join(desconhecidos))
+    registros = [{"municipio": code, "regiao": nomes[code], "uf": row["sg_uf"].strip()}
+                 for code, row in zip(codigos, rows)]
+    presentes = set(codigos)
+    excecoes = []
+    if MUNICIPIO_COMPLEMENTAR not in presentes:
+        documento = json.loads(NOMES_VERSIONADOS.read_text(encoding="utf-8"))
+        registros.append({"municipio": MUNICIPIO_COMPLEMENTAR,
+                          "regiao": nomes[MUNICIPIO_COMPLEMENTAR], "uf": "MT"})
+        excecoes.append({
+            "municipio": MUNICIPIO_COMPLEMENTAR,
+            "municipio_nome": "Boa Esperança do Norte",
+            "regiao": nomes[MUNICIPIO_COMPLEMENTAR], "uf": "MT",
+            "tipo": "complemento_explicito", "origem": documento["source"],
+            "justificativa": ("Município presente na tabela territorial da branch main e "
+                              "ausente na extração oficial atual do Ministério da Saúde."),
+        })
+    if "530000" in presentes:
+        raise ValueError("Código 530000 não pode ser incorporado à tabela territorial.")
+    registros.sort(key=lambda item: item["municipio"])
+    if len(registros) != 5571 or len({item["municipio"] for item in registros}) != 5571:
+        raise ValueError("Composição final deve conter 5.571 municípios únicos.")
+    if len({item["regiao"] for item in registros}) != 439:
+        raise ValueError("Composição final deve conter exatamente 439 regiões.")
+    if len({item["uf"] for item in registros}) != 27:
+        raise ValueError("Composição final deve conter 27 UFs.")
+    return registros, excecoes
 
 def baixar_fonte() -> bytes:
     request = urllib.request.Request(
