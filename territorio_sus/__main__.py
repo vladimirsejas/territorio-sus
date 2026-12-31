@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from .cid import ler_filtro, nome_do_filtro, selecionar
+from .capacidades import formatar_capacidades
 from .datasus import UFS, baixar_brasil, baixar_internacoes
 from .hospitais import gerar
 from .regioes import avaliar_regioes, mapa_do_brasil
@@ -233,8 +234,25 @@ def hospitais(argumentos):
     return 0
 
 
+def capacidades(argumentos):
+    p = argparse.ArgumentParser(
+        prog="territorio_sus capacidades",
+        description="Lista somente as capacidades efetivamente implementadas.",
+    )
+    p.add_argument("--pais", help="código ISO de duas letras (ex.: BR)")
+    a = p.parse_args(argumentos)
+    try:
+        print(formatar_capacidades(a.pais))
+    except ValueError as erro:
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argumentos=None):
     argumentos = sys.argv[1:] if argumentos is None else list(argumentos)
+    if argumentos[:1] == ["capacidades"]:
+        return capacidades(argumentos[1:])
     if argumentos[:1] == ["hospitais"]:
         return hospitais(argumentos[1:])
     if argumentos[:1] == ["baixar"]:
