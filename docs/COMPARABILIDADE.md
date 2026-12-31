@@ -1,0 +1,37 @@
+# Contratos de proveniência e comparabilidade
+
+## Estado
+
+- Contratos de fonte e transformação: **IMPLEMENTADO**.
+- Metadados epidemiológicos estruturados: **IMPLEMENTADO**.
+- Motor determinístico conservador: **IMPLEMENTADO**.
+- Registro serializável de resultados: **IMPLEMENTADO**.
+- Adaptador hospitalar internacional: **NÃO IMPLEMENTADO**.
+- Suporte integral à América Latina: **NÃO IMPLEMENTADO**.
+
+## Regra de segurança científica
+
+A normalização de estruturas não demonstra equivalência epidemiológica. O motor compara definições explícitas e nunca usa similaridade textual para declarar equivalência. Metadados essenciais ausentes produzem `COM_RESTRICOES`, nunca `COMPARAVEL`.
+
+Diferenças de conceito, numerador, denominador, unidade, unidade de evento, período, faixa etária, cobertura, sistema ou versão de classificação são impeditivas. Diferenças em método, padronização etária, tipo de taxa ou versão territorial geram restrição para revisão.
+
+O motor é uma primeira implementação conservadora. A aprovação de uma comparação exige ainda revisão substantiva do desenho epidemiológico; o status não substitui avaliação científica.
+
+## Chile: fonte identificada, adaptador bloqueado
+
+O DEIS/MINSAL mantém dados abertos de egresos hospitalarios por comuna de residência para 2001–2023, conforme sua FAQ oficial. A página de sistemas também publica estruturas, formulários e esquemas do IEEH por ano. O acesso operacional ao sistema de registro e às bases detalhadas pode exigir credenciais; a documentação histórica descreve importação/exportação por meio de sistema autenticado.
+
+Fontes oficiais consultadas:
+
+- FAQ DEIS: https://deis.minsal.cl/faqs/
+- Sistemas de informação DEIS: https://deis.minsal.cl/sistemas/
+- Norma Técnica 235 / IEEH: https://repositoriodeis.minsal.cl/ContenidoSitioWeb2020/EstandaresNormativa/NORMA_TECNICA_235_DECRETO_EXENTO_58_SSP_2023.pdf
+- Catálogo de dados abertos DEIS: https://deis.minsal.cl/inicio-prueba/
+
+**Bloqueio técnico registrado:** a descoberta confirma a existência das bases e da documentação, mas não foi possível validar, nesta implementação, um arquivo público concreto com esquema, colunas, códigos territoriais, licença e condições de uso suficientes para construir um adaptador reproduzível. Por isso, nenhum leitor DEIS foi criado e nenhuma coluna ou URL de download foi presumida. O adaptador permanece **NÃO IMPLEMENTADO**.
+
+A unidade chilena deve permanecer como `egreso hospitalario`; não é convertida em AIH. Uma comparação entre AIH/SIH e egresos DEIS será recusada pelo motor quando a unidade de evento diferir.
+
+## Identidade territorial
+
+A chave contextual de um território é país + sistema de codificação + código original + versão territorial. O código é mantido como texto, preservando zeros à esquerda. O contrato não cria hierarquias, equivalências históricas ou datas administrativas que não tenham sido fornecidas pela fonte.
