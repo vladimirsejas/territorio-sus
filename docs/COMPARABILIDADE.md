@@ -6,16 +6,23 @@
 - Metadados epidemiológicos estruturados: **IMPLEMENTADO**.
 - Motor determinístico conservador: **IMPLEMENTADO**.
 - Registro serializável de resultados: **IMPLEMENTADO**.
+- Cadeia ordenada de proveniência: **IMPLEMENTADO**.
 - Adaptador hospitalar internacional: **NÃO IMPLEMENTADO**.
 - Suporte integral à América Latina: **NÃO IMPLEMENTADO**.
 
 ## Regra de segurança científica
 
-A normalização de estruturas não demonstra equivalência epidemiológica. O motor compara definições explícitas e nunca usa similaridade textual para declarar equivalência. Metadados essenciais ausentes produzem `COM_RESTRICOES`, nunca `COMPARAVEL`.
+A normalização de estruturas não demonstra equivalência epidemiológica. O motor compara definições explícitas e nunca usa similaridade textual para declarar equivalência. Metadados essenciais ausentes produzem `COM_RESTRICOES`, nunca `COMPARAVEL`, e não podem ser liberados por justificativa.
 
 Diferenças de conceito, numerador, denominador, unidade, unidade de evento, período, faixa etária, cobertura, sistema ou versão de classificação são impeditivas. Diferenças em método, critérios de inclusão/exclusão, padronização etária, tipo de taxa ou versão territorial geram restrição para revisão. País diferente, isoladamente, também gera `COM_RESTRICOES`, nunca `NAO_COMPARAVEL`: a diferença exige revisão documentada das definições nacionais, fontes, cobertura e regras de produção.
 
-O motor é uma primeira implementação conservadora. A aprovação de uma comparação exige ainda revisão substantiva do desenho epidemiológico; o status não substitui avaliação científica.
+O motor é uma primeira implementação conservadora. A aprovação de uma comparação exige ainda revisão substantiva do desenho epidemiológico; o status não substitui avaliação científica. Os testes cross-country usam metadados sintéticos controlados para verificar o comportamento lógico do motor. Eles **não** demonstram equivalência epidemiológica real entre países nem validam bases nacionais.
+
+## Proveniência e resultados
+
+A criação de um `ResultadoComparacao` verifica se as fontes citadas pelos metadados estão registradas e se o país de cada fonte corresponde ao país do indicador. A cadeia de transformações é validada em ordem: cada entrada deve apontar para uma fonte declarada ou para a saída de uma transformação anterior. IDs de fontes duplicados, entradas desconhecidas e saídas conflitantes são rejeitados.
+
+Quando a avaliação contém restrições, o padrão é bloquear. A função `exigir_comparabilidade` só aceita uma avaliação `COM_RESTRICOES` quando o chamador informa `permitir_restricoes=True` e fornece justificativa não vazia. Essa justificativa é registrada em `ResultadoComparacao.limitations` quando a comparação é criada por `criar_resultado_comparacao`. O mecanismo não autoriza `NAO_COMPARAVEL` nem metadados essenciais ausentes.
 
 ## Chile: fonte identificada, adaptador bloqueado
 
@@ -36,18 +43,6 @@ A unidade chilena deve permanecer como `egreso hospitalario`; não é convertida
 
 A chave contextual de um território é país + sistema de codificação + código original + versão territorial. O código é mantido como texto, preservando zeros à esquerda. O contrato não cria hierarquias, equivalências históricas ou datas administrativas que não tenham sido fornecidas pela fonte.
 
+## Interface de adaptadores
 
-## Autorização explícita de comparações com restrições
-
-O motor mantém o bloqueio por padrão. A função `exigir_comparabilidade` só aceita
-uma avaliação `COM_RESTRICOES` quando o chamador informa
-`permitir_restricoes=True` e fornece uma justificativa não vazia. Essa justificativa
-é registrada em `ResultadoComparacao.limitations` quando a comparação é criada
-por `criar_resultado_comparacao`. O mecanismo não autoriza
-`NAO_COMPARAVEL`, mesmo com justificativa.
-
-A interface mínima `AdaptadorNacional` define país, fonte, unidade do evento,
-sistema de códigos e o método de conversão para `Fluxo`. `AdaptadorSIH`
-implementa essa interface sem remover nem alterar a função histórica
-`adaptar_fluxos_sih`. Nenhum adaptador chileno é declarado: a interface é
-um contrato, não uma afirmação de cobertura nacional.
+A interface mínima `AdaptadorNacional` define país, fonte, unidade do evento, sistema de códigos e o método de conversão para `Fluxo`. `AdaptadorSIH` implementa essa interface sem remover nem alterar a função histórica `adaptar_fluxos_sih`. Nenhum adaptador chileno é declarado: a interface é um contrato, não uma afirmação de cobertura nacional.
