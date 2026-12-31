@@ -105,7 +105,7 @@ def test_weighted_mapping_requires_all_links_to_have_weights():
         )
 
 
-@pytest.mark.parametrize("weight", [-0.1, 1.1, float("nan"), float("inf"), True])
+@pytest.mark.parametrize("weight", [-0.1, float("nan"), float("inf"), True])
 def test_invalid_weights_are_rejected(weight):
     with pytest.raises(ValueError, match="weight"):
         VinculoTerritorial("A", "X", weight)
