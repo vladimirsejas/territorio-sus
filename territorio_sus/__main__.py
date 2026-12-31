@@ -313,6 +313,11 @@ def equador(argumentos):
             nome += "_cid_" + nome_do_filtro(faixas)
         saida = a.saida or f"resultado_{nome}.xlsx"
         resultado = analisar_equador(tabela, a.nivel)
+        if usados != ["2025"]:
+            resultado.avisos.append(
+                "Os territórios seguem a tabela DPA 2025 e o esquema foi conferido só em 2025: "
+                "em outros anos, códigos de cantão e de doença podem ter mudado."
+            )
         gravar(resultado, saida, faixas and nome_do_filtro(faixas))
         arquivos_csv = gravar_csv(resultado, saida) if a.csv else []
     except (ValueError, OSError, zipfile.BadZipFile) as erro:

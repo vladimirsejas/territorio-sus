@@ -102,3 +102,21 @@ def test_comando_gera_planilha(tmp_path, capsys):
     assert "exterior" in capsys.readouterr().out
     assert main(["equador", str(tmp_path / "nao_existe.zip")]) == 1
     assert main(["equador", str(escrever(tmp_path)), "--ano", "2025", "1990"]) == 1
+
+
+@pytest.mark.parametrize("contagem", [1.9, -1, True, None, float("nan"), "2"])
+def test_adaptador_recusa_contagem_que_nao_e_inteira(contagem):
+    tabela = pd.DataFrame(
+        {"cant_res": ["1701"], "cant_ubi": ["0901"], "anio_egr": ["2025"],
+         "internacoes": pd.Series([contagem], dtype=object)}
+    )
+    with pytest.raises(ValueError, match="internacoes"):
+        AdaptadorINECEgresos().adaptar(tabela)
+
+
+def test_ano_diferente_de_2025_gera_aviso(tmp_path, capsys):
+    arquivo = escrever(tmp_path)
+    assert main(["equador", str(arquivo), "--ano", "2024", "-o", str(tmp_path / "a.xlsx")]) == 0
+    assert "DPA 2025" in capsys.readouterr().out
+    assert main(["equador", str(arquivo), "--ano", "2025", "-o", str(tmp_path / "b.xlsx")]) == 0
+    assert "DPA 2025" not in capsys.readouterr().out

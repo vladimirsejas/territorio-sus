@@ -449,6 +449,12 @@ class AdaptadorINECEgresos:
                         f"{coluna} inválido na posição {posicao}: esperado código DPA de 4 dígitos."
                     )
                 codigos.append(codigo)
+            try:
+                numero = None if isinstance(total, bool) else int(total)
+            except (TypeError, ValueError, OverflowError):
+                numero = None
+            if numero is None or numero != total or numero < 0:
+                raise ValueError(f"internacoes inválido na posição {posicao}: esperado inteiro >= 0.")
             resultado.append(Fluxo(
                 country_code="EC",
                 residence_territory_id=codigos[0],
@@ -456,7 +462,7 @@ class AdaptadorINECEgresos:
                 period=str(ano).strip(),
                 event_type="internacao",
                 event_unit=self.event_unit,
-                count=int(total),
+                count=numero,
                 source=self.source_id,
                 territorial_version=territorial_version,
             ))

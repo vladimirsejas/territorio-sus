@@ -49,9 +49,9 @@ Execução do GitHub Actions: https://github.com/vladimirsejas/territorio-sus/ac
 
 ## Verificação de duplicações nos testes
 
-A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas nove funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem atual é de 195 funções declaradas e **311 casos coletados e aprovados**. A execução do workflow CI nº 327 (commit `068f1f69f47ccc5a7d49dc55786ce09d8785e204`) confirmou `311 passed` em Ubuntu Python 3.10, Ubuntu Python 3.14, Windows Python 3.10 e Windows Python 3.14.
+A contagem anterior era de 185 funções declaradas e 297 casos aprovados na execução documentada. Nesta revisão foram acrescentadas onze funções de teste, incluindo casos parametrizados para origens sem vínculo, diferenças metodológicas e sentinelas textuais DEIS. A contagem atual é de 195 funções declaradas e **311 casos coletados e aprovados**. A execução do workflow CI nº 327 (commit `068f1f69f47ccc5a7d49dc55786ce09d8785e204`) confirmou `311 passed` em Ubuntu Python 3.10, Ubuntu Python 3.14, Windows Python 3.10 e Windows Python 3.14.
 
-Com o suporte ao Equador foram acrescentadas nove funções de teste em `tests/test_equador.py` (dados sintéticos): **204 funções declaradas e 320 casos aprovados** localmente.
+Com o suporte ao Equador foram acrescentadas onze funções de teste em `tests/test_equador.py` (dados sintéticos): **206 funções declaradas e 327 casos aprovados** localmente.
 
 A varredura por nomes não prova, isoladamente, ausência de redundância semântica. Os casos adicionados nesta revisão foram comparados com os testes existentes: validam entradas inválidas de metadados, normalização de país, validação de ano antes da leitura do parcial, integridade do checkpoint nacional e equivalência entre meses ausentes/vazios e o ano completo. Não foram identificados casos idênticos que justificassem apagar testes.
 ## Proveniência territorial e comparabilidade nesta revisão
