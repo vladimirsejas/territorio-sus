@@ -220,3 +220,15 @@ def test_comparison_guard_rejects_string_for_applied_transformations():
             result, permitir_restricoes=True, justificativa="review",
             transformacoes_aplicadas="harmonizacao_territorial",
         )
+
+
+def test_sih_aihs_and_deis_hospital_discharges_are_not_directly_comparable():
+    sih = metadata(event_unit="AIH", source_id="SIH/SUS", country_code="BR")
+    deis = metadata(
+        event_unit="egreso_hospitalario",
+        source_id="DEIS-EGRESOS-HOSPITALARIOS",
+        country_code="CL",
+    )
+    result = avaliar_comparabilidade(sih, deis)
+    assert result.status is StatusComparabilidade.NAO_COMPARAVEL
+    assert "DIFERENCA_EVENT_UNIT" in result.reason_codes
