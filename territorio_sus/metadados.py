@@ -25,6 +25,13 @@ class MetadadosIndicador:
     rate_type: str | None = None
     territorial_version: str | None = None
 
+    def __post_init__(self):
+        if isinstance(self.country_code, str):
+            country = self.country_code.strip().upper()
+            if len(country) != 2 or not country.isalpha():
+                raise ValueError("country_code deve conter duas letras.")
+            object.__setattr__(self, "country_code", country)
+
     CAMPOS_ESSENCIAIS = (
         "country_code", "concept", "numerator_definition", "denominator_definition", "unit",
         "event_unit", "period", "age_group", "population_coverage",
