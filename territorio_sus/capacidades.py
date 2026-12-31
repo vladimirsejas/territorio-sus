@@ -52,6 +52,18 @@ _CAPACIDADES = (
         ),
     ),
     Capacidade(
+        identificador="fluxos_internacao_inec",
+        pais="EC",
+        operacao="Análise de fluxos, evasão e invasão por província ou cantão",
+        fontes=("INEC — Registro Estadístico de Egresos Hospitalarios", "DPA 2025"),
+        estado="IMPLEMENTED",
+        limitacoes=(
+            "Conta egresos, não pessoas únicas.",
+            "Esquema conferido no arquivo de 2025; outros anos precisam ter as mesmas colunas.",
+            "Os cantões seguem a DPA 2025; a regionalização não é temporalizada.",
+        ),
+    ),
+    Capacidade(
         identificador="egresos_hospitalares_deis",
         pais="CL",
         operacao="Adaptação de egresos hospitalarios por comuna de residência",

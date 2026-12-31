@@ -1,0 +1,11 @@
+{
+  "fonte": "INEC Ecuador - Diccionario de Egresos Hospitalarios 2025, aba 'Clasificador Geográfico' (DPA 2025)",
+  "url_pagina": "https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/",
+  "licenca": "CC-BY-4.0 (declarada nos metadados da base de egresos 2025)",
+  "zip_dados_sha256": "50a2b9af4449dc377ca6ff3e420152d8f3d4f877f3602e65f70d51694774cb32",
+  "zip_dicionario_sha256": "083afd7104f57fd69e157ae4effdeb17edbea9f42ee3acc2f12b9f38b8a02150",
+  "obtido_em": "2026-12-31",
+  "obtencao": "download manual pelo mantenedor na página oficial",
+  "cantoes": 224,
+  "csv_sha256": "54829e1b7307820672fbdbe70983f61421d02b88f571d1ee5488f0770f76f7e8"
+}

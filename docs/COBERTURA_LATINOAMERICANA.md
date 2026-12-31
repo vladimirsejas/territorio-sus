@@ -11,7 +11,7 @@ O período deve ser escolhido pelo usuário. Nenhum adaptador deve impor um inte
 | País | Situação | Fonte / observação |
 |---|---|---|
 | Brasil | Implementado | SIH/SUS: `MUNIC_RES` (residência) e `MUNIC_MOV` (local de internação/movimentação), com semântica distinta preservada. |
-| Equador | Não integrado nesta revisão | INEC disponibiliza o Registro Estadístico de Egresos Hospitalarios 2024 em CSV e dicionário ODS, com licença Creative Commons Attribution. O dicionário documenta `prov_res`, `cant_res`, `prov_ubi`, `cant_ubi` e `anio_egr`. A inspeção automatizada não conseguiu obter o arquivo oficial: o portal CKAN respondeu HTTP 403 e o espelho de metadados respondeu HTTP 503. Portanto, codificação, separador e conteúdo do arquivo real não foram confirmados e nenhum adaptador foi criado. |
+| Equador | Implementado | INEC, Registro Estadístico de Egresos Hospitalarios 2025: `prov_res`/`cant_res` (residência) e `prov_ubi`/`cant_ubi` (hospital), CSV separado por vírgula, códigos DPA 2025, licença CC-BY-4.0. Residência no exterior usa `88`/`8800`. Validado fora da CI com o arquivo oficial baixado manualmente (ver abaixo). |
 | México | Não integrado nesta revisão | A DGIS publica a página de bases de egresos e o catálogo CLUES. O download oficial do descriptor/arquivo não pôde ser inspecionado na CI devido ao certificado TLS legado do host (chave abaixo do nível de segurança padrão). Não foi possível confirmar no arquivo oficial o esquema efetivo, a codificação, o separador nem a licença específica do conjunto de egresos. O conjunto 2024 localizado no portal datos.gob.mx é do ISSSTE e não substitui a fonte DGIS solicitada. Não foi usado como substituto. |
 | Chile | Não integrado | O DEIS 2022 já tem adaptador, mas a base aberta validada registra comuna de residência e não fornece localidade do estabelecimento onde ocorreu a internação. Não há vínculo oficial no arquivo usado que permita derivar a comuna de atendimento. Logo, o adaptador DEIS não pode produzir uma matriz residência × atendimento; ele permanece útil para análise por residência. |
 
@@ -38,17 +38,21 @@ A pesquisa considerou a existência de arquivos abertos oficiais e a presença s
 | Uruguai | Não elegível para fluxos | O Registro Nacional de Egresos Hospitalarios está aberto em CSV, mas a resposta oficial do MSP descreve o arquivo com `anio`, `sector`, `sexo`, `grupoetario`, `region` (residência), `dp` e `ce`. O órgão informa que as variáveis são agregadas para proteger a identidade; não há localização do estabelecimento. | https://catalogodatos.gub.uy/dataset/ministerio-de-salud-publica-registro-nacional-de-egresos-hospitalarios ; https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2026-01/Notificaci%C3%B3n%20respuesta%20ref.%203-8721-2025_removed%20%281%29.pdf |
 | Venezuela | Não integrado | Não foi localizado arquivo oficial aberto de egresos hospitalares com as duas geografias e documentação de variáveis/licença que permitisse validação. | http://www.mpps.gob.ve/ |
 
-## Requisitos pendentes para Equador e México
+## Validação do Equador
 
-A implementação não deve começar até que uma execução da CI consiga baixar, a partir do domínio oficial ou de um espelho cuja identidade e integridade possam ser verificadas:
+A CI não consegue baixar o arquivo do INEC (o portal recusa acesso automatizado), então os testes da CI usam registros sintéticos. A validação com dados reais foi feita em 31/12/2026, fora da CI, com os ZIPs baixados manualmente da [página oficial](https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/):
 
-1. o arquivo de dados efetivamente publicado e seu dicionário correspondente;
-2. a codificação e o separador reais;
-3. os nomes, tipos e códigos das variáveis de residência e atendimento;
-4. os códigos para residência ignorada, exterior e não informada;
-5. a licença aplicável ao arquivo de dados e ao catálogo territorial usado no vínculo.
+- dados: SHA-256 `50a2b9af4449dc377ca6ff3e420152d8f3d4f877f3602e65f70d51694774cb32`;
+- dicionário: SHA-256 `083afd7104f57fd69e157ae4effdeb17edbea9f42ee3acc2f12b9f38b8a02150`;
+- 1.146.181 registros lidos; 596 de moradores no exterior; nenhum código de cantão do hospital fora da DPA 2025;
+- 90,2% dos egressos de moradores do país ocorreram na própria província;
+- internações de moradores, atendidas dentro e atendimentos por província conferidos com uma contagem independente, sem divergências.
 
-Após essa confirmação, os adaptadores devem agregar os registros por ano, residência e atendimento, sem fixar uma janela temporal, e registrar a proveniência dos arquivos e dos catálogos de códigos. O usuário deve informar o ano ou intervalo de anos; para intervalos, usar os anos inicial e final, por exemplo `2018-2024`. Nenhum país deve ser apresentado como implementado antes de validar o arquivo oficial real na CI.
+O percentual não mede acesso individual nem qualidade: é a distribuição dos episódios entre residência e hospital. Anos diferentes de 2025 ainda não foram conferidos.
+
+## Requisitos pendentes para o México
+
+A implementação só deve começar depois de obter, do domínio oficial ou de um espelho verificável, o arquivo e o dicionário, e de confirmar codificação, separador, variáveis de residência e atendimento, códigos especiais e licença. O usuário escolhe os anos, sem janela fixa.
 
 ## Limitações de interpretação
 

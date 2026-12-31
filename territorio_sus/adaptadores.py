@@ -1,11 +1,17 @@
 """Adaptadores mínimos entre resultados nacionais e contratos comuns."""
 
+import io
+import math
+import re
+import zipfile
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 import pandas as pd
 
-from dataclasses import dataclass
-import math
+from .cid import selecionar
 
 from .contratos import Fluxo
 
@@ -339,5 +345,119 @@ class AdaptadorDEISEgresos:
                 origin_country=_texto_deis(obter(linha, "GLOSA_PAIS_ORIGEN")),
                 ethnicity=_texto_deis(obter(linha, "ETNIA")),
                 discharge_month=_mes_deis(obter(linha, "MES_EGRESO"), "MES_EGRESO", posicao),
+            ))
+        return tuple(resultado)
+
+
+_COLUNAS_INEC = ("cant_res", "cant_ubi", "anio_egr")
+
+
+@contextmanager
+def _abrir_inec(caminho):
+    """Abre o CSV de egresos, solto ou dentro do ZIP publicado pelo INEC."""
+    if caminho.suffix.lower() != ".zip":
+        with caminho.open("rb") as arquivo:
+            yield arquivo
+        return
+    with zipfile.ZipFile(caminho) as pacote:
+        membros = [
+            nome for nome in pacote.namelist()
+            if re.fullmatch(r"(?i)egresos.*\.csv", nome.rsplit("/", 1)[-1])
+        ]
+        if len(membros) != 1:
+            raise ValueError(
+                f"{caminho.name}: esperado um CSV de egresos no ZIP, encontrados {len(membros)}."
+            )
+        with pacote.open(membros[0]) as arquivo:
+            yield arquivo
+
+
+def _somar_inec(caminho, codificacao, anos, faixas, tamanho_bloco):
+    colunas = list(_COLUNAS_INEC) + (["cau_cie10"] if faixas else [])
+    with _abrir_inec(caminho) as binario:
+        cabecalho = binario.readline().decode(codificacao)
+        separador = ";" if cabecalho.count(";") > cabecalho.count(",") else ","
+        nomes = [n.strip().strip('"') for n in cabecalho.rstrip("\r\n").split(separador)]
+        faltam = [c for c in colunas if c not in nomes]
+        if faltam:
+            raise ValueError(f"{caminho.name}: faltam as colunas {', '.join(faltam)}.")
+        texto = io.TextIOWrapper(binario, encoding=codificacao, newline="")
+        partes = []
+        for bloco in pd.read_csv(
+            texto, sep=separador, header=None, names=nomes, usecols=colunas,
+            dtype=str, keep_default_na=False, chunksize=tamanho_bloco,
+        ):
+            if anos is not None:
+                bloco = bloco[bloco.anio_egr.str.strip().isin(anos)]
+            if faixas:
+                bloco = bloco[selecionar(bloco.cau_cie10, faixas)]
+            partes.append(bloco.groupby(list(_COLUNAS_INEC), as_index=False).size())
+        texto.detach()
+    return partes
+
+
+def ler_egresos_inec(caminhos, anos=None, faixas=None, tamanho_bloco=200_000):
+    """Soma egresos do INEC por cantão de residência, cantão do hospital e ano.
+
+    caminhos: um ou vários arquivos CSV, ou os ZIPs "datos_abiertos" do INEC.
+    anos: anos de egresso desejados; None usa todos os que estiverem nos arquivos.
+    faixas: saída de `cid.ler_filtro`, aplicada a `cau_cie10`.
+    Códigos são mantidos como texto; nenhum registro é descartado por código
+    desconhecido (a análise os conta à parte).
+    """
+    if isinstance(caminhos, (str, Path)):
+        caminhos = [caminhos]
+    anos = None if anos is None else {str(a) for a in anos}
+    partes = []
+    for caminho in map(Path, caminhos):
+        if not caminho.is_file():
+            raise ValueError(f"Arquivo não encontrado: {caminho}")
+        try:
+            partes += _somar_inec(caminho, "utf-8-sig", anos, faixas, tamanho_bloco)
+        except UnicodeDecodeError:
+            partes += _somar_inec(caminho, "latin-1", anos, faixas, tamanho_bloco)
+    if not partes or not sum(len(p) for p in partes):
+        raise ValueError("Nenhum egresso encontrado para os arquivos e filtros informados.")
+    soma = pd.concat(partes).groupby(list(_COLUNAS_INEC), as_index=False)["size"].sum()
+    return soma.rename(columns={"size": "internacoes"})
+
+
+class AdaptadorINECEgresos:
+    """Converte egresos do INEC (Equador) já somados em fluxos do contrato comum.
+
+    Esquema de 2025 conferido no arquivo e no dicionário oficiais. A unidade é
+    egreso hospitalario, não pessoa única.
+    """
+
+    country_code = "EC"
+    source_id = "INEC-EGRESOS-HOSPITALARIOS"
+    event_unit = "egreso_hospitalario"
+    code_system = "DPA-ECU"
+
+    def adaptar(self, tabela, *, territorial_version="DPA-2025"):
+        faltam = set(_COLUNAS_INEC + ("internacoes",)) - set(tabela.columns)
+        if faltam:
+            raise ValueError("Tabela INEC sem as colunas: " + ", ".join(sorted(faltam)))
+        resultado = []
+        linhas = tabela[list(_COLUNAS_INEC) + ["internacoes"]].itertuples(index=False, name=None)
+        for posicao, (residencia, atendimento, ano, total) in enumerate(linhas):
+            codigos = []
+            for coluna, valor in (("cant_res", residencia), ("cant_ubi", atendimento)):
+                codigo = str(valor).strip()
+                if not re.fullmatch(r"[0-9]{4}", codigo):
+                    raise ValueError(
+                        f"{coluna} inválido na posição {posicao}: esperado código DPA de 4 dígitos."
+                    )
+                codigos.append(codigo)
+            resultado.append(Fluxo(
+                country_code="EC",
+                residence_territory_id=codigos[0],
+                service_territory_id=codigos[1],
+                period=str(ano).strip(),
+                event_type="internacao",
+                event_unit=self.event_unit,
+                count=int(total),
+                source=self.source_id,
+                territorial_version=territorial_version,
             ))
         return tuple(resultado)

@@ -184,6 +184,21 @@ pasta. O programa valida o arquivo parcial e continua a partir dos estados
 concluídos. Se o checkpoint estiver corrompido ou inconsistente, ele interrompe
 a retomada em vez de pular estados silenciosamente.
 
+## Equador (dados do INEC)
+
+O mesmo cálculo de evasão e invasão funciona com as internações (egresos) do Equador.
+
+1. Abra https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/ e baixe o arquivo "datos abiertos" do ano que quiser. Não precisa extrair o ZIP.
+2. No terminal, informe o arquivo:
+
+```
+python -m territorio_sus equador datos_abiertos_ECEH_2025.zip
+```
+
+Opções: `--nivel canton` (o padrão é `provincia`), `--ano 2025` (ou vários arquivos e uma faixa, como `--ano 2022-2025`), `--doenca I21` e `--csv`.
+
+Moradores no exterior (código 88) e residências fora da tabela oficial são contados à parte. O esquema foi conferido no arquivo de 2025; outros anos precisam ter as colunas `cant_res`, `cant_ubi` e `anio_egr`. Os dados do INEC são publicados sob licença CC-BY-4.0.
+
 ## Só uma doença, vários anos, CSV
 
 ```
