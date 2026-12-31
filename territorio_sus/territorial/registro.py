@@ -79,6 +79,19 @@ def _correspondencia_de_dict(data):
     )
 
 
+def _rejeitar_chaves_duplicadas(pares):
+    resultado = {}
+    for chave, valor in pares:
+        if chave in resultado:
+            raise ValueError(f"Chave JSON duplicada: {chave}.")
+        resultado[chave] = valor
+    return resultado
+
+
+def _rejeitar_constante_json(valor):
+    raise ValueError(f"Constante numérica JSON não permitida: {valor}.")
+
+
 @dataclass(frozen=True)
 class RegistroCorrespondencias:
     """Coleção imutável, com IDs únicos e serialização de esquema explícito.
@@ -157,7 +170,11 @@ class RegistroCorrespondencias:
         if not isinstance(conteudo, str):
             raise TypeError("conteudo deve ser texto JSON.")
         try:
-            data = json.loads(conteudo)
-        except json.JSONDecodeError as exc:
+            data = json.loads(
+                conteudo,
+                object_pairs_hook=_rejeitar_chaves_duplicadas,
+                parse_constant=_rejeitar_constante_json,
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
             raise ValueError("JSON do registro inválido.") from exc
         return cls.de_dict(data)
